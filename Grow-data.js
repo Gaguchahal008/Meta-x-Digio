@@ -26,6 +26,9 @@
     users: [],
     studentsFee: {},
     attendance: {},
+    holidays: [],
+    studyMaterials: [],
+    certificates: [],
     assignments: [],
     notices: [],
     events: [],
@@ -34,10 +37,10 @@
     libraryBooks: [],
     hostel: [],
     houses: [],
-    certificates: [],
     exams: [],
     lists: [],
-    aiThreads: {}
+    aiThreads: {},
+    aiApiKey: ""
   });
 
   const normalizeDb = (parsed) => {
@@ -50,6 +53,9 @@
       users: Array.isArray(src.users) ? src.users : [],
       studentsFee: src.studentsFee && typeof src.studentsFee === "object" ? src.studentsFee : {},
       attendance: src.attendance && typeof src.attendance === "object" ? src.attendance : {},
+      holidays: Array.isArray(src.holidays) ? src.holidays : [],
+      studyMaterials: Array.isArray(src.studyMaterials) ? src.studyMaterials : [],
+      certificates: Array.isArray(src.certificates) ? src.certificates : [],
       assignments: Array.isArray(src.assignments) ? src.assignments : [],
       notices: Array.isArray(src.notices) ? src.notices : [],
       events: Array.isArray(src.events) ? src.events : [],
@@ -58,10 +64,10 @@
       libraryBooks: Array.isArray(src.libraryBooks) ? src.libraryBooks : [],
       hostel: Array.isArray(src.hostel) ? src.hostel : [],
       houses: Array.isArray(src.houses) ? src.houses : [],
-      certificates: Array.isArray(src.certificates) ? src.certificates : [],
       exams: Array.isArray(src.exams) ? src.exams : [],
       lists: Array.isArray(src.lists) ? src.lists : [],
-      aiThreads: src.aiThreads && typeof src.aiThreads === "object" ? src.aiThreads : {}
+      aiThreads: src.aiThreads && typeof src.aiThreads === "object" ? src.aiThreads : {},
+      aiApiKey: typeof src.aiApiKey === "string" ? src.aiApiKey : ""
     };
   };
 
@@ -78,18 +84,14 @@
     save(data) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeDb(data)));
-      } catch {
-        // Ignore storage quota errors
-      }
+      } catch {}
     },
     exportJson(data) {
       return JSON.stringify(normalizeDb(data), null, 2);
     },
     importJson(text) {
       const parsed = JSON.parse(text);
-      if (!parsed || typeof parsed !== "object") {
-        throw new Error("Invalid JSON backup");
-      }
+      if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON backup");
       const merged = normalizeDb(parsed);
       this.save(merged);
       return merged;
