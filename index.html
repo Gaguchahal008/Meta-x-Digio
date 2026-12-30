@@ -511,12 +511,22 @@
       if (!window.emailjs || typeof window.emailjs.send !== "function") {
         throw new Error("EmailJS SDK did not load.");
       }
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const logoUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}logo.png`;
       return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
         to_email: email,
-        email: email,
+        email,
         user_email: email,
         otp_code: code,
-        school_code: schoolCode
+        passcode: code,
+        code,
+        school_code: schoolCode,
+        expiry_time: expiresAt,
+        valid_until: expiresAt,
+        logo_url: logoUrl
       });
     }
 
@@ -622,7 +632,7 @@
       if (res && typeof res.status === "number" && res.status >= 400) {
         return { ok: false, message: res.text || "Email delivery failed." };
       }
-      pendingReset = { code, email, otp, expiresAt: Date.now() + 10 * 60 * 1000 };
+      pendingReset = { code, email, otp, expiresAt: Date.now() + 15 * 60 * 1000 };
       return { ok: true };
     }
 
@@ -640,7 +650,7 @@
         closeForgotModal();
         document.getElementById("vcOtp").value = "";
         setBoxStatus("vcStatus", "");
-        document.getElementById("vcTargetInfo").textContent = `Code sent to ${email} (${code}). Valid for 10 minutes.`;
+        document.getElementById("vcTargetInfo").textContent = `Code sent to ${email} (${code}). Valid for 15 minutes.`;
         document.getElementById("verifyCodeModal").classList.remove("hidden");
         toast("Verification code sent");
       } catch (err) {
