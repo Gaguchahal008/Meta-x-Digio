@@ -53,7 +53,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch {
-        // Ignore storage quota errors in restricted browsers
+        // Ignore storage quota errors
       }
     },
     exportJson(data) {
