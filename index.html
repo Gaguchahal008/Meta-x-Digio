@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#312e81" />
   <title>Grow Schools</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --bg: #eef4f3;
-      --card: rgba(255, 255, 255, 0.96);
+      --primary: #4338ca;
+      --primary-dark: #1e1b4b;
+      --bg: #f3f4f8;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fc;
       --ink: #0f172a;
-      --muted: #526071;
-      --line: rgba(15, 23, 42, 0.1);
+      --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.08);
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --radius: 22px;
@@ -21,96 +22,131 @@
     }
 
     * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at 15% 0%, #d8f3ee 0%, var(--bg) 52%, #e3eceb 100%); color: var(--ink); overflow-x: hidden; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); overflow-x: hidden; }
 
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .rise { animation: rise 0.25s var(--ease) both; }
+    .rise { animation: rise 0.24s var(--ease) both; }
 
+    /* 3D Splash */
     .splash {
       position: fixed; inset: 0; z-index: 120;
-      background:
-        radial-gradient(circle at 50% 16%, rgba(45, 212, 191, 0.32), transparent 46%),
-        linear-gradient(165deg, #041d1d 0%, #093533 52%, #031114 100%);
-      color: #fff;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      padding: clamp(26px, 6.5vh, 62px) 20px 82px;
-      text-align: center; overflow-y: auto;
+      background: radial-gradient(circle at 50% 14%, rgba(129, 140, 248, 0.36), transparent 48%), linear-gradient(165deg, #1e1b4b 0%, #312e81 52%, #0f172a 100%);
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: clamp(28px, 7vh, 66px) 20px 84px; text-align: center; overflow-y: auto;
       transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
     }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-hero { width: min(430px, 94vw); display: flex; flex-direction: column; align-items: center; }
-
-    .stage-3d { position: relative; width: min(330px, 88vw); height: 186px; perspective: 1100px; display: grid; place-items: center; margin-bottom: 6px; }
-    .stage-ring { position: absolute; width: 240px; height: 90px; bottom: 10px; border-radius: 50%; border: 1px solid rgba(94, 234, 212, 0.42); background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.26), transparent 72%); transform: rotateX(68deg); }
+    .stage-3d { position: relative; width: min(330px, 88vw); height: 175px; perspective: 1100px; display: grid; place-items: center; margin-bottom: 6px; }
+    .stage-ring { position: absolute; width: 240px; height: 88px; bottom: 8px; border-radius: 50%; border: 1px solid rgba(199, 210, 254, 0.45); background: radial-gradient(ellipse at center, rgba(129, 140, 248, 0.3), transparent 72%); transform: rotateX(68deg); }
     .cap-assembly { position: relative; width: 150px; height: 116px; transform-style: preserve-3d; animation: capLevitate 3.4s ease-in-out infinite; z-index: 3; }
     @keyframes capLevitate { 0%, 100% { transform: translateY(0px) rotateY(-14deg); } 50% { transform: translateY(-9px) rotateY(14deg); } }
-    .cap-top { position: absolute; left: 50%; top: 18px; width: 138px; height: 78px; margin-left: -69px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 58%, #020617 100%); border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 14px; transform: rotateX(58deg) rotateZ(-34deg); }
-    .cap-base { position: absolute; left: 50%; top: 56px; width: 68px; height: 34px; margin-left: -34px; background: linear-gradient(180deg, #334155 0%, #0f172a 100%); border-radius: 0 0 34px 34px; }
+    .cap-top { position: absolute; left: 50%; top: 18px; width: 138px; height: 78px; margin-left: -69px; background: linear-gradient(135deg, #312e81 0%, #0f172a 65%, #020617 100%); border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 14px; transform: rotateX(58deg) rotateZ(-34deg); }
+    .cap-base { position: absolute; left: 50%; top: 56px; width: 68px; height: 34px; margin-left: -34px; background: linear-gradient(180deg, #4338ca 0%, #0f172a 100%); border-radius: 0 0 34px 34px; }
     .cap-cord { position: absolute; right: 20px; top: 54px; width: 3px; height: 42px; border-radius: 999px; background: #fbbf24; }
-
     .spawn-orbit { position: absolute; inset: 0; pointer-events: none; }
-    .student-node { position: absolute; left: 50%; top: 54%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 10px; background: rgba(255, 255, 255, 0.94); color: #062827; display: grid; place-items: center; opacity: 0; animation: studentSpawn 1.1s var(--ease) forwards; }
-    @keyframes studentSpawn { 0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.4); } 100% { opacity: 0.95; transform: translate3d(var(--tx), var(--ty), 0) scale(1); } }
-
+    .student-node { position: absolute; left: 50%; top: 54%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 10px; background: rgba(255, 255, 255, 0.96); color: #1e1b4b; display: grid; place-items: center; opacity: 0; animation: studentSpawn 1.1s var(--ease) forwards; }
+    @keyframes studentSpawn { 0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.4); } 100% { opacity: 0.96; transform: translate3d(var(--tx), var(--ty), 0) scale(1); } }
     .splash-title { margin: 4px 0 2px; font-size: clamp(32px, 8vw, 46px); font-weight: 900; letter-spacing: -0.035em; }
-    .splash-by { font-size: 15px; font-weight: 700; color: #99f6e4; letter-spacing: 0.05em; margin-bottom: 18px; }
-    .splash-cta { padding: 13px 36px; border-radius: 999px; border: none; background: #fff; color: #062827; font-size: 15px; font-weight: 900; cursor: pointer; }
+    .splash-by { font-size: 14px; font-weight: 700; color: #c7d2fe; letter-spacing: 0.06em; margin-bottom: 18px; }
+    .splash-cta { padding: 13px 36px; border-radius: 999px; border: none; background: #fff; color: #1e1b4b; font-size: 15px; font-weight: 900; cursor: pointer; }
     .splash-terms { margin-top: 14px; font-size: 12.5px; color: rgba(255, 255, 255, 0.86); }
-    .terms-link { color: #2563eb; text-decoration: underline; font-weight: 700; cursor: pointer; background: none; border: none; padding: 0; font-size: inherit; }
-    .splash .terms-link { color: #60a5fa; }
+    .terms-link { color: var(--primary); text-decoration: underline; font-weight: 700; cursor: pointer; background: none; border: none; padding: 0; font-size: inherit; }
+    .splash .terms-link { color: #a5b4fc; }
     .splash-footer { position: fixed; bottom: 20px; left: 16px; right: 16px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.78); pointer-events: none; }
 
-    .topbar { position: sticky; top: 0; z-index: 25; background: linear-gradient(135deg, #0b1f24, var(--primary-dark) 62%, var(--primary)); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.16); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-name { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 11.5px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(243, 244, 248, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-weight: 800; }
+    .brand-mark img, .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+    .greet-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .brand-name { font-size: 17px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; font-size: 14px; font-weight: 800; cursor: pointer; }
 
-    .login-wrap { min-height: calc(100dvh - 70px); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px 32px; }
-    .login-card { width: 100%; max-width: 416px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px 22px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1); }
-    .login-logo { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, var(--primary), #0b1f24); color: #fff; display: grid; place-items: center; margin: 0 auto 14px; }
-    .login-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
-    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
-    .role-tabs button { padding: 9px 10px; border-radius: 10px; background: transparent; color: var(--muted); font-size: 12.5px; }
-    .role-tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09); }
+    .login-wrap { min-height: calc(100dvh - 66px); display: flex; align-items: center; justify-content: center; padding: 20px 16px 36px; }
+    .login-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 26px 22px; box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08); }
+    .login-hero { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 18px; }
+    .login-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #eef1f7; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+    .role-tabs button { padding: 9px 10px; border-radius: 11px; background: transparent; color: var(--muted); font-size: 12.5px; }
+    .role-tabs button.active { background: var(--surface); color: var(--ink); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
 
-    .shell { max-width: 800px; margin: 0 auto; padding: 16px 14px 112px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05); }
-    .card h2, .card h3 { margin: 0 0 8px; }
-    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0 0 12px; }
+    .shell { max-width: 840px; margin: 0 auto; padding: 14px 14px 110px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 11px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); }
+    .card h2, .card h3, .card h4 { margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin: 0 0 10px; }
+
+    /* Main-body 8-button navigation hub */
+    .nav-hub { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .nav-hub { grid-template-columns: repeat(2, 1fr); } }
+    .nav-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 10px; text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: 0.16s var(--ease); }
+    .nav-tile:hover { border-color: rgba(67, 56, 202, 0.35); }
+    .nav-tile.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-color: transparent; box-shadow: 0 10px 22px rgba(30, 27, 75, 0.2); }
+    .nav-tile small { font-size: 10.5px; opacity: 0.78; font-weight: 600; }
+    .nav-tile strong { font-size: 13px; font-weight: 800; }
+
+    /* Classes selector grid */
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-top: 10px; }
+    .class-btn { padding: 12px 10px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); text-align: left; cursor: pointer; }
+    .class-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .class-btn.incharge-cls { border-color: #2563eb; box-shadow: inset 0 0 0 1px #2563eb; }
+    .class-btn small { display: block; font-size: 10.5px; opacity: 0.82; margin-top: 2px; }
+
+    .hero-banner { background: linear-gradient(135deg, #312e81 0%, var(--primary) 58%, #0f766e 100%); color: #fff; border-radius: 26px; padding: 18px; margin-bottom: 12px; box-shadow: 0 16px 34px rgba(30, 27, 75, 0.22); }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .hero-chip { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.2); padding: 5px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; }
+    .hero-rate { font-size: 36px; font-weight: 900; line-height: 1; }
+    .hero-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; margin: 14px 0; }
+    .hero-bar > span { display: block; height: 100%; border-radius: 999px; background: #34d399; transition: width 0.35s var(--ease); }
+    .hero-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .hero-stat { background: rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 10px 8px; text-align: center; }
+    .hero-stat strong { display: block; font-size: 18px; font-weight: 900; }
+    .hero-stat span { font-size: 10px; opacity: 0.85; text-transform: uppercase; font-weight: 700; }
+
+    .podium-card { background: linear-gradient(155deg, #1e1b4b 0%, #3730a3 55%, #0f766e 100%); color: #fff; border-radius: 26px; padding: 20px 16px; margin-bottom: 12px; }
+    .podium-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; margin-top: 16px; }
+    .pod-slot { text-align: center; background: rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 14px 8px; }
+    .pod-slot.first { transform: translateY(-10px); background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(253, 224, 71, 0.55); }
+    .pod-avatar { width: 48px; height: 48px; border-radius: 999px; margin: 0 auto 8px; display: grid; place-items: center; font-weight: 900; font-size: 17px; color: #fff; }
+    .pod-rank { font-size: 11px; font-weight: 800; color: #fde047; }
+
+    .profile-hero { background: linear-gradient(135deg, #1e1b4b 0%, var(--primary) 62%, #0f766e 100%); color: #fff; border-radius: 26px; padding: 20px; margin-bottom: 12px; }
+    .profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .profile-avatar { width: 64px; height: 64px; border-radius: 999px; background: #f59e0b; color: #0f172a; font-weight: 900; font-size: 21px; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+    .profile-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; background: rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 11px 6px; }
+    .profile-meta strong { display: block; font-size: 12.5px; }
+    .profile-meta span { font-size: 9.5px; opacity: 0.82; text-transform: uppercase; font-weight: 700; }
+    .menu-row { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; }
 
     .stack { margin-bottom: 12px; }
     .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
     label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink); font-size: 13.5px; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid #cbd5e1; background: var(--surface-soft); color: var(--ink); font-size: 13.5px; }
     input[type="color"] { padding: 3px; height: 42px; }
-
     .pw-box { position: relative; display: flex; align-items: center; }
     .pw-box input { padding-right: 46px; }
     .eye-btn { position: absolute; right: 6px; width: 34px; height: 34px; border-radius: 10px; border: none; background: rgba(15, 23, 42, 0.06); color: var(--ink); cursor: pointer; font-size: 14px; display: grid; place-items: center; z-index: 2; }
-
     button { padding: 9px 13px; border-radius: 13px; border: none; font-weight: 700; font-size: 12.5px; cursor: pointer; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
-    .btn-soft { background: #e2e8f0; color: var(--ink); }
+    .btn-soft { background: #eef1f7; color: var(--ink); }
     .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .btn-full { width: 100%; }
     .flex-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-
-    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(15, 118, 110, 0.12); color: var(--primary); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(67, 56, 202, 0.12); color: var(--primary); }
     .pill.incharge { background: #dbeafe; color: #1d4ed8; }
+    .pill.holiday { background: #fef3c7; color: #92400e; }
+    .pill.warn { background: #fee2e2; color: #991b1b; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 15px; text-align: center; }
-    .stat strong { display: block; font-size: 24px; color: var(--primary); }
-    .stat span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px; text-align: center; }
+    .stat strong { display: block; font-size: 22px; color: var(--primary); }
+    .stat span { font-size: 10.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
 
-    .item { border: 1px solid var(--line); background: #f8fafc; border-radius: 16px; padding: 12px 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .item { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 16px; padding: 12px 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .att-btns { display: flex; gap: 6px; }
     .att-btn { padding: 7px 11px; border-radius: 11px; background: #e2e8f0; color: var(--ink); font-size: 12px; }
     .att-btn.active.p { background: #15803d; color: #fff; }
@@ -122,35 +158,36 @@
     .list-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
     .list-done { text-decoration: line-through; color: var(--muted); }
 
-    .seg { display: flex; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 16px; margin-bottom: 12px; overflow-x: auto; }
-    .seg button { flex: 1; white-space: nowrap; background: transparent; color: var(--muted); padding: 9px 11px; border-radius: 12px; font-size: 12px; }
-    .seg button.active { background: #fff; color: var(--ink); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09); }
-
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-    .cal-day { padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cal-day { padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cal-day.sun, .cal-day.hol { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .cal-day.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .cal-day.ev::after { content: "•"; display: block; line-height: 0.7; color: #0284c7; }
-    .cal-day.active.ev::after { color: #fff; }
+
+    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+    .hist-box { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 14px; padding: 9px; text-align: center; }
+    .hist-box strong { display: block; font-size: 11.5px; }
+    .hist-box span { font-size: 11px; font-weight: 800; }
 
     .modal { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-end; justify-content: center; }
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); }
     .modal-panel { position: relative; z-index: 2; width: min(680px, 100%); max-height: 86vh; overflow-y: auto; background: #fff; color: var(--ink); border-radius: 26px 26px 0 0; padding: 22px; }
-    .terms-body h4 { margin: 14px 0 4px; font-size: 14px; color: var(--ink); }
-    .terms-body p { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.55; }
     .modal-status { background: #f1f5f9; color: #0f172a; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
     .modal-status.err { background: var(--danger-bg); color: var(--danger); }
 
-    .ai-fab { position: fixed; right: 18px; bottom: 20px; z-index: 45; padding: 13px 18px; border-radius: 999px; background: linear-gradient(135deg, #0b1f24, var(--primary)); color: #fff; font-weight: 800; font-size: 13.5px; }
-    .ai-drawer { position: fixed; right: 14px; bottom: 20px; z-index: 55; width: min(440px, calc(100vw - 28px)); max-height: min(640px, 82dvh); background: #0b1324; color: #f8fafc; border: 1px solid rgba(148,163,184,0.22); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
+    .ai-fab { position: fixed; right: 16px; bottom: 20px; z-index: 45; padding: 12px 18px; border-radius: 999px; background: #0f172a; color: #fff; font-weight: 800; font-size: 13px; box-shadow: 0 12px 28px rgba(15,23,42,0.28); }
+    .ai-drawer { position: fixed; right: 14px; bottom: 20px; z-index: 55; width: min(450px, calc(100vw - 28px)); max-height: min(620px, 80dvh); background: #0b1324; color: #f8fafc; border: 1px solid rgba(148,163,184,0.22); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
     .ai-head { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ai-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #111c33; border-bottom: 1px solid rgba(148,163,184,0.14); }
+    .ai-chip { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; font-size: 11px; cursor: pointer; }
     .ai-box { display: flex; flex-direction: column; gap: 9px; padding: 13px; overflow-y: auto; flex: 1; }
     .msg { padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.48; max-width: 92%; white-space: pre-line; }
-    .msg.u { align-self: flex-end; background: #2563eb; color: #fff; }
+    .msg.u { align-self: flex-end; background: #4f46e5; color: #fff; }
     .msg.b { align-self: flex-start; background: #1e293b; color: #f1f5f9; }
     .ai-foot { display: flex; gap: 6px; padding: 10px; border-top: 1px solid rgba(148,163,184,0.16); background: #111c33; }
     .ai-foot input { background: #1e293b; color: #fff; border-color: #334155; }
 
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(14px); z-index: 180; background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; transition: 0.22s var(--ease); pointer-events: none; white-space: nowrap; }
+    .cert-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(14px); z-index: 180; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; opacity: 0; transition: 0.22s var(--ease); pointer-events: none; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
   </style>
@@ -168,39 +205,34 @@
         </div>
       </div>
       <h1 class="splash-title">Grow Schools</h1>
-      <div class="splash-by">By growx</div>
+      <div class="splash-by">By Growx</div>
       <button type="button" class="splash-cta" onclick="continueToLogin()">Continue</button>
-      <div class="splash-terms">
-        By continuing, you agree to our
-        <button type="button" class="terms-link" onclick="openTermsModal()">terms and conditions</button>.
-      </div>
+      <div class="splash-terms">By continuing, you agree to our <button type="button" class="terms-link" onclick="openTermsModal()">terms and conditions</button>.</div>
     </div>
     <div class="splash-footer">&copy; 2026 Growx. All rights are reserved</div>
   </div>
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark" id="topLogo">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 8.5L12 14L20 10V17H22V8.5L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 16.68L5 13.18Z"/></svg>
-      </div>
+      <div class="brand-mark" id="topLogo">G</div>
       <div style="min-width:0;">
+        <div class="greet-label" id="topGreet">Growx</div>
         <div class="brand-name" id="topTitle">Grow Schools</div>
         <div class="brand-sub" id="topSub">Sign in to continue</div>
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" id="teacherMenuBtn" class="btn-ghost hidden" onclick="toggleStudentMenu(true)" aria-label="Student profiles">☰</button>
-      <button type="button" id="logoutBtn" class="btn-ghost hidden" onclick="logout()">Logout</button>
+      <button type="button" id="teacherMenuBtn" class="icon-btn hidden" onclick="toggleStudentMenu(true)" aria-label="Student profiles">☰</button>
+      <button type="button" id="logoutBtn" class="icon-btn hidden" onclick="logout()" aria-label="Logout">⎋</button>
     </div>
   </header>
 
   <section id="loginPage" class="login-wrap rise">
     <div class="login-card">
-      <div class="login-logo">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 8.5L12 14L20 10V17H22V8.5L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 16.68L5 13.18Z"/></svg>
+      <div class="login-hero">
+        <div style="font-size:22px;font-weight:900;">Grow Schools</div>
+        <div style="font-size:12.5px;opacity:0.88;margin-top:4px;">Attendance, fees, study material &amp; certificates</div>
       </div>
-      <h2 style="text-align:center;margin:0 0 4px;">Grow Schools</h2>
-      <p class="muted" style="text-align:center;">Sign in to open your workspace</p>
       <div class="role-tabs">
         <button type="button" id="tabStaffLogin" class="active" onclick="setLoginMode('staff')">Staff</button>
         <button type="button" id="tabStudentLogin" onclick="setLoginMode('student')">Student</button>
@@ -224,16 +256,13 @@
         </div>
         <button type="submit" class="btn-primary btn-full">Login</button>
       </form>
-      <div style="text-align:center;margin-top:10px;">
+      <div style="text-align:center;margin-top:12px;">
         <button type="button" class="terms-link" onclick="openForgotModal()">Forgot password</button>
       </div>
-      <p class="muted" style="text-align:center;margin:10px 0 0;font-size:12px;">
-        Read our <button type="button" class="terms-link" onclick="openTermsModal()">terms and conditions</button>.
-      </p>
     </div>
   </section>
 
-  <!-- PLATFORM APP -->
+  <!-- PLATFORM ADMIN -->
   <main id="adminApp" class="shell hidden rise">
     <div class="stats">
       <div class="stat"><strong id="admSchoolsCount">0</strong><span>Schools</span></div>
@@ -241,7 +270,7 @@
       <div class="stat"><strong id="admStudentsCount">0</strong><span>Students</span></div>
     </div>
     <div class="card flex-row">
-      <div><strong>Persistent Store</strong><div class="muted" style="margin:2px 0 0;">Auto-saves changes &amp; supports JSON backups.</div></div>
+      <div><strong>Backup &amp; Restore</strong><div class="muted" style="margin:2px 0 0;">Export or import JSON snapshots anytime.</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn-soft" onclick="exportBackup()">Export JSON</button>
         <button type="button" class="btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
@@ -249,11 +278,11 @@
       </div>
     </div>
     <div class="card">
-      <h2>Add New School</h2>
+      <h3>Add New School</h3>
       <div class="row2">
         <input id="admCode" placeholder="Code (GS-101)" />
         <input id="admName" placeholder="School Name" />
-        <input id="admColor" type="color" value="#0f766e" />
+        <input id="admColor" type="color" value="#4338ca" />
       </div>
       <div class="row2">
         <input id="admDesc" placeholder="Description" />
@@ -271,37 +300,43 @@
 
   <!-- SCHOOL LEAD APP -->
   <main id="headApp" class="shell hidden rise">
-    <div class="seg">
-      <button type="button" id="htSegStaff" class="active" onclick="switchSub('head','staff')">Staff &amp; Brand</button>
-      <button type="button" id="htSegOps" onclick="switchSub('head','ops')">Timetable &amp; Exams</button>
-      <button type="button" id="htSegCampus" onclick="switchSub('head','campus')">Library</button>
-      <button type="button" id="htSegLists" onclick="switchSub('head','lists')">Lists</button>
-      <button type="button" id="htSegCal" onclick="switchSub('head','cal')">Calendar</button>
+    <div class="nav-hub" id="headNavHub">
+      <button type="button" class="nav-tile active" data-tab="home" onclick="switchHeadTab('home')"><strong>Home</strong><small>Staff &amp; KPIs</small></button>
+      <button type="button" class="nav-tile" data-tab="ops" onclick="switchHeadTab('ops')"><strong>Timetable</strong><small>Slots &amp; Seats</small></button>
+      <button type="button" class="nav-tile" data-tab="campus" onclick="switchHeadTab('campus')"><strong>Library</strong><small>Books &amp; Issue</small></button>
+      <button type="button" class="nav-tile" data-tab="lists" onclick="switchHeadTab('lists')"><strong>Lists</strong><small>Checklists</small></button>
+      <button type="button" class="nav-tile" data-tab="board" onclick="switchHeadTab('board')"><strong>Board</strong><small>Houses &amp; 15d</small></button>
+      <button type="button" class="nav-tile" data-tab="cal" onclick="switchHeadTab('cal')"><strong>Holidays</strong><small>School-wide</small></button>
+      <button type="button" class="nav-tile" data-tab="classes" onclick="switchHeadTab('classes')"><strong>Classes</strong><small>All classes</small></button>
+      <button type="button" class="nav-tile" data-tab="profile" onclick="switchHeadTab('profile')"><strong>Profile</strong><small>Branding</small></button>
     </div>
-    <div id="headSubStaff">
+
+    <div id="headTabHome">
+      <div class="hero-banner">
+        <div class="hero-top"><span class="hero-chip">Today's Attendance</span><span class="hero-chip" id="htHeroTotal">Marked: 0</span></div>
+        <div class="hero-rate" id="htHeroRate">0%</div>
+        <div class="hero-bar"><span id="htHeroBar" style="width:0%"></span></div>
+        <div class="hero-grid3">
+          <div class="hero-stat"><strong id="htPresentCount">0</strong><span>Present</span></div>
+          <div class="hero-stat"><strong id="htAbsentCount">0</strong><span>Absent</span></div>
+          <div class="hero-stat"><strong id="htLateCount">0</strong><span>Late</span></div>
+        </div>
+      </div>
+
       <div class="card">
-        <h3>Add Staff Member</h3>
+        <h3>Add Staff Member (Multiple Subjects Allowed)</h3>
         <div class="row2">
           <input id="htAddName" placeholder="Name" />
-          <input id="htAddSub" placeholder="Department / Subject" />
+          <input id="htAddSubs" placeholder="Subjects (comma separated, e.g. Math, Physics)" />
           <input id="htAddEmail" placeholder="Email" />
           <div class="pw-box"><input id="htAddPass" type="password" placeholder="Password" /><button type="button" class="eye-btn" data-target="htAddPass">👁</button></div>
         </div>
         <button type="button" class="btn-primary" onclick="headAddTeacher()">Add Member</button>
         <div id="htTeachersList" style="margin-top:12px;"></div>
       </div>
-      <div class="card">
-        <h3>School Branding</h3>
-        <div class="row2">
-          <input id="htBrandName" placeholder="School Name" data-autosave="brand" />
-          <input id="htBrandDesc" placeholder="Description" data-autosave="brand" />
-          <input id="htBrandColor" type="color" value="#0f766e" data-autosave="brand" />
-          <input id="htBrandLogo" type="file" accept="image/*" />
-        </div>
-        <button type="button" class="btn-soft" onclick="headSaveBrand()">Save Branding</button>
-      </div>
     </div>
-    <div id="headSubOps" class="hidden">
+
+    <div id="headTabOps" class="hidden">
       <div class="card">
         <h3>Timetable</h3>
         <div class="row2">
@@ -326,7 +361,8 @@
         <div id="htSeatingList" style="margin-top:12px;"></div>
       </div>
     </div>
-    <div id="headSubCampus" class="hidden">
+
+    <div id="headTabCampus" class="hidden">
       <div class="card">
         <h3>Library Books</h3>
         <div class="row2">
@@ -338,98 +374,253 @@
         <div id="htLibraryList" style="margin-top:12px;"></div>
       </div>
     </div>
-    <div id="headSubLists" class="hidden">
+
+    <div id="headTabLists" class="hidden">
       <div class="card">
         <h3>Create List</h3>
         <div class="row2">
-          <input id="htListTitle" placeholder="e.g. Exam Prep Checklist, Purchase List" onkeydown="if(event.key==='Enter')createSchoolList('htListTitle')" />
+          <input id="htListTitle" placeholder="List title..." onkeydown="if(event.key==='Enter')createSchoolList('htListTitle')" />
           <button type="button" class="btn-primary" onclick="createSchoolList('htListTitle')">Create List</button>
         </div>
       </div>
       <div id="htListsContainer"></div>
     </div>
-    <div id="headSubCal" class="card hidden">
-      <div class="flex-row"><h3 style="margin:0;">School Calendar</h3><span class="pill" id="htCalDate"></span></div>
+
+    <div id="headTabBoard" class="hidden">
+      <div id="htLeaderboardBox"></div>
+      <div class="card">
+        <h3>15-Day Attendance Snapshot</h3>
+        <div id="ht15DaysBox" class="history-grid"></div>
+      </div>
+    </div>
+
+    <div id="headTabCal" class="card hidden">
+      <div class="flex-row"><h3 style="margin:0;">School Calendar &amp; Holidays</h3><span class="pill holiday">Sundays = Holiday</span></div>
       <div id="htCalGrid" class="cal-grid"></div>
-      <div class="row2" style="margin-top:12px;"><input id="htEvTitle" placeholder="New event title" /><button type="button" class="btn-primary" onclick="addEvent('htEvTitle')">Add Event</button></div>
-      <div id="htEvList"></div>
+      <div class="row2" style="margin-top:12px;">
+        <input id="htHolDate" type="date" />
+        <input id="htHolTitle" placeholder="School-wide holiday reason (e.g. Republic Day)" />
+        <button type="button" class="btn-primary" onclick="addHoliday('school')">Mark School Holiday</button>
+      </div>
+      <div id="htHolList"></div>
+    </div>
+
+    <div id="headTabClasses" class="card hidden">
+      <h3>Classes Overview</h3>
+      <div id="htClassGrid" class="class-grid"></div>
+    </div>
+
+    <div id="headTabProfile" class="hidden">
+      <div class="profile-hero" id="htProfileHero"></div>
+      <div class="card">
+        <h3>School Branding (Auto-Saves)</h3>
+        <div class="row2">
+          <input id="htBrandName" placeholder="School Name" data-autosave="brand" />
+          <input id="htBrandDesc" placeholder="Description" data-autosave="brand" />
+          <input id="htBrandColor" type="color" value="#4338ca" data-autosave="brand" />
+          <input id="htBrandLogo" type="file" accept="image/*" />
+        </div>
+        <button type="button" class="btn-soft" onclick="headSaveBrand()">Save Branding</button>
+      </div>
+      <button type="button" class="menu-row" onclick="openTermsModal()"><div><strong>Terms &amp; Conditions</strong><small>Read policy details</small></div><span>›</span></button>
+      <button type="button" class="menu-row" onclick="logout()"><div><strong style="color:var(--danger);">Logout</strong><small>Sign out of current session</small></div><span>›</span></button>
     </div>
   </main>
 
   <!-- FACULTY APP -->
   <main id="teacherApp" class="shell hidden rise">
-    <div class="seg">
-      <button type="button" id="tcSegWork" class="active" onclick="switchSub('teacher','work')">Students</button>
-      <button type="button" id="tcSegAtt" onclick="switchSub('teacher','att')">Attendance</button>
-      <button type="button" id="tcSegLists" onclick="switchSub('teacher','lists')">Lists</button>
-      <button type="button" id="tcSegCal" onclick="switchSub('teacher','cal')">Calendar</button>
+    <div class="nav-hub" id="teacherNavHub">
+      <button type="button" class="nav-tile active" data-tab="home" onclick="switchTeacherTab('home')"><strong>Home</strong><small>Students &amp; Fees</small></button>
+      <button type="button" class="nav-tile" data-tab="classes" onclick="switchTeacherTab('classes')"><strong>Classes</strong><small>Pick class</small></button>
+      <button type="button" class="nav-tile" data-tab="att" onclick="switchTeacherTab('att')"><strong>Attend</strong><small>Incharge</small></button>
+      <button type="button" class="nav-tile" data-tab="materials" onclick="switchTeacherTab('materials')"><strong>Study</strong><small>Materials</small></button>
+      <button type="button" class="nav-tile" data-tab="certs" onclick="switchTeacherTab('certs')"><strong>Certs</strong><small>Certificates</small></button>
+      <button type="button" class="nav-tile" data-tab="lists" onclick="switchTeacherTab('lists')"><strong>Lists</strong><small>Checklists</small></button>
+      <button type="button" class="nav-tile" data-tab="cal" onclick="switchTeacherTab('cal')"><strong>Holidays</strong><small>Calendar</small></button>
+      <button type="button" class="nav-tile" data-tab="profile" onclick="switchTeacherTab('profile')"><strong>Profile</strong><small>Photo &amp; Info</small></button>
     </div>
-    <div id="teacherSubWork">
-      <div class="card">
-        <strong id="tcRankBadge">Faculty</strong>
-        <div class="muted" id="tcInchargeNote" style="margin:2px 0 0;"></div>
+
+    <div id="teacherTabHome">
+      <div class="hero-banner">
+        <div class="hero-top"><span class="hero-chip" id="tcRankBadge">Faculty</span><span class="hero-chip" id="tcSubjectsBadge">Subjects</span></div>
+        <div class="hero-rate" id="tcHeroRate">0%</div>
+        <div class="muted" id="tcInchargeNote" style="color:#e2e8f0;margin:6px 0 0;"></div>
       </div>
+
       <div class="card" id="tcEnrollCard">
         <h3>Add Student (Class Incharge Only)</h3>
         <div class="row2">
           <input id="tcStuName" placeholder="Student Name" />
           <select id="tcStuClass"></select>
           <input id="tcStuRoll" placeholder="Roll No (Required)" />
-          <input id="tcStuFee" type="number" placeholder="Fee (₹)" value="2000" />
+          <input id="tcStuFeeTotal" type="number" placeholder="Total Fee (₹)" value="24000" />
+          <input id="tcStuFeeGiven" type="number" placeholder="Fee Given (₹)" value="0" />
           <div class="pw-box"><input id="tcStuPass" type="password" placeholder="Password" /><button type="button" class="eye-btn" data-target="tcStuPass">👁</button></div>
         </div>
         <button type="button" class="btn-primary" onclick="teacherAddStudent()">Create Student</button>
       </div>
+
       <div class="card">
+        <h3>Students &amp; Fees (Total / Given)</h3>
         <input id="tcSearch" placeholder="Search student, roll no, or class..." oninput="renderTeacherStudents()" />
         <div id="tcStudentList" style="margin-top:12px;"></div>
       </div>
     </div>
-    <div id="teacherSubAtt" class="card hidden">
-      <div class="flex-row" style="margin-bottom:10px;">
-        <h3 style="margin:0;">Mark Attendance</h3>
-        <input type="date" id="tcAttDate" style="width:auto;" onchange="renderTeacherAttendance()" />
+
+    <div id="teacherTabClasses" class="hidden">
+      <div class="card">
+        <div class="flex-row">
+          <div><h3 style="margin:0;">Select a Class</h3><div class="muted" style="margin:2px 0 0;">Choose any class to manage its attendance, study material, and fees.</div></div>
+          <span class="pill incharge" id="tcActiveClassPill">Active: -</span>
+        </div>
+        <div id="tcClassGrid" class="class-grid"></div>
       </div>
-      <div id="tcAttList"></div>
+      <div class="card" id="tcClassWorkspace"></div>
     </div>
-    <div id="teacherSubLists" class="hidden">
+
+    <div id="teacherTabAtt" class="hidden">
+      <div class="card">
+        <div class="flex-row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Attendance</h3>
+          <input type="date" id="tcAttDate" style="width:auto;" onchange="renderTeacherAttendance()" />
+        </div>
+        <div id="tcAttBanner" class="muted"></div>
+        <div id="tcAttList"></div>
+      </div>
+      <div class="card" id="tcHolidayCard">
+        <h3>Mark Class Holiday (Incharge Only)</h3>
+        <div class="row2">
+          <input id="tcHolDate" type="date" />
+          <input id="tcHolTitle" placeholder="Holiday title (e.g. Class Excursion)" />
+          <button type="button" class="btn-soft" onclick="addHoliday('class')">Mark Class Holiday</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Previous 15 Days Attendance</h3>
+        <div id="tc15DaysBox" class="history-grid"></div>
+      </div>
+    </div>
+
+    <div id="teacherTabMaterials" class="hidden">
+      <div class="card">
+        <h3>Upload Study Material</h3>
+        <div class="row2">
+          <select id="matClass"></select>
+          <select id="matSubject"></select>
+          <input id="matTitle" placeholder="Material Title (e.g. Ch 4 Notes)" />
+          <input id="matLink" placeholder="Link (optional)" />
+          <input id="matFile" type="file" accept=".pdf,image/*,.doc,.docx,.ppt,.pptx" />
+        </div>
+        <button type="button" class="btn-primary" onclick="uploadStudyMaterial()">Upload Material</button>
+      </div>
+      <div class="card"><h3>Uploaded Study Materials</h3><div id="tcMaterialsList"></div></div>
+    </div>
+
+    <div id="teacherTabCerts" class="hidden">
+      <div class="card">
+        <h3>Upload Student Certificate</h3>
+        <div class="row2">
+          <select id="certStudent"></select>
+          <input id="certTitle" placeholder="Certificate Title (e.g. Science Olympiad)" />
+          <input id="certIssuer" placeholder="Issued By" />
+          <input id="certFile" type="file" accept="image/*,.pdf" />
+        </div>
+        <button type="button" class="btn-primary" onclick="uploadCertificate()">Attach Certificate</button>
+      </div>
+      <div class="card"><h3>Issued Certificates</h3><div id="tcCertsList"></div></div>
+    </div>
+
+    <div id="teacherTabLists" class="hidden">
       <div class="card">
         <h3>Create List</h3>
         <div class="row2">
-          <input id="tcListTitle" placeholder="e.g. Lab Items, Pending Tasks" onkeydown="if(event.key==='Enter')createSchoolList('tcListTitle')" />
+          <input id="tcListTitle" placeholder="e.g. Lab Items" onkeydown="if(event.key==='Enter')createSchoolList('tcListTitle')" />
           <button type="button" class="btn-primary" onclick="createSchoolList('tcListTitle')">Create List</button>
         </div>
       </div>
       <div id="tcListsContainer"></div>
     </div>
-    <div id="teacherSubCal" class="card hidden">
-      <div class="flex-row"><h3 style="margin:0;">Calendar</h3><span class="pill" id="tcCalDate"></span></div>
+
+    <div id="teacherTabCal" class="card hidden">
+      <div class="flex-row"><h3 style="margin:0;">Calendar</h3><span class="pill holiday">Sundays = Holiday</span></div>
       <div id="tcCalGrid" class="cal-grid"></div>
-      <div class="row2" style="margin-top:12px;"><input id="tcEvTitle" placeholder="New event title" /><button type="button" class="btn-primary" onclick="addEvent('tcEvTitle')">Add Event</button></div>
-      <div id="tcEvList"></div>
+      <div id="tcHolList" style="margin-top:12px;"></div>
+    </div>
+
+    <div id="teacherTabProfile" class="hidden">
+      <div class="profile-hero" id="tcProfileHero"></div>
+      <div class="card">
+        <h3>Update Profile Photo</h3>
+        <input id="tcPhotoInput" type="file" accept="image/*" />
+      </div>
+      <button type="button" class="menu-row" onclick="toggleStudentMenu(true)"><div><strong>Student Profiles &amp; Password</strong><small>Change student password using old password</small></div><span>›</span></button>
+      <button type="button" class="menu-row" onclick="openTermsModal()"><div><strong>Terms &amp; Conditions</strong><small>Read policy details</small></div><span>›</span></button>
+      <button type="button" class="menu-row" onclick="logout()"><div><strong style="color:var(--danger);">Logout</strong><small>Sign out of current session</small></div><span>›</span></button>
     </div>
   </main>
 
   <!-- STUDENT APP -->
   <main id="studentApp" class="shell hidden rise">
-    <div class="card">
-      <span class="pill" id="stClassPill">Class</span>
-      <h2 id="stHello" style="margin-top:8px;">Welcome</h2>
-      <div class="row2">
-        <div class="item" style="margin:0;"><strong>Attendance</strong><span class="pill" id="stAttPill">-</span></div>
-        <div class="item" style="margin:0;"><strong>Fee Status</strong><span class="pill" id="stFeePill">-</span></div>
+    <div class="profile-hero">
+      <div class="profile-top">
+        <div class="profile-avatar" id="stAvatar">S</div>
+        <div>
+          <h2 id="stHello" style="margin:0;">Welcome</h2>
+          <div style="font-size:12px;opacity:0.86;" id="stSchoolLabel">Grow Schools</div>
+        </div>
       </div>
+      <div class="profile-meta">
+        <div><strong id="stClassVal">-</strong><span>Class</span></div>
+        <div><strong id="stRollVal">-</strong><span>Roll No</span></div>
+        <div><strong id="stFeeTotalVal">₹0</strong><span>Total Fee</span></div>
+        <div><strong id="stFeeGivenVal">₹0</strong><span>Given</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong id="stRateVal">0%</strong><span>15d Present</span></div>
+      <div class="stat"><strong id="stFeeDueVal">₹0</strong><span>Fee Due</span></div>
+      <div class="stat"><strong id="stCertCountVal">0</strong><span>Certificates</span></div>
+    </div>
+
+    <div class="card">
+      <div class="flex-row"><strong>Today's Attendance</strong><span class="pill" id="stAttPill">-</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Previous 15 Days Attendance</h3>
+      <div id="st15DaysBox" class="history-grid"></div>
+    </div>
+
+    <div class="card">
+      <h3>Study Material</h3>
+      <div class="row2">
+        <select id="stMatSubjectFilter" onchange="renderStudentMaterials()"><option value="">All Subjects</option></select>
+      </div>
+      <div id="stMaterialsList"></div>
+    </div>
+
+    <div class="card">
+      <h3>My Certificates (View Only)</h3>
+      <div id="stCertsList"></div>
+    </div>
+
+    <div class="card">
+      <h3>Holidays</h3>
+      <div id="stHolList"></div>
+    </div>
+
+    <div class="card">
+      <h3>Update Profile Photo</h3>
+      <input id="stPhotoInput" type="file" accept="image/*" />
     </div>
   </main>
 
-  <!-- STEP 1: REQUEST CODE -->
+  <!-- Recovery Modals -->
   <aside id="forgotModal" class="modal hidden" role="dialog" aria-label="Account Recovery">
     <div class="modal-bg" onclick="closeForgotModal()"></div>
     <div class="modal-panel rise">
-      <div class="flex-row" style="margin-bottom:10px;">
-        <h3 style="margin:0;">Account Recovery</h3>
-        <button type="button" class="btn-soft" onclick="closeForgotModal()">Close</button>
-      </div>
+      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Account Recovery</h3><button type="button" class="btn-soft" onclick="closeForgotModal()">Close</button></div>
       <div id="fpStatus" class="modal-status hidden"></div>
       <div class="stack"><label for="fpCode">School Code</label><input id="fpCode" placeholder="e.g. GS-101" /></div>
       <div class="stack"><label for="fpEmail">Email</label><input id="fpEmail" placeholder="name@school.edu" /></div>
@@ -437,75 +628,44 @@
     </div>
   </aside>
 
-  <!-- STEP 2: VERIFY CODE -->
   <aside id="verifyCodeModal" class="modal hidden" role="dialog" aria-label="Verify Code">
     <div class="modal-bg" onclick="closeVerifyCodeModal()"></div>
     <div class="modal-panel rise">
-      <div class="flex-row" style="margin-bottom:10px;">
-        <h3 style="margin:0;">Verify Code</h3>
-        <button type="button" class="btn-soft" onclick="closeVerifyCodeModal()">Close</button>
-      </div>
+      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Verify Code</h3><button type="button" class="btn-soft" onclick="closeVerifyCodeModal()">Close</button></div>
       <p id="vcTargetInfo" class="muted"></p>
       <div id="vcStatus" class="modal-status hidden"></div>
-      <div class="stack"><label for="vcOtp">6-Digit Verification Code</label><input id="vcOtp" inputmode="numeric" maxlength="6" placeholder="000000" /></div>
+      <div class="stack"><label for="vcOtp">6-Digit Code</label><input id="vcOtp" inputmode="numeric" maxlength="6" placeholder="000000" /></div>
       <button type="button" class="btn-primary btn-full" onclick="verifyRecoveryCode()">Verify Code</button>
-      <div style="text-align:center;margin-top:10px;">
-        <button type="button" class="terms-link" onclick="resendRecoveryCode()">Resend code</button>
-      </div>
+      <div style="text-align:center;margin-top:10px;"><button type="button" class="terms-link" onclick="resendRecoveryCode()">Resend code</button></div>
     </div>
   </aside>
 
-  <!-- STEP 3: ACCOUNT-SPECIFIC PASSWORD CHANGE -->
   <aside id="resetPassModal" class="modal hidden" role="dialog" aria-label="Change Password">
     <div class="modal-bg" onclick="closeResetPassModal()"></div>
     <div class="modal-panel rise">
-      <div class="flex-row" style="margin-bottom:10px;">
-        <h3 style="margin:0;">Change Password</h3>
-        <button type="button" class="btn-soft" onclick="closeResetPassModal()">Close</button>
-      </div>
+      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Change Password</h3><button type="button" class="btn-soft" onclick="closeResetPassModal()">Close</button></div>
       <p id="rpAccountInfo" class="muted"></p>
       <div id="rpStatus" class="modal-status hidden"></div>
-      <div class="stack">
-        <label for="rpNewPass">New Password</label>
-        <div class="pw-box"><input id="rpNewPass" type="password" placeholder="New password (min 6 chars)" /><button type="button" class="eye-btn" data-target="rpNewPass">👁</button></div>
-      </div>
-      <div class="stack">
-        <label for="rpConfirmPass">Confirm Password</label>
-        <div class="pw-box"><input id="rpConfirmPass" type="password" placeholder="Re-enter new password" /><button type="button" class="eye-btn" data-target="rpConfirmPass">👁</button></div>
-      </div>
+      <div class="stack"><label for="rpNewPass">New Password</label><div class="pw-box"><input id="rpNewPass" type="password" /><button type="button" class="eye-btn" data-target="rpNewPass">👁</button></div></div>
+      <div class="stack"><label for="rpConfirmPass">Confirm Password</label><div class="pw-box"><input id="rpConfirmPass" type="password" /><button type="button" class="eye-btn" data-target="rpConfirmPass">👁</button></div></div>
       <button type="button" class="btn-primary btn-full" onclick="saveRecoveredPassword()">Update Password</button>
     </div>
   </aside>
 
-  <!-- STUDENT PROFILE & OLD-PASSWORD RESET -->
   <aside id="studentMenuModal" class="modal hidden" role="dialog" aria-label="Student Profiles">
     <div class="modal-bg" onclick="toggleStudentMenu(false)"></div>
     <div class="modal-panel rise">
-      <div class="flex-row" style="margin-bottom:10px;">
-        <h3 style="margin:0;">Student Profiles</h3>
-        <button type="button" class="btn-soft" onclick="toggleStudentMenu(false)">Close</button>
-      </div>
+      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Student Profiles</h3><button type="button" class="btn-soft" onclick="toggleStudentMenu(false)">Close</button></div>
       <div id="teacherMenuList"></div>
       <div id="teacherSelectedProfile" class="card hidden" style="margin-top:12px;"></div>
     </div>
   </aside>
 
-  <!-- TERMS MODAL -->
   <aside id="termsModal" class="modal hidden" role="dialog" aria-label="Terms and Conditions">
     <div class="modal-bg" onclick="closeTermsModal()"></div>
     <div class="modal-panel rise">
-      <div class="flex-row" style="margin-bottom:10px;">
-        <div><h3 style="margin:0;">Terms and Conditions</h3><small class="muted">Grow Schools by Growx • 2026</small></div>
-        <button type="button" class="btn-soft" onclick="closeTermsModal()">Close</button>
-      </div>
-      <div class="terms-body">
-        <h4>1. Acceptance</h4>
-        <p>By continuing into Grow Schools, you agree to these terms and your institution's policies.</p>
-        <h4>2. Credentials &amp; Recovery</h4>
-        <p>Account recovery uses email code verification before opening the password update screen. Student passwords can only be changed with the existing password set at enrollment.</p>
-        <h4>3. Storage &amp; Liability</h4>
-        <p>Records are stored automatically in browser storage via <code>grow-data.js</code>. Export JSON backups regularly (&copy; 2026 Growx. All rights are reserved).</p>
-      </div>
+      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Terms &amp; Conditions</h3><button type="button" class="btn-soft" onclick="closeTermsModal()">Close</button></div>
+      <p class="muted">Records auto-save locally in <code>grow-data.js</code>. Only Class Incharges mark attendance; students have view-only access to certificates. (&copy; 2026 Growx)</p>
     </div>
   </aside>
 
@@ -513,11 +673,23 @@
   <aside id="aiDrawer" class="ai-drawer hidden" aria-label="Grow bot">
     <div class="ai-head">
       <strong>Grow bot</strong>
-      <button type="button" class="btn-ghost" style="padding:6px 9px;" onclick="toggleAiDrawer(false)">✕</button>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-soft" style="padding:4px 8px;font-size:11px;" onclick="setGeminiKey()">API Key</button>
+        <button type="button" class="btn-soft" style="padding:4px 8px;font-size:11px;" onclick="clearAiHistory()">Clear</button>
+        <button type="button" class="icon-btn" style="width:30px;height:30px;" onclick="toggleAiDrawer(false)">✕</button>
+      </div>
+    </div>
+    <div class="ai-chips">
+      <button type="button" class="ai-chip" onclick="quickAi('attendance today')">Today</button>
+      <button type="button" class="ai-chip" onclick="quickAi('yesterday attendance')">Yesterday</button>
+      <button type="button" class="ai-chip" onclick="quickAi('last 15 days attendance')">15-day</button>
+      <button type="button" class="ai-chip" onclick="quickAi('holidays')">Holidays</button>
+      <button type="button" class="ai-chip" onclick="quickAi('fees')">Fees</button>
+      <button type="button" class="ai-chip" onclick="quickAi('study material')">Study</button>
     </div>
     <div id="aiBox" class="ai-box"></div>
     <div class="ai-foot">
-      <input id="aiInput" placeholder="Ask about attendance, fees, or timetable..." onkeydown="if(event.key==='Enter')sendAi()" />
+      <input id="aiInput" placeholder="Ask about any day, class, fees, holidays..." onkeydown="if(event.key==='Enter')sendAi()" />
       <button type="button" class="btn-primary" onclick="sendAi()">Send</button>
     </div>
   </aside>
@@ -530,125 +702,95 @@
     const EMAILJS_PUBLIC_KEY = "yl6jgWCJCccnCWxjP";
     const EMAILJS_SERVICE_ID = "service_amg86jg";
     const EMAILJS_TEMPLATE_ID = "template_eur2pbg";
-
-    if (window.emailjs && typeof window.emailjs.init === "function") {
-      try { window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch {}
-    }
+    if (window.emailjs && typeof window.emailjs.init === "function") { try { window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch {} }
 
     async function sendOtpEmail(email, code, schoolCode = "") {
-      if (!window.emailjs || typeof window.emailjs.send !== "function") {
-        throw new Error("EmailJS SDK did not load.");
-      }
-      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-      const logoUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}logo.png`;
-      return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_email: email,
-        email,
-        user_email: email,
-        otp_code: code,
-        passcode: code,
-        code,
-        school_code: schoolCode,
-        expiry_time: expiresAt,
-        valid_until: expiresAt,
-        logo_url: logoUrl
-      });
+      if (!window.emailjs || typeof window.emailjs.send !== "function") throw new Error("EmailJS SDK did not load.");
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, email, user_email: email, otp_code: code, passcode: code, code, school_code: schoolCode, expiry_time: expiresAt, valid_until: expiresAt });
     }
 
     const ADMIN_EMAIL = window.ADMIN_EMAIL || "Admin@grow";
     const ADMIN_PASS = window.ADMIN_PASS || "admin123plays";
     const CLASSES = Array.isArray(window.CLASSES) ? window.CLASSES : ["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12"];
-    const JUNIOR_CLASSES = window.JUNIOR_CLASSES instanceof Set ? window.JUNIOR_CLASSES : new Set(["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5"]);
 
     const FALLBACK_DB = () => ({
-      session: null, selectedClass: "", selectedDate: new Date().toISOString().slice(0, 10),
-      schools: {}, users: [], studentsFee: {}, attendance: {}, assignments: [],
-      notices: [], events: [], timetable: [], seating: [], libraryBooks: [],
-      hostel: [], houses: [], certificates: [], exams: [], lists: [], aiThreads: {}
+      session: null, selectedClass: "Class 10", selectedDate: new Date().toISOString().slice(0, 10),
+      schools: {}, users: [], studentsFee: {}, attendance: {}, holidays: [],
+      studyMaterials: [], certificates: [], assignments: [], notices: [], events: [],
+      timetable: [], seating: [], libraryBooks: [], hostel: [], houses: [], exams: [], lists: [], aiThreads: {}, aiApiKey: ""
     });
 
     const GrowStore = window.GrowStore || {
-      load() { try { const d = JSON.parse(localStorage.getItem("growx_schools_v1") || "{}"); return { ...FALLBACK_DB(), ...d, lists: Array.isArray(d.lists) ? d.lists : [] }; } catch { return FALLBACK_DB(); } },
+      load() { try { return { ...FALLBACK_DB(), ...JSON.parse(localStorage.getItem("growx_schools_v1") || "{}") }; } catch { return FALLBACK_DB(); } },
       save(d) { try { localStorage.setItem("growx_schools_v1", JSON.stringify(d)); } catch {} },
       exportJson(d) { return JSON.stringify(d, null, 2); },
-      importJson(t) { const d = JSON.parse(t); const m = { ...FALLBACK_DB(), ...d, lists: Array.isArray(d.lists) ? d.lists : [] }; this.save(m); return m; }
+      importJson(t) { const d = JSON.parse(t); const m = { ...FALLBACK_DB(), ...d }; this.save(m); return m; }
     };
 
     let db = null;
     function getDb() {
       if (!db) db = GrowStore.load() || FALLBACK_DB();
-      if (!Array.isArray(db.users)) db.users = [];
-      if (!Array.isArray(db.lists)) db.lists = [];
+      ["users","holidays","studyMaterials","certificates","lists","seating","libraryBooks","timetable"].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; });
       if (!db.schools || typeof db.schools !== "object") db.schools = {};
+      if (!db.attendance || typeof db.attendance !== "object") db.attendance = {};
+      if (!db.studentsFee || typeof db.studentsFee !== "object") db.studentsFee = {};
+      if (!db.aiThreads || typeof db.aiThreads !== "object") db.aiThreads = {};
       return db;
     }
     const save = () => GrowStore.save(getDb());
 
     let _autoSaveTimer = null;
-    function scheduleSave(label = "Auto-saved") {
-      clearTimeout(_autoSaveTimer);
-      _autoSaveTimer = setTimeout(() => {
-        save();
-        toast(label);
-      }, 450);
-    }
-
+    function scheduleSave(label = "Auto-saved") { clearTimeout(_autoSaveTimer); _autoSaveTimer = setTimeout(() => { save(); toast(label); }, 450); }
     document.addEventListener("input", (e) => {
       const el = e.target;
-      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
-      if (el.dataset.autosave === "brand") {
-        const store = getDb();
-        const code = store.session?.school;
+      if (el instanceof HTMLInputElement && el.dataset.autosave === "brand") {
+        const store = getDb(), code = store.session?.school;
         if (code && store.schools[code]) {
           store.schools[code].name = document.getElementById("htBrandName").value.trim() || store.schools[code].name;
           store.schools[code].desc = document.getElementById("htBrandDesc").value.trim();
           store.schools[code].primary = document.getElementById("htBrandColor").value || store.schools[code].primary;
-          setTheme(code);
-          scheduleSave("Branding auto-saved");
+          setTheme(code); scheduleSave("Branding auto-saved");
         }
       }
     });
-
-    document.addEventListener("change", (e) => {
-      const el = e.target;
-      if (el instanceof HTMLInputElement && el.dataset.autosave === "brand") {
-        const store = getDb();
-        const code = store.session?.school;
-        if (code && store.schools[code]) {
-          store.schools[code].primary = el.value || store.schools[code].primary;
-          setTheme(code);
-          scheduleSave("Color auto-saved");
-        }
-      }
-    });
-
-    window.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && db) save();
-    });
-    window.addEventListener("pagehide", () => {
-      if (db) save();
-    });
+    window.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && db) save(); });
+    window.addEventListener("pagehide", () => { if (db) save(); });
 
     let admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedMenuKey = "";
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const feeKey = s => s.keyId || `${s.school}_roll_${String(s.roll || s.email || "").toLowerCase()}`;
+    const isSunday = (dateStr) => new Date(`${dateStr}T00:00:00`).getDay() === 0;
+    const shiftDate = (daysOffset) => { const d = new Date(); d.setDate(d.getDate() + daysOffset); return d.toISOString().slice(0, 10); };
+
+    function getHolidayForDate(store, school, dateStr, className = "") {
+      if (isSunday(dateStr)) return { scope: "sunday", title: "Sunday (Weekly Holiday)" };
+      const schoolHol = store.holidays.find(h => h.school === school && h.date === dateStr && h.scope === "school");
+      if (schoolHol) return schoolHol;
+      if (className) {
+        const clsHol = store.holidays.find(h => h.school === school && h.date === dateStr && h.scope === "class" && h.className === className);
+        if (clsHol) return clsHol;
+      }
+      return null;
+    }
+
+    function normalizeFee(store, kid) {
+      const raw = store.studentsFee[kid];
+      if (!raw) return { total: 24000, given: 0 };
+      if (typeof raw.total === "number") return { total: raw.total, given: Number(raw.given) || 0 };
+      const amt = Number(raw.amount) || 2000;
+      return { total: amt, given: raw.paid ? amt : 0 };
+    }
 
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".eye-btn");
-      if (!btn) return;
-      const input = document.getElementById(btn.dataset.target);
-      if (!input) return;
-      const next = input.type === "password" ? "text" : "password";
-      input.type = next;
-      btn.textContent = next === "password" ? "👁" : "🙈";
+      const btn = e.target.closest(".eye-btn"); if (!btn) return;
+      const input = document.getElementById(btn.dataset.target); if (!input) return;
+      input.type = input.type === "password" ? "text" : "password";
+      btn.textContent = input.type === "password" ? "👁" : "🙈";
     });
 
     function spawnCappedStudents() {
-      const layer = document.getElementById("studentOrbitLayer");
-      if (!layer) return;
+      const layer = document.getElementById("studentOrbitLayer"); if (!layer) return;
       layer.innerHTML = "";
       for (let i = 0; i < 10; i++) {
         const angle = (i / 10) * Math.PI * 2;
@@ -657,370 +799,233 @@
         const el = document.createElement("div");
         el.className = "student-node";
         el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg>`;
-        el.style.setProperty("--tx", `${tx}px`);
-        el.style.setProperty("--ty", `${ty}px`);
+        el.style.setProperty("--tx", `${tx}px`); el.style.setProperty("--ty", `${ty}px`);
         el.style.animationDelay = `${Math.min(i * 0.08, 0.65)}s`;
         layer.appendChild(el);
       }
     }
     spawnCappedStudents();
 
-    function continueToLogin() {
-      const sp = document.getElementById("splashScreen");
-      if (sp) { sp.classList.add("hide"); setTimeout(() => { if (sp.parentNode) sp.remove(); }, 250); }
-    }
-
-    function setBoxStatus(id, msg, isErr = false) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (!msg) return el.classList.add("hidden");
-      el.textContent = msg;
-      el.classList.toggle("err", isErr);
-      el.classList.remove("hidden");
-    }
-
+    function continueToLogin() { const sp = document.getElementById("splashScreen"); if (sp) { sp.classList.add("hide"); setTimeout(() => sp.remove(), 250); } }
+    function setBoxStatus(id, msg, isErr = false) { const el = document.getElementById(id); if (!el) return; if (!msg) return el.classList.add("hidden"); el.textContent = msg; el.classList.toggle("err", isErr); el.classList.remove("hidden"); }
     function openTermsModal() { document.getElementById("termsModal").classList.remove("hidden"); }
     function closeTermsModal() { document.getElementById("termsModal").classList.add("hidden"); }
-
-    function openForgotModal() {
-      pendingReset = null;
-      verifiedAccount = null;
-      setBoxStatus("fpStatus", "");
-      document.getElementById("forgotModal").classList.remove("hidden");
-    }
+    function openForgotModal() { pendingReset = null; verifiedAccount = null; setBoxStatus("fpStatus", ""); document.getElementById("forgotModal").classList.remove("hidden"); }
     function closeForgotModal() { document.getElementById("forgotModal").classList.add("hidden"); }
     function closeVerifyCodeModal() { document.getElementById("verifyCodeModal").classList.add("hidden"); }
     function closeResetPassModal() { document.getElementById("resetPassModal").classList.add("hidden"); }
 
     async function dispatchOtp(code, email) {
       const store = getDb();
-      const user = store.users.find(
-        u => (u.role === "head_teacher" || u.role === "teacher") &&
-             String(u.school || "").toUpperCase() === code &&
-             String(u.email || "").toLowerCase() === email
-      );
-      if (!user) return { ok: false, message: "No matching account found for that code and email." };
-
+      const user = store.users.find(u => (u.role === "head_teacher" || u.role === "teacher") && String(u.school || "").toUpperCase() === code && String(u.email || "").toLowerCase() === email);
+      if (!user) return { ok: false, message: "No matching account found." };
       const otp = String(Math.floor(100000 + Math.random() * 900000));
-      const res = await sendOtpEmail(email, otp, code);
-      if (res && typeof res.status === "number" && res.status >= 400) {
-        return { ok: false, message: res.text || "Email delivery failed." };
-      }
+      await sendOtpEmail(email, otp, code);
       pendingReset = { code, email, otp, expiresAt: Date.now() + 15 * 60 * 1000 };
       return { ok: true };
     }
 
     async function requestResetCode() {
-      const code = document.getElementById("fpCode").value.trim().toUpperCase();
-      const email = document.getElementById("fpEmail").value.trim().toLowerCase();
-      if (!code || !email) return setBoxStatus("fpStatus", "Enter both School Code and Email.", true);
-
-      const btn = document.getElementById("fpSendBtn");
-      btn.disabled = true;
-      setBoxStatus("fpStatus", "Sending verification code...");
+      const code = document.getElementById("fpCode").value.trim().toUpperCase(), email = document.getElementById("fpEmail").value.trim().toLowerCase();
+      if (!code || !email) return setBoxStatus("fpStatus", "Enter School Code and Email.", true);
+      const btn = document.getElementById("fpSendBtn"); btn.disabled = true; setBoxStatus("fpStatus", "Sending...");
       try {
         const out = await dispatchOtp(code, email);
         if (!out.ok) return setBoxStatus("fpStatus", out.message, true);
-        closeForgotModal();
-        document.getElementById("vcOtp").value = "";
-        setBoxStatus("vcStatus", "");
-        document.getElementById("vcTargetInfo").textContent = `Code sent to ${email} (${code}). Valid for 15 minutes.`;
-        document.getElementById("verifyCodeModal").classList.remove("hidden");
-        toast("Verification code sent");
-      } catch (err) {
-        setBoxStatus("fpStatus", err?.text || err?.message || "Could not send email.", true);
-      } finally {
-        btn.disabled = false;
-      }
+        closeForgotModal(); document.getElementById("vcOtp").value = ""; setBoxStatus("vcStatus", "");
+        document.getElementById("vcTargetInfo").textContent = `Code sent to ${email} (${code}).`;
+        document.getElementById("verifyCodeModal").classList.remove("hidden"); toast("Code sent");
+      } catch (err) { setBoxStatus("fpStatus", err?.text || err?.message || "Send failed.", true); }
+      finally { btn.disabled = false; }
     }
 
-    async function resendRecoveryCode() {
-      if (!pendingReset) return;
-      setBoxStatus("vcStatus", "Resending code...");
-      try {
-        const out = await dispatchOtp(pendingReset.code, pendingReset.email);
-        if (!out.ok) return setBoxStatus("vcStatus", out.message, true);
-        setBoxStatus("vcStatus", "New code sent to your email.");
-        toast("New code sent");
-      } catch (err) {
-        setBoxStatus("vcStatus", err?.text || err?.message || "Resend failed.", true);
-      }
-    }
-
+    async function resendRecoveryCode() { if (!pendingReset) return; const out = await dispatchOtp(pendingReset.code, pendingReset.email); toast(out.ok ? "New code sent" : out.message); }
     function verifyRecoveryCode() {
       const otp = document.getElementById("vcOtp").value.trim();
-      if (!pendingReset || Date.now() > pendingReset.expiresAt) return setBoxStatus("vcStatus", "Code expired. Tap Resend code.", true);
-      if (otp !== pendingReset.otp) return setBoxStatus("vcStatus", "Invalid verification code.", true);
-      verifiedAccount = { code: pendingReset.code, email: pendingReset.email };
-      pendingReset = null;
-      closeVerifyCodeModal();
-      document.getElementById("rpNewPass").value = "";
-      document.getElementById("rpConfirmPass").value = "";
-      setBoxStatus("rpStatus", "");
-      document.getElementById("rpAccountInfo").textContent = `Updating password for ${verifiedAccount.email} (${verifiedAccount.code})`;
+      if (!pendingReset || Date.now() > pendingReset.expiresAt || otp !== pendingReset.otp) return setBoxStatus("vcStatus", "Invalid or expired code.", true);
+      verifiedAccount = { code: pendingReset.code, email: pendingReset.email }; pendingReset = null; closeVerifyCodeModal();
+      document.getElementById("rpAccountInfo").textContent = `Updating password for ${verifiedAccount.email}`;
       document.getElementById("resetPassModal").classList.remove("hidden");
     }
-
     function saveRecoveredPassword() {
-      if (!verifiedAccount) return setBoxStatus("rpStatus", "Verify your code first.", true);
-      const p1 = document.getElementById("rpNewPass").value;
-      const p2 = document.getElementById("rpConfirmPass").value;
-      if (p1.length < 6) return setBoxStatus("rpStatus", "Use at least 6 characters.", true);
-      if (p1 !== p2) return setBoxStatus("rpStatus", "Passwords do not match.", true);
-
-      const store = getDb();
-      const user = store.users.find(
-        u => (u.role === "head_teacher" || u.role === "teacher") &&
-             String(u.school || "").toUpperCase() === verifiedAccount.code &&
-             String(u.email || "").toLowerCase() === verifiedAccount.email
-      );
-      if (!user) return setBoxStatus("rpStatus", "Account not found.", true);
-
-      user.pass = p1;
-      verifiedAccount = null;
-      save();
-      closeResetPassModal();
-      toast("Password updated");
+      const p1 = document.getElementById("rpNewPass").value, p2 = document.getElementById("rpConfirmPass").value;
+      if (p1.length < 6 || p1 !== p2) return setBoxStatus("rpStatus", "Passwords must match (min 6 chars).", true);
+      const store = getDb(), u = store.users.find(x => (x.role === "head_teacher" || x.role === "teacher") && String(x.school || "").toUpperCase() === verifiedAccount.code && String(x.email || "").toLowerCase() === verifiedAccount.email);
+      if (!u) return setBoxStatus("rpStatus", "Account not found.", true);
+      u.pass = p1; verifiedAccount = null; save(); closeResetPassModal(); toast("Password updated");
     }
 
-    function toast(m) {
-      const t = document.getElementById("toast");
-      t.textContent = m; t.classList.add("show");
-      clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2200);
+    function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2200); }
+    function readFile(inp, cb) { const f = inp.files?.[0]; if (!f) return; if (f.size > 2000000) return toast("File must be under 2 MB."); const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(f); }
+
+    function exportBackup() { const blob = new Blob([GrowStore.exportJson(getDb())], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `growx-schools-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); toast("Backup exported"); }
+    function importBackup(input) { const f = input.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { db = GrowStore.importJson(r.result); renderAdmin(); toast("Backup restored"); } catch (e) { toast(e.message); } input.value = ""; }; r.readAsText(f); }
+
+    function renderAvatar(el, user, fallbackText) {
+      if (!el) return;
+      if (user?.photo) el.innerHTML = `<img class="avatar-img" src="${esc(user.photo)}" alt="Profile" />`;
+      else el.textContent = fallbackText;
     }
 
-    function exportBackup() {
-      const blob = new Blob([GrowStore.exportJson(getDb())], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `growx-schools-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      toast("Backup exported");
-    }
-
-    function importBackup(input) {
-      const f = input.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { try { db = GrowStore.importJson(r.result); renderAdmin(); toast("Backup restored"); } catch (e) { toast(e.message); } input.value = ""; };
-      r.readAsText(f);
+    function setTheme(code) {
+      const store = getDb(), sc = code && store.schools[code], u = store.session;
+      document.documentElement.style.setProperty("--primary", sc?.primary || "#4338ca");
+      document.getElementById("topGreet").textContent = u ? "Welcome back" : "Growx";
+      document.getElementById("topTitle").textContent = u?.name || sc?.name || "Grow Schools";
+      document.getElementById("topSub").textContent = sc?.name || (u ? "Workspace" : "Sign in to continue");
+      renderAvatar(document.getElementById("topLogo"), u || sc, (u?.name || sc?.name || "G").slice(0, 1).toUpperCase());
     }
 
     function setLoginMode(mode) {
-      loginMode = mode;
-      document.getElementById("loginErr").classList.add("hidden");
+      loginMode = mode; document.getElementById("loginErr").classList.add("hidden");
       document.getElementById("tabStaffLogin").classList.toggle("active", mode === "staff");
       document.getElementById("tabStudentLogin").classList.toggle("active", mode === "student");
       document.getElementById("staffLoginFields").classList.toggle("hidden", mode !== "staff");
       document.getElementById("studentLoginFields").classList.toggle("hidden", mode !== "student");
     }
-
-    function setLoginError(msg) {
-      const el = document.getElementById("loginErr");
-      el.textContent = msg; el.classList.toggle("hidden", !msg); if (msg) toast(msg);
-    }
-
-    function readFile(inp, cb) {
-      const f = inp.files?.[0]; if (!f) return;
-      if (f.size > 1500000) return toast("Image must be under 1.5 MB.");
-      const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(f);
-    }
-
-    function setTheme(code) {
-      const store = getDb();
-      const sc = code && store.schools[code];
-      document.documentElement.style.setProperty("--primary", sc?.primary || "#0f766e");
-      document.getElementById("topTitle").textContent = sc?.name || "Grow Schools";
-      document.getElementById("topSub").textContent = sc?.desc || (store.session ? "Workspace" : "Sign in to continue");
-      const box = document.getElementById("topLogo");
-      box.innerHTML = sc?.logo ? `<img src="${esc(sc.logo)}" alt="Logo" />` : `<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 8.5L12 14L20 10V17H22V8.5L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 16.68L5 13.18Z"/></svg>`;
-    }
+    function setLoginError(msg) { const el = document.getElementById("loginErr"); el.textContent = msg; el.classList.toggle("hidden", !msg); if (msg) toast(msg); }
 
     function login() {
-      setLoginError("");
-      const store = getDb();
-      const pass = document.getElementById("inPass").value;
+      setLoginError(""); const store = getDb(), pass = document.getElementById("inPass").value;
       if (loginMode === "student") {
-        const code = document.getElementById("stuCode").value.trim().toUpperCase();
-        const roll = document.getElementById("stuRoll").value.trim().toLowerCase();
+        const code = document.getElementById("stuCode").value.trim().toUpperCase(), roll = document.getElementById("stuRoll").value.trim().toLowerCase();
         const stu = store.users.find(x => x.role === "student" && String(x.school || "").toUpperCase() === code && String(x.roll || "").trim().toLowerCase() === roll && x.pass === pass);
         if (!stu) return setLoginError("Invalid credentials.");
         store.session = stu; save(); showRoleApp(); return;
       }
-      const code = document.getElementById("inCode").value.trim().toUpperCase();
-      const email = document.getElementById("inEmail").value.trim().toLowerCase();
-      if (!code && email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-        store.session = { role: "platform_admin", school: null, name: "Grow Schools", email: ADMIN_EMAIL, pass: ADMIN_PASS };
-        save(); showRoleApp(); return;
-      }
+      const code = document.getElementById("inCode").value.trim().toUpperCase(), email = document.getElementById("inEmail").value.trim().toLowerCase();
+      if (!code && email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) { store.session = { role: "platform_admin", school: null, name: "Grow Schools", email: ADMIN_EMAIL, pass: ADMIN_PASS }; save(); showRoleApp(); return; }
       const u = store.users.find(x => (x.role === "head_teacher" || x.role === "teacher") && String(x.email || "").trim().toLowerCase() === email && x.pass === pass);
       if (!u || !code || String(u.school || "").toUpperCase() !== code) return setLoginError("Invalid credentials or school code.");
-      store.session = u; save(); showRoleApp();
+      store.session = u;
+      if (!store.selectedClass) store.selectedClass = u.inchargeClass || "Class 10";
+      save(); showRoleApp();
     }
 
     function logout() {
-      const store = getDb();
-      store.session = null; save(); toggleAiDrawer(false); toggleStudentMenu(false);
-      ["aiFab", "teacherMenuBtn", "logoutBtn", "adminApp", "headApp", "teacherApp", "studentApp"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.getElementById("loginPage").classList.remove("hidden");
-      document.getElementById("inPass").value = ""; setTheme(null);
+      const store = getDb(); store.session = null; save(); toggleAiDrawer(false); toggleStudentMenu(false);
+      ["aiFab","teacherMenuBtn","logoutBtn","adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("loginPage").classList.remove("hidden"); document.getElementById("inPass").value = ""; setTheme(null);
+    }
+
+    function setHubActive(hubId, tab) {
+      document.querySelectorAll(`#${hubId} .nav-tile`).forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    }
+
+    function switchHeadTab(tab) {
+      const map = { home: "headTabHome", ops: "headTabOps", campus: "headTabCampus", lists: "headTabLists", board: "headTabBoard", cal: "headTabCal", classes: "headTabClasses", profile: "headTabProfile" };
+      const targetId = map[tab] || "headTabHome";
+      Object.values(map).forEach(id => document.getElementById(id).classList.toggle("hidden", id !== targetId));
+      setHubActive("headNavHub", tab);
+      if (tab === "lists") renderSchoolLists("head");
+      if (tab === "cal") renderCalendar("head");
+      if (tab === "board") { renderLeaderboard("htLeaderboardBox"); render15DaysGrid("ht15DaysBox"); }
+      if (tab === "ops") renderHeadOps();
+      if (tab === "campus") renderHeadCampus();
+      if (tab === "classes") renderHeadClasses();
+    }
+
+    function switchTeacherTab(tab) {
+      const map = { home: "teacherTabHome", classes: "teacherTabClasses", att: "teacherTabAtt", materials: "teacherTabMaterials", certs: "teacherTabCerts", lists: "teacherTabLists", cal: "teacherTabCal", profile: "teacherTabProfile" };
+      Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("hidden", k !== tab));
+      setHubActive("teacherNavHub", tab);
+      if (tab === "classes") renderTeacherClassesHub();
+      if (tab === "att") { renderTeacherAttendance(); render15DaysGrid("tc15DaysBox"); }
+      if (tab === "materials") { populateTeacherMaterialSelectors(); renderTeacherMaterials(); }
+      if (tab === "certs") { populateCertStudentSelector(); renderTeacherCerts(); }
+      if (tab === "lists") renderSchoolLists("teacher");
+      if (tab === "cal") renderCalendar("teacher");
     }
 
     function showRoleApp() {
-      const u = getDb().session;
-      if (!u) return;
-      const sp = document.getElementById("splashScreen");
-      if (sp) sp.remove();
+      const u = getDb().session; if (!u) return;
+      document.getElementById("splashScreen")?.remove();
       document.getElementById("loginPage").classList.add("hidden");
       document.getElementById("logoutBtn").classList.remove("hidden");
       document.getElementById("aiFab").classList.remove("hidden");
       document.getElementById("teacherMenuBtn").classList.toggle("hidden", u.role !== "teacher");
-      ["adminApp", "headApp", "teacherApp", "studentApp"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      ["adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden"));
       setTheme(u.role === "platform_admin" ? null : u.school);
 
       const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      ["tcStuClass", "ttClass", "seatClass"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+      ["tcStuClass","ttClass","seatClass","matClass"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
 
       if (u.role === "platform_admin") { document.getElementById("adminApp").classList.remove("hidden"); renderAdmin(); }
-      else if (u.role === "head_teacher") { document.getElementById("headApp").classList.remove("hidden"); switchSub("head", "staff"); renderHead(); }
-      else if (u.role === "teacher") { document.getElementById("teacherApp").classList.remove("hidden"); switchSub("teacher", "work"); renderTeacher(); }
+      else if (u.role === "head_teacher") { document.getElementById("headApp").classList.remove("hidden"); renderHead(); switchHeadTab("home"); }
+      else if (u.role === "teacher") { document.getElementById("teacherApp").classList.remove("hidden"); renderTeacher(); switchTeacherTab("home"); }
       else { document.getElementById("studentApp").classList.remove("hidden"); renderStudent(); }
+      renderAiHistory();
     }
 
-    function switchSub(role, tab) {
-      const map = {
-        head: [["staff","headSubStaff","htSegStaff"],["ops","headSubOps","htSegOps"],["campus","headSubCampus","htSegCampus"],["lists","headSubLists","htSegLists"],["cal","headSubCal","htSegCal"]],
-        teacher: [["work","teacherSubWork","tcSegWork"],["att","teacherSubAtt","tcSegAtt"],["lists","teacherSubLists","tcSegLists"],["cal","teacherSubCal","tcSegCal"]]
-      };
-      (map[role] || []).forEach(([k, box, btn]) => {
-        document.getElementById(box).classList.toggle("hidden", k !== tab);
-        document.getElementById(btn).classList.toggle("active", k === tab);
-      });
-      if (tab === "cal") renderCalendar(role);
-      if (tab === "lists") renderSchoolLists(role);
-      if (role === "head" && tab === "ops") renderHeadOps();
-      if (role === "head" && tab === "campus") renderHeadCampus();
-    }
-
-    function createSchoolList(inputId) {
-      const inp = document.getElementById(inputId);
-      const title = (inp?.value || "").trim();
-      if (!title) return toast("Enter a list title.");
-      const store = getDb();
-      const sc = store.session?.school;
-      if (!sc) return;
-      store.lists.unshift({
-        id: Date.now(),
-        school: sc,
-        title,
-        items: []
-      });
-      inp.value = "";
-      save();
-      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
-      toast("List created");
-    }
-
-    function addListItem(listId, inputId) {
-      const inp = document.getElementById(inputId);
-      const text = (inp?.value || "").trim();
-      if (!text) return toast("Enter an item.");
-      const store = getDb();
-      const list = store.lists.find(l => l.id === listId);
-      if (!list) return;
-      list.items.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, text, done: false });
-      inp.value = "";
-      save();
-      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
-    }
-
-    function toggleListItem(listId, itemId) {
-      const store = getDb();
-      const list = store.lists.find(l => l.id === listId);
-      const item = list?.items.find(i => i.id === itemId);
-      if (!item) return;
-      item.done = !item.done;
-      save();
-      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
-    }
-
-    function deleteListItem(listId, itemId) {
-      const store = getDb();
-      const list = store.lists.find(l => l.id === listId);
-      if (!list) return;
-      list.items = list.items.filter(i => i.id !== itemId);
-      save();
-      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
-    }
-
-    function deleteSchoolList(listId) {
-      const store = getDb();
-      store.lists = store.lists.filter(l => l.id !== listId);
-      save();
-      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
-      toast("List deleted");
-    }
-
-    function renderSchoolLists(role) {
-      const store = getDb();
-      const sc = store.session?.school;
-      const containerId = role === "head" ? "htListsContainer" : "tcListsContainer";
-      const container = document.getElementById(containerId);
-      if (!container) return;
-
-      const lists = store.lists.filter(l => l.school === sc);
-      if (!lists.length) {
-        container.innerHTML = `<div class="card"><p class="muted" style="margin:0;">No lists yet. Create one above.</p></div>`;
-        return;
-      }
-
-      container.innerHTML = lists.map(l => {
-        const doneCount = l.items.filter(i => i.done).length;
-        const addInputId = `list_add_${role}_${l.id}`;
-        const itemsHtml = l.items.map(i => `
-          <div class="list-row">
-            <label class="list-check">
-              <input type="checkbox" ${i.done ? "checked" : ""} onchange="toggleListItem(${l.id}, '${esc(i.id)}')" />
-              <span class="${i.done ? "list-done" : ""}">${esc(i.text)}</span>
-            </label>
-            <button type="button" class="btn-soft" style="padding:5px 9px;" onclick="deleteListItem(${l.id}, '${esc(i.id)}')">✕</button>
-          </div>
-        `).join("") || `<p class="muted">No items yet.</p>`;
-
-        return `
-          <div class="card">
-            <div class="flex-row" style="margin-bottom:10px;">
-              <div>
-                <h3 style="margin:0;">${esc(l.title)}</h3>
-                <small class="muted">${doneCount} / ${l.items.length} completed</small>
-              </div>
-              <button type="button" class="btn-danger" onclick="deleteSchoolList(${l.id})">Delete List</button>
-            </div>
-            <div class="row2" style="margin-bottom:10px;">
-              <input id="${addInputId}" placeholder="Add item..." onkeydown="if(event.key==='Enter')addListItem(${l.id}, '${addInputId}')" />
-              <button type="button" class="btn-soft" onclick="addListItem(${l.id}, '${addInputId}')">Add Item</button>
-            </div>
-            ${itemsHtml}
-          </div>
-        `;
+    function renderHeadClasses() {
+      const store = getDb(), sc = store.session.school, box = document.getElementById("htClassGrid");
+      box.innerHTML = CLASSES.map(c => {
+        const count = store.users.filter(u => u.role === "student" && u.school === sc && u.className === c).length;
+        const inc = store.users.find(u => u.role === "teacher" && u.school === sc && u.isIncharge && u.inchargeClass === c);
+        return `<div class="class-btn ${inc ? "incharge-cls" : ""}"><strong>${esc(c)}</strong><small>${count} students • ${inc ? esc(inc.name) : "No Incharge"}</small></div>`;
       }).join("");
     }
 
-    function adminCreateSchool() {
+    function selectTeacherClass(cls) {
       const store = getDb();
-      const code = document.getElementById("admCode").value.trim().toUpperCase();
-      const name = document.getElementById("admName").value.trim();
-      const primary = document.getElementById("admColor").value || "#0f766e";
-      const desc = document.getElementById("admDesc").value.trim();
-      const htName = document.getElementById("admHtName").value.trim() || "Primary Lead";
-      const htEmail = document.getElementById("admHtEmail").value.trim().toLowerCase();
-      const htPass = document.getElementById("admHtPass").value;
-      if (!code || !name || !htEmail || !htPass) return toast("Fill school and lead details.");
-      if (store.schools[code]) return toast("Code already exists.");
-      store.schools[code] = { name, desc, primary, logo: admLogoData };
-      store.users.push({ role: "head_teacher", school: code, name: htName, email: htEmail, pass: htPass });
-      admLogoData = "";
-      ["admCode","admName","admDesc","admLogo","admHtName","admHtEmail","admHtPass"].forEach(id => document.getElementById(id).value = "");
-      save(); renderAdmin(); toast("School created");
+      store.selectedClass = cls;
+      document.getElementById("matClass").value = cls;
+      if (store.session.isIncharge && store.session.inchargeClass === cls) document.getElementById("tcStuClass").value = cls;
+      save(); renderTeacherClassesHub(); toast(`Selected ${cls}`);
+    }
+
+    function renderTeacherClassesHub() {
+      const store = getDb(), u = store.session, sc = u.school, activeCls = store.selectedClass || u.inchargeClass || "Class 10";
+      document.getElementById("tcActiveClassPill").textContent = `Active: ${activeCls}`;
+      document.getElementById("tcClassGrid").innerHTML = CLASSES.map(c => {
+        const count = store.users.filter(x => x.role === "student" && x.school === sc && x.className === c).length;
+        const isInc = Boolean(u.isIncharge && u.inchargeClass === c);
+        return `<button type="button" class="class-btn ${c===activeCls?"selected":""} ${isInc?"incharge-cls":""}" onclick="selectTeacherClass('${esc(c)}')"><strong>${esc(c)}</strong><small>${count} students${isInc?" • Incharge":""}</small></button>`;
+      }).join("");
+
+      const students = store.users.filter(x => x.role === "student" && x.school === sc && x.className === activeCls);
+      const mats = store.studyMaterials.filter(m => m.school === sc && m.className === activeCls);
+      const hol = getHolidayForDate(store, sc, store.selectedDate, activeCls);
+      const canMarkHere = Boolean(u.isIncharge && u.inchargeClass === activeCls);
+
+      document.getElementById("tcClassWorkspace").innerHTML = `
+        <div class="flex-row" style="margin-bottom:8px;">
+          <h4 style="margin:0;">${esc(activeCls)} Workspace</h4>
+          <span class="pill ${canMarkHere?"incharge":""}">${canMarkHere?"Incharge Access":"View / Materials"}</span>
+        </div>
+        <div class="muted">${hol ? `Holiday today: ${esc(hol.title)}` : `Students: ${students.length} • Study Materials: ${mats.length}`}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn-primary" onclick="document.getElementById('tcAttDate').value='${esc(store.selectedDate)}';switchTeacherTab('att')">Open Attendance</button>
+          <button type="button" class="btn-soft" onclick="document.getElementById('matClass').value='${esc(activeCls)}';switchTeacherTab('materials')">Upload Study Material</button>
+        </div>
+        ${students.map(s => {
+          const kid = feeKey(s), f = normalizeFee(store, kid), st = store.attendance[`${store.selectedDate}_${kid}`] || "Unmarked";
+          return `<div class="item"><div><strong>${esc(s.name)}</strong> (Roll ${esc(s.roll)}) <span class="pill">${esc(st)}</span></div><span class="muted" style="margin:0;">Fee ₹${f.given}/₹${f.total}</span></div>`;
+        }).join("") || `<p class="muted" style="margin:0;">No students in ${esc(activeCls)} yet.</p>`}
+      `;
+    }
+
+    function renderLeaderboard(containerId) {
+      const store = getDb(), sc = store.session.school;
+      const listCount = store.lists.filter(l => l.school === sc).length;
+      const doneItems = store.lists.filter(l => l.school === sc).reduce((acc, l) => acc + l.items.filter(i => i.done).length, 0);
+      const students = store.users.filter(u => u.role === "student" && u.school === sc).length;
+      const rows = [
+        { name: "Red", pts: students * 100 + doneItems * 25, rank: 1, color: "#ef4444" },
+        { name: "Green", pts: listCount * 120 + 200, rank: 2, color: "#10b981" },
+        { name: "Blue", pts: Math.max(100, doneItems * 40), rank: 3, color: "#f59e0b" }
+      ].sort((a, b) => b.pts - a.pts);
+      const el = document.getElementById(containerId); if (!el) return;
+      el.innerHTML = `<div class="podium-card"><div style="text-align:center;"><span class="hero-chip">House Standings</span><h2 style="margin:8px 0 2px;">Top Performers</h2></div><div class="podium-grid"><div class="pod-slot"><div class="pod-avatar" style="background:${rows[1].color}">${rows[1].name[0]}</div><strong>${rows[1].name}</strong><div class="muted" style="color:#e2e8f0;margin:2px 0;">${rows[1].pts} pts</div><div class="pod-rank">#2</div></div><div class="pod-slot first"><div class="pod-avatar" style="background:${rows[0].color}">${rows[0].name[0]}</div><strong>${rows[0].name}</strong><div class="muted" style="color:#fef08a;margin:2px 0;">${rows[0].pts} pts</div><div class="pod-rank">#1</div></div><div class="pod-slot"><div class="pod-avatar" style="background:${rows[2].color}">${rows[2].name[0]}</div><strong>${rows[2].name}</strong><div class="muted" style="color:#e2e8f0;margin:2px 0;">${rows[2].pts} pts</div><div class="pod-rank">#3</div></div></div></div>`;
+    }
+
+    function adminCreateSchool() {
+      const store = getDb(), code = document.getElementById("admCode").value.trim().toUpperCase(), name = document.getElementById("admName").value.trim();
+      const htEmail = document.getElementById("admHtEmail").value.trim().toLowerCase(), htPass = document.getElementById("admHtPass").value;
+      if (!code || !name || !htEmail || !htPass || store.schools[code]) return toast("Check school fields or duplicate code.");
+      store.schools[code] = { name, desc: document.getElementById("admDesc").value.trim(), primary: document.getElementById("admColor").value || "#4338ca", logo: admLogoData };
+      store.users.push({ role: "head_teacher", school: code, name: document.getElementById("admHtName").value.trim() || "Lead", email: htEmail, pass: htPass });
+      admLogoData = ""; save(); renderAdmin(); toast("School created");
     }
 
     function renderAdmin() {
@@ -1028,30 +1033,24 @@
       document.getElementById("admSchoolsCount").textContent = Object.keys(store.schools).length;
       document.getElementById("admHeadsCount").textContent = store.users.filter(u => u.role === "head_teacher").length;
       document.getElementById("admStudentsCount").textContent = store.users.filter(u => u.role === "student").length;
-      document.getElementById("admSchoolsList").innerHTML = Object.entries(store.schools).map(([c, s]) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(c)}</span><div class="muted" style="margin:2px 0 0;">${esc(s.desc || "")}</div></div></div>`).join("") || `<p class="muted">No schools yet.</p>`;
+      document.getElementById("admSchoolsList").innerHTML = Object.entries(store.schools).map(([c, s]) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(c)}</span></div></div>`).join("") || `<p class="muted">No schools.</p>`;
     }
 
     function headAddTeacher() {
-      const store = getDb(), sc = store.session.school;
-      const name = document.getElementById("htAddName").value.trim();
-      const subject = document.getElementById("htAddSub").value.trim() || "Faculty";
-      const email = document.getElementById("htAddEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("htAddPass").value;
-      if (!name || !email || !pass) return toast("Fill member details.");
-      store.users.push({ role: "teacher", school: sc, name, subject, email, pass, isIncharge: false, inchargeClass: "" });
-      ["htAddName","htAddSub","htAddEmail","htAddPass"].forEach(id => document.getElementById(id).value = "");
-      save(); renderHead(); toast("Member added");
+      const store = getDb(), sc = store.session.school, name = document.getElementById("htAddName").value.trim(), email = document.getElementById("htAddEmail").value.trim().toLowerCase(), pass = document.getElementById("htAddPass").value;
+      const subjects = (document.getElementById("htAddSubs").value || "General").split(",").map(x => x.trim()).filter(Boolean);
+      if (!name || !email || !pass) return toast("Fill staff details.");
+      store.users.push({ role: "teacher", school: sc, name, subjects, subject: subjects.join(", "), email, pass, isIncharge: false, inchargeClass: "", photo: "" });
+      ["htAddName","htAddSubs","htAddEmail","htAddPass"].forEach(id => document.getElementById(id).value = "");
+      save(); renderHead(); toast("Staff added");
     }
 
     function toggleIncharge(email, cls) {
       const store = getDb(), sc = store.session.school, t = store.users.find(u => u.role === "teacher" && u.school === sc && u.email === email);
       if (!t) return;
       if (t.isIncharge && t.inchargeClass === cls) { t.isIncharge = false; t.inchargeClass = ""; }
-      else {
-        store.users.forEach(u => { if (u.role === "teacher" && u.school === sc && u.inchargeClass === cls) { u.isIncharge = false; u.inchargeClass = ""; } });
-        t.isIncharge = true; t.inchargeClass = cls;
-      }
-      save(); renderHead(); toast("Updated incharge");
+      else { store.users.forEach(u => { if (u.role === "teacher" && u.school === sc && u.inchargeClass === cls) { u.isIncharge = false; u.inchargeClass = ""; } }); t.isIncharge = true; t.inchargeClass = cls; }
+      save(); renderHead(); toast("Incharge updated");
     }
 
     function headSaveBrand() {
@@ -1064,195 +1063,240 @@
     }
 
     function renderHead() {
-      const store = getDb(), sc = store.session.school, info = store.schools[sc] || {};
-      document.getElementById("htBrandName").value = info.name || "";
-      document.getElementById("htBrandDesc").value = info.desc || "";
-      document.getElementById("htBrandColor").value = info.primary || "#0f766e";
+      const store = getDb(), sc = store.session.school, info = store.schools[sc] || {}, u = store.session;
+      const students = store.users.filter(x => x.role === "student" && x.school === sc);
+      const d = store.selectedDate;
+      let p = 0, a = 0, l = 0;
+      students.forEach(s => { const st = store.attendance[`${d}_${feeKey(s)}`]; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; });
+      const marked = p + a + l, rate = marked ? Math.round((p / marked) * 100) : 0;
+      document.getElementById("htHeroTotal").textContent = `Marked: ${marked}/${students.length}`;
+      document.getElementById("htHeroRate").textContent = `${rate}%`;
+      document.getElementById("htHeroBar").style.width = `${rate}%`;
+      document.getElementById("htPresentCount").textContent = p; document.getElementById("htAbsentCount").textContent = a; document.getElementById("htLateCount").textContent = l;
+      document.getElementById("htBrandName").value = info.name || ""; document.getElementById("htBrandDesc").value = info.desc || ""; document.getElementById("htBrandColor").value = info.primary || "#4338ca";
+      document.getElementById("htHolDate").value = d;
+      document.getElementById("htProfileHero").innerHTML = `<div class="profile-top"><div class="profile-avatar">${esc((u.name || "L").slice(0,2).toUpperCase())}</div><div><h2 style="margin:0;">${esc(u.name)}</h2><div style="font-size:12px;opacity:0.86;">${esc(sc)} • Head</div></div></div>`;
       const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      document.getElementById("htTeachersList").innerHTML = store.users.filter(u => u.role === "teacher" && u.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> • ${esc(t.subject)} ${t.isIncharge ? `<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>` : ""}<div class="muted" style="margin:2px 0 0;">${esc(t.email)}</div></div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No members yet.</p>`;
+      document.getElementById("htTeachersList").innerHTML = store.users.filter(x => x.role === "teacher" && x.school === sc).map(t => {
+        const subs = Array.isArray(t.subjects) && t.subjects.length ? t.subjects.join(", ") : (t.subject || "General");
+        return `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc(subs)}</span> ${t.isIncharge ? `<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>` : ""}<div class="muted" style="margin:2px 0 0;">${esc(t.email)}</div></div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`;
+      }).join("") || `<p class="muted">No staff yet.</p>`;
     }
 
-    function addTimetableSlot() {
-      const store = getDb(), sc = store.session.school;
-      store.timetable.unshift({ id: Date.now(), school: sc, className: document.getElementById("ttClass").value, period: document.getElementById("ttPeriod").value.trim() || "P1", subject: document.getElementById("ttSubject").value.trim() || "General", teacherEmail: document.getElementById("ttTeacher").value.trim().toLowerCase(), room: document.getElementById("ttRoom").value.trim() || "R1", onLeave: false });
-      document.getElementById("ttSubject").value = ""; save(); renderHeadOps(); toast("Slot added");
-    }
-
-    function addSeating() {
-      const store = getDb(), sc = store.session.school, roll = document.getElementById("seatRoll").value.trim();
-      const stu = store.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase());
-      store.seating.unshift({ id: Date.now(), school: sc, room: document.getElementById("seatRoom").value.trim() || "Hall A", className: document.getElementById("seatClass").value, roll, studentName: stu?.name || `Roll ${roll}`, seat: document.getElementById("seatCode").value.trim() || "A1" });
-      document.getElementById("seatRoll").value = ""; save(); renderHeadOps(); toast("Seat assigned");
-    }
-
-    function renderHeadOps() {
-      const store = getDb(), sc = store.session.school;
-      document.getElementById("htTimetableList").innerHTML = store.timetable.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.className)} • ${esc(x.period)}</strong><span>${esc(x.subject)} (${esc(x.room)})</span></div>`).join("") || `<p class="muted">No slots.</p>`;
-      document.getElementById("htSeatingList").innerHTML = store.seating.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.studentName)}</strong><span class="pill">${esc(x.room)} • ${esc(x.seat)}</span></div>`).join("") || `<p class="muted">No seating yet.</p>`;
-    }
-
-    function addLibraryBook() {
-      const store = getDb(), sc = store.session.school, title = document.getElementById("libTitle").value.trim(); if (!title) return;
-      const roll = document.getElementById("libBorrower").value.trim();
-      const stu = roll ? store.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase()) : null;
-      store.libraryBooks.unshift({ id: Date.now(), school: sc, title, borrowerKeyId: stu ? feeKey(stu) : "", borrowerName: stu ? `${stu.name} (${stu.roll})` : "Available", status: stu ? "Issued" : "Available", dueDate: document.getElementById("libDue").value || store.selectedDate });
-      document.getElementById("libTitle").value = ""; save(); renderHeadCampus(); toast("Library updated");
-    }
-
-    function renderHeadCampus() {
-      const store = getDb(), sc = store.session.school;
-      document.getElementById("htLibraryList").innerHTML = store.libraryBooks.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.title)}</strong><span class="pill">${esc(x.borrowerName)} • ${esc(x.status)}</span></div>`).join("") || `<p class="muted">No books.</p>`;
-    }
+    function addTimetableSlot() { const store = getDb(), sc = store.session.school; store.timetable.unshift({ id: Date.now(), school: sc, className: document.getElementById("ttClass").value, period: document.getElementById("ttPeriod").value.trim() || "P1", subject: document.getElementById("ttSubject").value.trim() || "General", teacherEmail: document.getElementById("ttTeacher").value.trim().toLowerCase(), room: document.getElementById("ttRoom").value.trim() || "R1" }); save(); renderHeadOps(); toast("Slot added"); }
+    function addSeating() { const store = getDb(), sc = store.session.school, roll = document.getElementById("seatRoll").value.trim(), stu = store.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase()); store.seating.unshift({ id: Date.now(), school: sc, room: document.getElementById("seatRoom").value.trim() || "Hall A", className: document.getElementById("seatClass").value, roll, studentName: stu?.name || `Roll ${roll}`, seat: document.getElementById("seatCode").value.trim() || "A1" }); save(); renderHeadOps(); toast("Seat assigned"); }
+    function renderHeadOps() { const store = getDb(), sc = store.session.school; document.getElementById("htTimetableList").innerHTML = store.timetable.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.className)} • ${esc(x.period)}</strong><span>${esc(x.subject)} (${esc(x.room)})</span></div>`).join("") || `<p class="muted">No slots.</p>`; document.getElementById("htSeatingList").innerHTML = store.seating.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.studentName)}</strong><span class="pill">${esc(x.room)} • ${esc(x.seat)}</span></div>`).join("") || `<p class="muted">No seating yet.</p>`; }
+    function addLibraryBook() { const store = getDb(), sc = store.session.school, title = document.getElementById("libTitle").value.trim(); if (!title) return; const roll = document.getElementById("libBorrower").value.trim(), stu = roll ? store.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase()) : null; store.libraryBooks.unshift({ id: Date.now(), school: sc, title, borrowerName: stu ? `${stu.name} (${stu.roll})` : "Available", status: stu ? "Issued" : "Available", dueDate: document.getElementById("libDue").value || store.selectedDate }); save(); renderHeadCampus(); toast("Library updated"); }
+    function renderHeadCampus() { const store = getDb(), sc = store.session.school; document.getElementById("htLibraryList").innerHTML = store.libraryBooks.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.title)}</strong><span class="pill">${esc(x.borrowerName)} • ${esc(x.status)}</span></div>`).join("") || `<p class="muted">No books.</p>`; }
 
     function teacherAddStudent() {
       const store = getDb(), u = store.session, sc = u.school, name = document.getElementById("tcStuName").value.trim(), className = document.getElementById("tcStuClass").value;
-      if (!(u.isIncharge && u.inchargeClass === className)) return toast(`Only Class Incharge of ${className} can add students.`);
-      const roll = document.getElementById("tcStuRoll").value.trim(), fee = Number(document.getElementById("tcStuFee").value) || 2000, pass = document.getElementById("tcStuPass").value;
+      if (!(u.isIncharge && u.inchargeClass === className)) return toast(`Only Incharge of ${className} can add students.`);
+      const roll = document.getElementById("tcStuRoll").value.trim(), total = Math.max(0, Number(document.getElementById("tcStuFeeTotal").value) || 0), given = Math.max(0, Number(document.getElementById("tcStuFeeGiven").value) || 0), pass = document.getElementById("tcStuPass").value;
       if (!name || !roll || !pass) return toast("Fill Name, Roll No, and Password.");
       const keyId = `${sc}_roll_${roll.toLowerCase()}`;
-      store.users.push({ role: "student", school: sc, keyId, name, className, roll, pass });
-      store.studentsFee[keyId] = { amount: fee, paid: false };
+      store.users.push({ role: "student", school: sc, keyId, name, className, roll, pass, photo: "" });
+      store.studentsFee[keyId] = { total, given };
       ["tcStuName","tcStuRoll","tcStuPass"].forEach(id => document.getElementById(id).value = "");
-      save(); renderTeacher(); toast("Student created");
+      save(); renderTeacher(); toast("Student created (attendance unmarked)");
     }
 
-    function toggleFee(keyId) { const store = getDb(); store.studentsFee[keyId] = { amount: store.studentsFee[keyId]?.amount || 2000, paid: !store.studentsFee[keyId]?.paid }; save(); renderTeacherStudents(); }
+    function addFeePayment(keyId) { const addAmt = Number(prompt("Enter amount received (₹):", "1000") || "0"); if (addAmt <= 0) return; const store = getDb(), f = normalizeFee(store, keyId); f.given = Math.min(f.total, f.given + addAmt); store.studentsFee[keyId] = f; save(); renderTeacherStudents(); toast("Fee updated"); }
 
     function renderTeacher() {
-      const store = getDb(), u = store.session;
-      document.getElementById("tcRankBadge").innerHTML = u.isIncharge ? `Class Incharge <span class="pill incharge">${esc(u.inchargeClass)}</span>` : "Faculty";
-      document.getElementById("tcInchargeNote").textContent = u.isIncharge ? `Can enroll ${u.inchargeClass}.` : "View & attendance mode.";
+      const store = getDb(), u = store.session, subs = Array.isArray(u.subjects) && u.subjects.length ? u.subjects : [u.subject || "General"];
+      document.getElementById("tcRankBadge").textContent = u.isIncharge ? `Incharge: ${u.inchargeClass}` : "Faculty";
+      document.getElementById("tcSubjectsBadge").textContent = subs.join(", ");
+      document.getElementById("tcInchargeNote").textContent = u.isIncharge ? `You can mark attendance & holidays for ${u.inchargeClass}.` : "Read-only attendance (only Incharge can mark).";
       document.getElementById("tcEnrollCard").classList.toggle("hidden", !u.isIncharge);
-      document.getElementById("tcAttDate").value = store.selectedDate;
-      renderTeacherStudents(); renderTeacherAttendance();
+      document.getElementById("tcAttDate").value = store.selectedDate; document.getElementById("tcHolDate").value = store.selectedDate;
+      const av = document.createElement("div"); av.className = "profile-avatar"; renderAvatar(av, u, (u.name || "F").slice(0,2).toUpperCase());
+      document.getElementById("tcProfileHero").innerHTML = `<div class="profile-top">${av.outerHTML}<div><h2 style="margin:0;">${esc(u.name)}</h2><div style="font-size:12px;opacity:0.86;">${esc(subs.join(", "))}</div></div></div>`;
+      renderTeacherStudents();
     }
 
     function renderTeacherStudents() {
       const store = getDb(), sc = store.session.school, q = (document.getElementById("tcSearch").value || "").trim().toLowerCase();
       const list = store.users.filter(u => u.role === "student" && u.school === sc).filter(s => !q || s.name.toLowerCase().includes(q) || String(s.roll || "").toLowerCase().includes(q) || String(s.className || "").toLowerCase().includes(q));
-      document.getElementById("tcStudentList").innerHTML = list.map(s => {
-        const kid = feeKey(s), f = store.studentsFee[kid] || { amount: 2000, paid: false };
-        return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span><div class="muted" style="margin:2px 0 0;">Roll ${esc(s.roll)} • ₹${f.amount}</div></div><button type="button" class="btn-soft" onclick="toggleFee('${esc(kid)}')">${f.paid ? "Paid" : "Mark Paid"}</button></div>`;
-      }).join("") || `<p class="muted">No students.</p>`;
+      document.getElementById("tcStudentList").innerHTML = list.map(s => { const kid = feeKey(s), f = normalizeFee(store, kid), due = Math.max(0, f.total - f.given); return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span><div class="muted" style="margin:2px 0 0;">Roll ${esc(s.roll)} • Total ₹${f.total} • Given ₹${f.given} • Due ₹${due}</div></div><button type="button" class="btn-soft" onclick="addFeePayment('${esc(kid)}')">+ Add Fee</button></div>`; }).join("") || `<p class="muted">No students.</p>`;
     }
 
-    function setAttendance(kid, d, status) { const store = getDb(); store.attendance[`${d}_${kid}`] = status; save(); renderTeacherAttendance(); }
+    function setAttendance(kid, d, status) {
+      const store = getDb(), u = store.session, stu = store.users.find(x => x.role === "student" && feeKey(x) === kid);
+      if (!(u.role === "teacher" && u.isIncharge && stu && u.inchargeClass === stu.className)) return toast("Only the Class Incharge can mark attendance.");
+      if (getHolidayForDate(store, u.school, d, stu.className)) return toast("Cannot mark attendance on a holiday.");
+      store.attendance[`${d}_${kid}`] = status; save(); renderTeacherAttendance();
+    }
 
     function renderTeacherAttendance() {
-      const store = getDb(), sc = store.session.school, d = document.getElementById("tcAttDate").value;
-      const list = store.users.filter(u => u.role === "student" && u.school === sc);
-      document.getElementById("tcAttList").innerHTML = list.map(s => {
-        const kid = feeKey(s), st = store.attendance[`${d}_${kid}`] || "Present";
-        return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span></div><div class="att-btns"><button type="button" class="att-btn p ${st==="Present"?"active":""}" onclick="setAttendance('${esc(kid)}','${esc(d)}','Present')">Present</button><button type="button" class="att-btn a ${st==="Absent"?"active":""}" onclick="setAttendance('${esc(kid)}','${esc(d)}','Absent')">Absent</button><button type="button" class="att-btn l ${st==="Late"?"active":""}" onclick="setAttendance('${esc(kid)}','${esc(d)}','Late')">Late</button></div></div>`;
-      }).join("") || `<p class="muted">No students.</p>`;
+      const store = getDb(), u = store.session, d = document.getElementById("tcAttDate").value || store.selectedDate;
+      store.selectedDate = d;
+      const list = store.users.filter(x => x.role === "student" && x.school === u.school && (!u.isIncharge || x.className === u.inchargeClass));
+      const canMark = Boolean(u.isIncharge);
+      document.getElementById("tcHolidayCard").classList.toggle("hidden", !canMark);
+      const hol = getHolidayForDate(store, u.school, d, u.inchargeClass || "");
+      document.getElementById("tcAttBanner").innerHTML = hol ? `<span class="pill holiday">${esc(hol.title || "Holiday")}</span>` : (canMark ? "Incharge mode: tap to mark attendance." : "View only: only Class Incharge can mark attendance.");
+      let p = 0, marked = 0;
+      document.getElementById("tcAttList").innerHTML = list.map(s => { const kid = feeKey(s), st = store.attendance[`${d}_${kid}`] || "Unmarked"; if (st !== "Unmarked") marked++; if (st === "Present") p++; return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> <span class="pill ${st==="Unmarked"?"warn":""}">${esc(st)}</span></div><div class="att-btns"><button type="button" class="att-btn p ${st==="Present"?"active":""}" ${!canMark||hol?"disabled":""} onclick="setAttendance('${esc(kid)}','${esc(d)}','Present')">P</button><button type="button" class="att-btn a ${st==="Absent"?"active":""}" ${!canMark||hol?"disabled":""} onclick="setAttendance('${esc(kid)}','${esc(d)}','Absent')">A</button><button type="button" class="att-btn l ${st==="Late"?"active":""}" ${!canMark||hol?"disabled":""} onclick="setAttendance('${esc(kid)}','${esc(d)}','Late')">L</button></div></div>`; }).join("") || `<p class="muted">No students.</p>`;
+      document.getElementById("tcHeroRate").textContent = `${marked ? Math.round((p/marked)*100) : 0}%`;
     }
 
-    function toggleStudentMenu(open) {
-      const modal = document.getElementById("studentMenuModal");
-      modal.classList.toggle("hidden", !open);
-      if (open) renderTeacherProfileMenu();
+    function addHoliday(scope) { const store = getDb(), u = store.session; const date = scope === "school" ? document.getElementById("htHolDate").value : document.getElementById("tcHolDate").value; const title = (scope === "school" ? document.getElementById("htHolTitle").value : document.getElementById("tcHolTitle").value).trim() || "Holiday"; if (!date) return toast("Select a date."); if (scope === "class" && !(u.role === "teacher" && u.isIncharge)) return toast("Only Incharge can mark class holiday."); store.holidays.push({ id: Date.now(), school: u.school, scope, className: scope === "class" ? u.inchargeClass : "", date, title }); save(); renderCalendar(u.role === "head_teacher" ? "head" : "teacher"); toast("Holiday saved"); }
+
+    function render15DaysGrid(containerId, singleStudent = null) {
+      const store = getDb(), u = store.session, box = document.getElementById(containerId); if (!box) return;
+      const students = singleStudent ? [singleStudent] : store.users.filter(x => x.role === "student" && x.school === u.school && (!u.isIncharge || x.className === u.inchargeClass));
+      const cells = [];
+      for (let i = 0; i < 15; i++) {
+        const ds = shiftDate(-i), hol = getHolidayForDate(store, u.school, ds, singleStudent?.className || u.inchargeClass || "");
+        let label = "Unmarked";
+        if (hol) label = "Holiday";
+        else if (students.length) { const vals = students.map(s => store.attendance[`${ds}_${feeKey(s)}`]).filter(Boolean); if (!vals.length) label = "Unmarked"; else if (singleStudent) label = vals[0]; else label = `${vals.filter(v => v === "Present").length}/${vals.length} P`; }
+        cells.push(`<div class="hist-box"><strong>${esc(ds.slice(5))}</strong><span>${esc(label)}</span></div>`);
+      }
+      box.innerHTML = cells.join("");
     }
 
-    function renderTeacherProfileMenu() {
-      const store = getDb(), sc = store.session.school;
-      const list = store.users.filter(u => u.role === "student" && u.school === sc);
-      document.getElementById("teacherMenuList").innerHTML = list.map(s => {
-        const kid = feeKey(s);
-        return `<div class="item"><div><strong>${esc(s.name)}</strong> • ${esc(s.className)} (Roll ${esc(s.roll)})</div><button type="button" class="btn-outline" onclick="selectStudentProfile('${esc(kid)}')">Open Profile</button></div>`;
-      }).join("") || `<p class="muted">No students in this school.</p>`;
-      if (selectedMenuKey) selectStudentProfile(selectedMenuKey);
-    }
+    function populateTeacherMaterialSelectors() { const u = getDb().session, subs = Array.isArray(u.subjects) && u.subjects.length ? u.subjects : [u.subject || "General"]; document.getElementById("matSubject").innerHTML = subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join(""); }
+    function uploadStudyMaterial() { const store = getDb(), u = store.session, className = document.getElementById("matClass").value, subject = document.getElementById("matSubject").value, title = document.getElementById("matTitle").value.trim(), link = document.getElementById("matLink").value.trim(); if (!title) return toast("Enter material title."); const finish = (fileData = "", fileName = "") => { store.studyMaterials.unshift({ id: Date.now(), school: u.school, className, subject, title, link, fileData, fileName, teacherName: u.name }); document.getElementById("matTitle").value = ""; document.getElementById("matLink").value = ""; document.getElementById("matFile").value = ""; save(); renderTeacherMaterials(); toast("Study material uploaded"); }; const f = document.getElementById("matFile").files?.[0]; if (f) readFile(document.getElementById("matFile"), d => finish(d, f.name)); else finish(); }
+    function renderTeacherMaterials() { const store = getDb(), sc = store.session.school; document.getElementById("tcMaterialsList").innerHTML = store.studyMaterials.filter(m => m.school === sc).map(m => `<div class="item"><div><strong>${esc(m.title)}</strong> <span class="pill">${esc(m.className)} • ${esc(m.subject)}</span><div class="muted" style="margin:2px 0 0;">By ${esc(m.teacherName)}</div></div>${m.fileData ? `<a class="btn-soft" style="text-decoration:none;" download="${esc(m.fileName || "material")}" href="${m.fileData}">Download</a>` : (m.link ? `<a class="btn-soft" style="text-decoration:none;" target="_blank" href="${esc(m.link)}">Open</a>` : "")}</div>`).join("") || `<p class="muted">No study materials yet.</p>`; }
 
-    function selectStudentProfile(kid) {
-      selectedMenuKey = kid;
-      const store = getDb();
-      const stu = store.users.find(u => u.role === "student" && feeKey(u) === kid);
-      const box = document.getElementById("teacherSelectedProfile");
-      if (!stu) return box.classList.add("hidden");
-      const f = store.studentsFee[kid] || { amount: 2000, paid: false };
-      const att = store.attendance[`${store.selectedDate}_${kid}`] || "Present";
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <h4 style="margin:0 0 6px;">${esc(stu.name)}</h4>
-        <p class="muted">Class: ${esc(stu.className)} • Roll: ${esc(stu.roll)} • Attendance: ${esc(att)} • Fee: ${f.paid ? "Paid" : `₹${f.amount} Due`}</p>
-        <div class="row2">
-          <div class="pw-box"><input id="stuOldPassInput" type="password" placeholder="Old Password" /><button type="button" class="eye-btn" data-target="stuOldPassInput">👁</button></div>
-          <div class="pw-box"><input id="stuNewPassInput" type="password" placeholder="New Password" /><button type="button" class="eye-btn" data-target="stuNewPassInput">👁</button></div>
-        </div>
-        <button type="button" class="btn-primary" onclick="teacherChangeStudentPassword('${esc(kid)}')">Change Student Password</button>
-      `;
-    }
+    function populateCertStudentSelector() { const store = getDb(), list = store.users.filter(x => x.role === "student" && x.school === store.session.school); document.getElementById("certStudent").innerHTML = list.map(s => `<option value="${esc(feeKey(s))}">${esc(s.name)} (${esc(s.className)} • ${esc(s.roll)})</option>`).join(""); }
+    function uploadCertificate() { const store = getDb(), u = store.session, studentKey = document.getElementById("certStudent").value, title = document.getElementById("certTitle").value.trim(), issuer = document.getElementById("certIssuer").value.trim() || u.name, f = document.getElementById("certFile").files?.[0]; if (!studentKey || !title || !f) return toast("Select student, title, and certificate file."); readFile(document.getElementById("certFile"), data => { store.certificates.unshift({ id: Date.now(), school: u.school, studentKey, title, issuer, fileData: data, fileName: f.name, date: store.selectedDate }); document.getElementById("certTitle").value = ""; document.getElementById("certFile").value = ""; save(); renderTeacherCerts(); toast("Certificate uploaded"); }); }
+    function renderTeacherCerts() { const store = getDb(), sc = store.session.school; document.getElementById("tcCertsList").innerHTML = store.certificates.filter(c => c.school === sc).map(c => { const stu = store.users.find(u => u.role === "student" && feeKey(u) === c.studentKey); return `<div class="item"><div style="display:flex;gap:10px;align-items:center;"><img class="cert-thumb" src="${c.fileData}" alt="Cert" /><div><strong>${esc(c.title)}</strong><div class="muted" style="margin:2px 0 0;">${esc(stu?.name || c.studentKey)} • ${esc(c.issuer)}</div></div></div><a class="btn-soft" style="text-decoration:none;" download="${esc(c.fileName || "certificate")}" href="${c.fileData}">View/Save</a></div>`; }).join("") || `<p class="muted">No certificates issued.</p>`; }
 
-    function teacherChangeStudentPassword(keyId) {
-      const store = getDb();
-      const oldPass = document.getElementById("stuOldPassInput").value;
-      const newPass = document.getElementById("stuNewPassInput").value;
-      const stu = store.users.find(u => u.role === "student" && feeKey(u) === keyId);
-      if (!stu) return toast("Student not found.");
-      if (stu.pass !== oldPass) return toast("Old password does not match.");
-      if (!newPass || newPass.length < 4) return toast("Enter a new password (min 4 chars).");
-      stu.pass = newPass;
-      save();
-      toast("Student password updated");
-      selectStudentProfile(keyId);
-    }
+    function createSchoolList(inputId) { const inp = document.getElementById(inputId), title = (inp?.value || "").trim(); if (!title) return; const store = getDb(); store.lists.unshift({ id: Date.now(), school: store.session.school, title, items: [] }); inp.value = ""; save(); renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher"); }
+    function addListItem(listId, inputId) { const inp = document.getElementById(inputId), text = (inp?.value || "").trim(); if (!text) return; const store = getDb(), l = store.lists.find(x => x.id === listId); l.items.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2,7)}`, text, done: false }); inp.value = ""; save(); renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher"); }
+    function toggleListItem(listId, itemId) { const store = getDb(), i = store.lists.find(x => x.id === listId)?.items.find(x => x.id === itemId); if (!i) return; i.done = !i.done; save(); renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher"); }
+    function deleteSchoolList(listId) { const store = getDb(); store.lists = store.lists.filter(x => x.id !== listId); save(); renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher"); }
+    function renderSchoolLists(role) { const store = getDb(), sc = store.session.school, box = document.getElementById(role === "head" ? "htListsContainer" : "tcListsContainer"); const lists = store.lists.filter(l => l.school === sc); box.innerHTML = lists.map(l => { const idInput = `li_${role}_${l.id}`; return `<div class="card"><div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">${esc(l.title)}</h3><button type="button" class="btn-danger" onclick="deleteSchoolList(${l.id})">Delete</button></div><div class="row2"><input id="${idInput}" placeholder="Add item..." /><button type="button" class="btn-soft" onclick="addListItem(${l.id},'${idInput}')">Add</button></div>${l.items.map(i => `<div class="list-row"><label class="list-check"><input type="checkbox" ${i.done?"checked":""} onchange="toggleListItem(${l.id},'${esc(i.id)}')" /><span class="${i.done?"list-done":""}">${esc(i.text)}</span></label></div>`).join("")}</div>`; }).join("") || `<div class="card"><p class="muted" style="margin:0;">No lists yet.</p></div>`; }
+
+    function renderCalendar(role) { const store = getDb(), sc = store.session.school, now = new Date(), y = now.getFullYear(), m = now.getMonth(), days = new Date(y, m+1, 0).getDate(), pre = `${y}-${String(m+1).padStart(2,"0")}`; const prefix = role === "head" ? "ht" : "tc"; let g = ""; for (let d = 1; d <= days; d++) { const ds = `${pre}-${String(d).padStart(2,"0")}`, hol = getHolidayForDate(store, sc, ds, store.session.inchargeClass || ""); g += `<div class="cal-day ${store.selectedDate===ds?"active":""} ${hol?"hol":""}" onclick="getDb().selectedDate='${ds}';save();renderCalendar('${role}');">${d}</div>`; } document.getElementById(`${prefix}CalGrid`).innerHTML = g; const hols = store.holidays.filter(h => h.school === sc); document.getElementById(`${prefix}HolList`).innerHTML = hols.map(h => `<div class="item"><div><strong>${esc(h.title)}</strong> <span class="pill holiday">${esc(h.scope === "school" ? "All School" : h.className)}</span></div><span class="pill">${esc(h.date)}</span></div>`).join("") || `<p class="muted">Sundays are automatically holidays. No extra holidays added yet.</p>`; }
+
+    function toggleStudentMenu(open) { document.getElementById("studentMenuModal").classList.toggle("hidden", !open); if (open) renderTeacherProfileMenu(); }
+    function renderTeacherProfileMenu() { const store = getDb(), list = store.users.filter(u => u.role === "student" && u.school === store.session.school); document.getElementById("teacherMenuList").innerHTML = list.map(s => `<div class="item"><div><strong>${esc(s.name)}</strong> • ${esc(s.className)} (${esc(s.roll)})</div><button type="button" class="btn-outline" onclick="selectStudentProfile('${esc(feeKey(s))}')">Open</button></div>`).join("") || `<p class="muted">No students.</p>`; if (selectedMenuKey) selectStudentProfile(selectedMenuKey); }
+    function selectStudentProfile(kid) { selectedMenuKey = kid; const store = getDb(), stu = store.users.find(u => u.role === "student" && feeKey(u) === kid), box = document.getElementById("teacherSelectedProfile"); if (!stu) return; box.classList.remove("hidden"); box.innerHTML = `<h4 style="margin:0 0 6px;">${esc(stu.name)}</h4><div class="row2"><div class="pw-box"><input id="stuOldPassInput" type="password" placeholder="Old Password" /><button type="button" class="eye-btn" data-target="stuOldPassInput">👁</button></div><div class="pw-box"><input id="stuNewPassInput" type="password" placeholder="New Password" /><button type="button" class="eye-btn" data-target="stuNewPassInput">👁</button></div></div><button type="button" class="btn-primary" onclick="teacherChangeStudentPassword('${esc(kid)}')">Change Password</button>`; }
+    function teacherChangeStudentPassword(kid) { const store = getDb(), oldP = document.getElementById("stuOldPassInput").value, newP = document.getElementById("stuNewPassInput").value, stu = store.users.find(u => u.role === "student" && feeKey(u) === kid); if (!stu || stu.pass !== oldP || newP.length < 4) return toast("Check old password & new password."); stu.pass = newP; save(); toast("Password updated"); }
 
     function renderStudent() {
-      const store = getDb(), u = store.session, kid = feeKey(u), f = store.studentsFee[kid] || { amount: 2000, paid: false };
-      document.getElementById("stClassPill").textContent = `${u.className} • Roll ${u.roll}`;
-      document.getElementById("stHello").textContent = `Hi, ${u.name}`;
-      document.getElementById("stAttPill").textContent = store.attendance[`${store.selectedDate}_${kid}`] || "Present";
-      document.getElementById("stFeePill").textContent = f.paid ? "Paid" : `₹${f.amount} Due`;
-    }
+      const store = getDb(), u = store.session, kid = feeKey(u), f = normalizeFee(store, kid), due = Math.max(0, f.total - f.given);
+      renderAvatar(document.getElementById("stAvatar"), u, (u.name || "S").slice(0,2).toUpperCase());
+      document.getElementById("stHello").textContent = u.name; document.getElementById("stSchoolLabel").textContent = store.schools[u.school]?.name || u.school;
+      document.getElementById("stClassVal").textContent = u.className; document.getElementById("stRollVal").textContent = u.roll;
+      document.getElementById("stFeeTotalVal").textContent = `₹${f.total}`; document.getElementById("stFeeGivenVal").textContent = `₹${f.given}`;
+      document.getElementById("stFeeDueVal").textContent = `₹${due}`;
+      const certs = store.certificates.filter(c => c.studentKey === kid);
+      document.getElementById("stCertCountVal").textContent = certs.length;
 
-    function addEvent(inputId) {
-      const store = getDb(), title = document.getElementById(inputId).value.trim(); if (!title) return;
-      store.events.push({ school: store.session.school, date: store.selectedDate, title });
-      document.getElementById(inputId).value = ""; save(); renderCalendar(store.session.role === "head_teacher" ? "head" : "teacher");
-    }
-
-    function renderCalendar(role) {
-      const store = getDb(), now = new Date(), y = now.getFullYear(), m = now.getMonth(), days = new Date(y, m + 1, 0).getDate(), pre = `${y}-${String(m + 1).padStart(2, "0")}`;
-      const prefix = role === "head" ? "ht" : "tc";
-      document.getElementById(`${prefix}CalDate`).textContent = store.selectedDate;
-      let g = "";
-      for (let d = 1; d <= days; d++) {
-        const ds = `${pre}-${String(d).padStart(2, "0")}`;
-        const hasEv = store.events.some(e => e.school === store.session.school && e.date === ds);
-        g += `<div class="cal-day ${store.selectedDate === ds ? "active" : ""} ${hasEv ? "ev" : ""}" onclick="getDb().selectedDate='${ds}';save();renderCalendar('${role}');">${d}</div>`;
+      let marked15 = 0, present15 = 0;
+      for (let i = 0; i < 15; i++) {
+        const ds = shiftDate(-i), val = store.attendance[`${ds}_${kid}`];
+        if (val) { marked15++; if (val === "Present") present15++; }
       }
-      document.getElementById(`${prefix}CalGrid`).innerHTML = g;
-      document.getElementById(`${prefix}EvList`).innerHTML = store.events.filter(e => e.school === store.session.school && e.date === store.selectedDate).map(e => `<div class="item"><strong>${esc(e.title)}</strong><span class="pill">${esc(e.date)}</span></div>`).join("") || `<p class="muted">No events.</p>`;
+      document.getElementById("stRateVal").textContent = `${marked15 ? Math.round((present15/marked15)*100) : 0}%`;
+
+      const hol = getHolidayForDate(store, u.school, store.selectedDate, u.className);
+      document.getElementById("stAttPill").textContent = hol ? hol.title : (store.attendance[`${store.selectedDate}_${kid}`] || "Unmarked");
+      render15DaysGrid("st15DaysBox", u);
+
+      const mats = store.studyMaterials.filter(m => m.school === u.school && m.className === u.className);
+      document.getElementById("stMatSubjectFilter").innerHTML = `<option value="">All Subjects</option>` + [...new Set(mats.map(m => m.subject))].map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      renderStudentMaterials();
+
+      document.getElementById("stCertsList").innerHTML = certs.map(c => `<div class="item"><div style="display:flex;gap:10px;align-items:center;"><img class="cert-thumb" src="${c.fileData}" alt="Cert" /><div><strong>${esc(c.title)}</strong><div class="muted" style="margin:2px 0 0;">${esc(c.issuer)} • ${esc(c.date)}</div></div></div><a class="btn-soft" style="text-decoration:none;" download="${esc(c.fileName || "certificate")}" href="${c.fileData}">Download</a></div>`).join("") || `<p class="muted">No certificates uploaded yet.</p>`;
+      document.getElementById("stHolList").innerHTML = store.holidays.filter(h => h.school === u.school && (h.scope === "school" || h.className === u.className)).map(h => `<div class="item"><strong>${esc(h.title)}</strong><span class="pill holiday">${esc(h.date)}</span></div>`).join("") || `<p class="muted">Sundays are automatically holidays.</p>`;
     }
 
-    function toggleAiDrawer(force) {
-      const el = document.getElementById("aiDrawer");
-      const open = typeof force === "boolean" ? force : el.classList.contains("hidden");
-      el.classList.toggle("hidden", !open);
-      document.getElementById("aiFab").classList.toggle("hidden", open);
-    }
+    function renderStudentMaterials() { const store = getDb(), u = store.session, sub = document.getElementById("stMatSubjectFilter").value; const mats = store.studyMaterials.filter(m => m.school === u.school && m.className === u.className && (!sub || m.subject === sub)); document.getElementById("stMaterialsList").innerHTML = mats.map(m => `<div class="item"><div><strong>${esc(m.title)}</strong> <span class="pill">${esc(m.subject)}</span></div>${m.fileData ? `<a class="btn-soft" style="text-decoration:none;" download="${esc(m.fileName || "material")}" href="${m.fileData}">Download</a>` : (m.link ? `<a class="btn-soft" style="text-decoration:none;" target="_blank" href="${esc(m.link)}">Open</a>` : "")}</div>`).join("") || `<p class="muted">No material for this filter.</p>`; }
 
-    function sendAi() {
-      const store = getDb(), inp = document.getElementById("aiInput"), text = inp.value.trim(); if (!text || !store.session) return;
-      inp.value = "";
-      const box = document.getElementById("aiBox");
-      box.insertAdjacentHTML("beforeend", `<div class="msg u">${esc(text)}</div>`);
-      const u = store.session;
-      const reply = u.school
-        ? `Summary for ${u.school}: ${store.users.filter(x => x.role === "student" && x.school === u.school).length} students, ${store.timetable.filter(x => x.school === u.school).length} timetable slots, ${store.lists.filter(x => x.school === u.school).length} lists.`
-        : `Platform totals: ${Object.keys(store.schools).length} schools, ${store.users.filter(x => x.role === "student").length} students.`;
-      box.insertAdjacentHTML("beforeend", `<div class="msg b">${esc(reply)}</div>`);
+    /* Intelligent Grow Bot */
+    function setGeminiKey() { const store = getDb(); const k = prompt("Paste Gemini API key (leave blank for offline intelligence):", store.aiApiKey || ""); if (k === null) return; store.aiApiKey = k.trim(); save(); toast(store.aiApiKey ? "Gemini AI connected" : "Offline AI active"); }
+    function clearAiHistory() { const store = getDb(); delete store.aiThreads[aiThreadKey()]; save(); renderAiHistory(); toast("Chat cleared"); }
+    function toggleAiDrawer(force) { const el = document.getElementById("aiDrawer"), open = typeof force === "boolean" ? force : el.classList.contains("hidden"); el.classList.toggle("hidden", !open); document.getElementById("aiFab").classList.toggle("hidden", open); if (open) renderAiHistory(); }
+    function quickAi(q) { document.getElementById("aiInput").value = q; sendAi(); }
+
+    function aiThreadKey() { const u = getDb().session; return u ? `${u.school || "admin"}_${u.email || u.keyId || u.role}` : "guest"; }
+    function renderAiHistory() {
+      const box = document.getElementById("aiBox"); if (!box) return;
+      const msgs = getDb().aiThreads[aiThreadKey()] || [];
+      box.innerHTML = msgs.length ? msgs.map(m => `<div class="msg ${m.role === "u" ? "u" : "b"}">${esc(m.text)}</div>`).join("") : `<div class="msg b">I'm Grow Bot. Ask me about attendance on any date, 15-day trends, holidays, fees, study material, or say "switch to Class 10".</div>`;
       box.scrollTop = box.scrollHeight;
     }
 
+    function buildLocalAiReply(text) {
+      const store = getDb(), u = store.session, q = text.toLowerCase();
+      const matchedClass = CLASSES.find(c => q.includes(c.toLowerCase()));
+      if ((q.includes("switch") || q.includes("open") || q.includes("select")) && matchedClass && u.role === "teacher") {
+        store.selectedClass = matchedClass; save(); switchTeacherTab("classes");
+        return `Switched your active class to ${matchedClass}.`;
+      }
+      const dateMatch = q.match(/\b(20\d\d-\d{2}-\d{2})\b/);
+      let targetDate = dateMatch ? dateMatch[1] : store.selectedDate;
+      if (q.includes("yesterday")) targetDate = shiftDate(-1);
+      if (q.includes("today")) targetDate = shiftDate(0);
+
+      if (q.includes("15") || q.includes("fifteen")) {
+        const lines = [];
+        for (let i = 0; i < 15; i++) {
+          const ds = shiftDate(-i), hol = getHolidayForDate(store, u.school, ds, u.className || u.inchargeClass || "");
+          if (hol) { lines.push(`${ds}: ${hol.title}`); continue; }
+          if (u.role === "student") lines.push(`${ds}: ${store.attendance[`${ds}_${feeKey(u)}`] || "Unmarked"}`);
+          else { const vals = store.users.filter(x => x.role === "student" && x.school === u.school).map(s => store.attendance[`${ds}_${feeKey(s)}`]).filter(Boolean); lines.push(`${ds}: ${vals.length ? `${vals.filter(v=>v==="Present").length}/${vals.length} Present` : "Unmarked"}`); }
+        }
+        return `15-Day Attendance:\n${lines.join("\n")}`;
+      }
+      if (q.includes("holiday") || q.includes("sunday")) {
+        const list = store.holidays.filter(h => h.school === u.school).map(h => `${h.date}: ${h.title} (${h.scope})`);
+        return `Sundays are holidays.\n${list.length ? list.join("\n") : "No extra holidays marked."}`;
+      }
+      if (q.includes("fee")) {
+        if (u.role === "student") { const f = normalizeFee(store, feeKey(u)); return `Your fees: Total ₹${f.total}, Given ₹${f.given}, Due ₹${Math.max(0, f.total - f.given)}.`; }
+        const totals = store.users.filter(x => x.role === "student" && x.school === u.school).reduce((acc, s) => { const f = normalizeFee(store, feeKey(s)); acc.total += f.total; acc.given += f.given; return acc; }, { total: 0, given: 0 });
+        return `School fees: Total ₹${totals.total}, Given ₹${totals.given}, Due ₹${Math.max(0, totals.total - totals.given)}.`;
+      }
+      if (q.includes("study") || q.includes("material") || q.includes("notes")) {
+        const mats = store.studyMaterials.filter(m => m.school === u.school && (!matchedClass || m.className === matchedClass) && (!u.className || m.className === u.className));
+        return mats.length ? `Study materials:\n${mats.map(m => `• ${m.title} (${m.className} - ${m.subject})`).join("\n")}` : "No study materials uploaded yet.";
+      }
+      const hol = getHolidayForDate(store, u.school, targetDate, matchedClass || u.className || u.inchargeClass || "");
+      if (hol) return `On ${targetDate}: ${hol.title}.`;
+      if (u.role === "student") return `On ${targetDate}, your attendance is: ${store.attendance[`${targetDate}_${feeKey(u)}`] || "Unmarked"}.`;
+      const stu = store.users.filter(x => x.role === "student" && x.school === u.school && (!matchedClass || x.className === matchedClass));
+      const vals = stu.map(s => store.attendance[`${targetDate}_${feeKey(s)}`]).filter(Boolean);
+      return `On ${targetDate}${matchedClass ? ` (${matchedClass})` : ""}: ${vals.length ? `${vals.filter(v=>v==="Present").length} Present, ${vals.filter(v=>v==="Absent").length} Absent, ${vals.filter(v=>v==="Late").length} Late` : "No attendance marked yet"}.`;
+    }
+
+    async function sendAi() {
+      const store = getDb(), inp = document.getElementById("aiInput"), text = inp.value.trim(); if (!text || !store.session) return;
+      inp.value = "";
+      const key = aiThreadKey();
+      store.aiThreads[key] = store.aiThreads[key] || [];
+      store.aiThreads[key].push({ role: "u", text });
+      let reply = buildLocalAiReply(text);
+      if (store.aiApiKey) {
+        try {
+          const history = store.aiThreads[key].slice(-8).map(m => ({ role: m.role === "u" ? "user" : "model", parts: [{ text: m.text }] }));
+          const fact = `Fact context for ${store.session.role} in ${store.session.school || "admin"} (date=${store.selectedDate}, activeClass=${store.selectedClass || store.session.className || "none"}): ${reply}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(store.aiApiKey)}`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: "You are Grow Bot inside Grow Schools. Use the supplied fact context accurately, be conversational and concise, and never invent attendance or fee numbers." }] },
+              contents: [...history.slice(0, -1), { role: "user", parts: [{ text: `${fact}\n\nUser: ${text}` }] }]
+            })
+          });
+          const data = await res.json();
+          const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (aiText) reply = aiText.trim();
+        } catch {}
+      }
+      store.aiThreads[key].push({ role: "b", text: reply });
+      save(); renderAiHistory();
+    }
+
     document.getElementById("admLogo").onchange = e => readFile(e.target, d => { admLogoData = d; toast("Logo ready"); });
-    document.getElementById("htBrandLogo").onchange = e => readFile(e.target, d => {
-      htLogoData = d;
-      const store = getDb();
-      const sc = store.session?.school && store.schools[store.session.school];
-      if (sc) { sc.logo = d; setTheme(store.session.school); scheduleSave("Logo auto-saved"); }
-      else toast("Logo ready");
-    });
+    document.getElementById("htBrandLogo").onchange = e => readFile(e.target, d => { htLogoData = d; const sc = getDb().schools[getDb().session?.school]; if (sc) { sc.logo = d; setTheme(getDb().session.school); scheduleSave("Logo auto-saved"); } });
+    document.getElementById("tcPhotoInput").onchange = e => readFile(e.target, d => { const u = getDb().session; u.photo = d; const rec = getDb().users.find(x => x.email === u.email); if (rec) rec.photo = d; save(); setTheme(u.school); renderTeacher(); toast("Photo updated"); });
+    document.getElementById("stPhotoInput").onchange = e => readFile(e.target, d => { const u = getDb().session; u.photo = d; const rec = getDb().users.find(x => feeKey(x) === feeKey(u)); if (rec) rec.photo = d; save(); setTheme(u.school); renderStudent(); toast("Photo updated"); });
     setTheme(null);
     if (getDb().session) showRoleApp();
   </script>
