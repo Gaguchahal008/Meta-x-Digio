@@ -187,7 +187,6 @@
     .flex-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(15, 118, 110, 0.12); color: var(--primary); }
-    .pill.due { background: #fef3c7; color: #92400e; }
     .pill.incharge { background: #dbeafe; color: #1d4ed8; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
@@ -217,6 +216,8 @@
     .modal-panel { position: relative; z-index: 2; width: min(680px, 100%); max-height: 86vh; overflow-y: auto; background: #fff; color: var(--ink); border-radius: 26px 26px 0 0; padding: 22px; }
     .terms-body h4 { margin: 14px 0 4px; font-size: 14px; color: var(--ink); }
     .terms-body p { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .modal-status { background: #f1f5f9; color: #0f172a; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+    .modal-status.err { background: var(--danger-bg); color: var(--danger); }
 
     .ai-fab {
       position: fixed; right: 18px; bottom: 20px; z-index: 45;
@@ -289,14 +290,14 @@
       <h2 style="text-align:center;margin:0 0 4px;">Grow Schools</h2>
       <p class="muted" style="text-align:center;">Sign in to open your workspace</p>
       <div class="role-tabs">
-        <button type="button" id="tabStaffLogin" class="active" onclick="setLoginMode('staff')">Admin / Staff</button>
+        <button type="button" id="tabStaffLogin" class="active" onclick="setLoginMode('staff')">Staff</button>
         <button type="button" id="tabStudentLogin" onclick="setLoginMode('student')">Student</button>
       </div>
       <div id="loginErr" class="login-err hidden" role="alert"></div>
       <form onsubmit="event.preventDefault(); login();">
         <div id="staffLoginFields">
-          <div class="stack"><label for="inCode">School Code (Admin leaves blank)</label><input id="inCode" placeholder="e.g. GS-101" /></div>
-          <div class="stack"><label for="inEmail">Email</label><input id="inEmail" placeholder="Admin@grow" /></div>
+          <div class="stack"><label for="inCode">School Code</label><input id="inCode" placeholder="e.g. GS-101" /></div>
+          <div class="stack"><label for="inEmail">Email</label><input id="inEmail" placeholder="name@school.edu" /></div>
         </div>
         <div id="studentLoginFields" class="hidden">
           <div class="stack"><label for="stuCode">School Code</label><input id="stuCode" placeholder="e.g. GS-101" /></div>
@@ -312,7 +313,7 @@
         <button type="submit" class="btn-primary btn-full">Login</button>
       </form>
       <div style="text-align:center;margin-top:10px;">
-        <button type="button" class="terms-link" onclick="openForgotModal()">Forgot password (Head / Teacher)</button>
+        <button type="button" class="terms-link" onclick="openForgotModal()">Forgot password</button>
       </div>
       <p class="muted" style="text-align:center;margin:10px 0 0;font-size:12px;">
         Read our <button type="button" class="terms-link" onclick="openTermsModal()">terms and conditions</button>.
@@ -324,7 +325,7 @@
   <main id="adminApp" class="shell hidden rise">
     <div class="stats">
       <div class="stat"><strong id="admSchoolsCount">0</strong><span>Schools</span></div>
-      <div class="stat"><strong id="admHeadsCount">0</strong><span>Head Teachers</span></div>
+      <div class="stat"><strong id="admHeadsCount">0</strong><span>Leads</span></div>
       <div class="stat"><strong id="admStudentsCount">0</strong><span>Students</span></div>
     </div>
     <div class="card flex-row">
@@ -347,8 +348,8 @@
         <input id="admLogo" type="file" accept="image/*" />
       </div>
       <div class="row2">
-        <input id="admHtName" placeholder="Head Teacher Name" />
-        <input id="admHtEmail" placeholder="Head Teacher Email" />
+        <input id="admHtName" placeholder="Primary Lead Name" />
+        <input id="admHtEmail" placeholder="Primary Lead Email" />
         <div class="pw-box"><input id="admHtPass" type="password" placeholder="Password" /><button type="button" class="eye-btn" data-target="admHtPass">👁</button></div>
       </div>
       <button type="button" class="btn-primary" onclick="adminCreateSchool()">Create School</button>
@@ -361,19 +362,19 @@
     <div class="seg">
       <button type="button" id="htSegStaff" class="active" onclick="switchSub('head','staff')">Staff &amp; Brand</button>
       <button type="button" id="htSegOps" onclick="switchSub('head','ops')">Timetable &amp; Exams</button>
-      <button type="button" id="htSegCampus" onclick="switchSub('head','campus')">Library/Hostel/Certs</button>
+      <button type="button" id="htSegCampus" onclick="switchSub('head','campus')">Library</button>
       <button type="button" id="htSegCal" onclick="switchSub('head','cal')">Calendar</button>
     </div>
     <div id="headSubStaff">
       <div class="card">
-        <h3>Add Teacher</h3>
+        <h3>Add Staff Member</h3>
         <div class="row2">
-          <input id="htAddName" placeholder="Teacher Name" />
-          <input id="htAddSub" placeholder="Subject" />
-          <input id="htAddEmail" placeholder="Teacher Email" />
+          <input id="htAddName" placeholder="Name" />
+          <input id="htAddSub" placeholder="Department / Subject" />
+          <input id="htAddEmail" placeholder="Email" />
           <div class="pw-box"><input id="htAddPass" type="password" placeholder="Password" /><button type="button" class="eye-btn" data-target="htAddPass">👁</button></div>
         </div>
-        <button type="button" class="btn-primary" onclick="headAddTeacher()">Add Teacher</button>
+        <button type="button" class="btn-primary" onclick="headAddTeacher()">Add Member</button>
         <div id="htTeachersList" style="margin-top:12px;"></div>
       </div>
       <div class="card">
@@ -389,12 +390,12 @@
     </div>
     <div id="headSubOps" class="hidden">
       <div class="card">
-        <h3>Timetable &amp; Leave Cover</h3>
+        <h3>Timetable</h3>
         <div class="row2">
           <select id="ttClass"></select>
           <input id="ttPeriod" placeholder="Period (e.g. P2 09:30)" />
           <input id="ttSubject" placeholder="Subject" />
-          <input id="ttTeacher" placeholder="Teacher Email" />
+          <input id="ttTeacher" placeholder="Member Email" />
           <input id="ttRoom" placeholder="Room" />
         </div>
         <button type="button" class="btn-primary" onclick="addTimetableSlot()">Add Slot</button>
@@ -441,7 +442,7 @@
     </div>
     <div id="teacherSubWork">
       <div class="card">
-        <strong id="tcRankBadge">Teacher</strong>
+        <strong id="tcRankBadge">Faculty</strong>
         <div class="muted" id="tcInchargeNote" style="margin:2px 0 0;"></div>
       </div>
       <div class="card" id="tcEnrollCard">
@@ -487,29 +488,62 @@
     </div>
   </main>
 
-  <!-- FORGOT PASSWORD MODAL (HEAD / TEACHER EMAILJS OTP) -->
-  <aside id="forgotModal" class="modal hidden" role="dialog" aria-label="Reset Staff Password">
+  <!-- STEP 1: REQUEST RECOVERY CODE -->
+  <aside id="forgotModal" class="modal hidden" role="dialog" aria-label="Account Recovery">
     <div class="modal-bg" onclick="closeForgotModal()"></div>
     <div class="modal-panel rise">
       <div class="flex-row" style="margin-bottom:10px;">
-        <h3 style="margin:0;">Reset Head / Teacher Password</h3>
+        <h3 style="margin:0;">Account Recovery</h3>
         <button type="button" class="btn-soft" onclick="closeForgotModal()">Close</button>
       </div>
+      <div id="fpStatus" class="modal-status hidden"></div>
       <div class="stack"><label for="fpCode">School Code</label><input id="fpCode" placeholder="e.g. GS-101" /></div>
-      <div class="stack"><label for="fpEmail">Staff Email</label><input id="fpEmail" placeholder="teacher@school.edu" /></div>
-      <button type="button" class="btn-outline btn-full" onclick="requestResetCode()">Send 6-Digit Code</button>
-      <div id="fpVerifyStep" class="hidden" style="margin-top:12px;">
-        <div class="stack"><label for="fpOtp">Verification Code</label><input id="fpOtp" placeholder="6-digit code" /></div>
-        <div class="stack">
-          <label for="fpNewPass">New Password</label>
-          <div class="pw-box"><input id="fpNewPass" type="password" placeholder="New password" /><button type="button" class="eye-btn" data-target="fpNewPass">👁</button></div>
-        </div>
-        <button type="button" class="btn-primary btn-full" onclick="confirmPasswordReset()">Verify &amp; Save Password</button>
+      <div class="stack"><label for="fpEmail">Email</label><input id="fpEmail" placeholder="name@school.edu" /></div>
+      <button type="button" id="fpSendBtn" class="btn-primary btn-full" onclick="requestResetCode()">Send Verification Code</button>
+    </div>
+  </aside>
+
+  <!-- STEP 2: CODE VERIFICATION WINDOW -->
+  <aside id="verifyCodeModal" class="modal hidden" role="dialog" aria-label="Verify Code">
+    <div class="modal-bg" onclick="closeVerifyCodeModal()"></div>
+    <div class="modal-panel rise">
+      <div class="flex-row" style="margin-bottom:10px;">
+        <h3 style="margin:0;">Verify Code</h3>
+        <button type="button" class="btn-soft" onclick="closeVerifyCodeModal()">Close</button>
+      </div>
+      <p id="vcTargetInfo" class="muted"></p>
+      <div id="vcStatus" class="modal-status hidden"></div>
+      <div class="stack"><label for="vcOtp">6-Digit Verification Code</label><input id="vcOtp" inputmode="numeric" maxlength="6" placeholder="000000" /></div>
+      <button type="button" class="btn-primary btn-full" onclick="verifyRecoveryCode()">Verify Code</button>
+      <div style="text-align:center;margin-top:10px;">
+        <button type="button" class="terms-link" onclick="resendRecoveryCode()">Resend code</button>
       </div>
     </div>
   </aside>
 
-  <!-- TEACHER 3-LINE STUDENT PROFILE & OLD-PASSWORD RESET MODAL -->
+  <!-- STEP 3: ACCOUNT-SPECIFIC PASSWORD CHANGE WINDOW -->
+  <aside id="resetPassModal" class="modal hidden" role="dialog" aria-label="Change Password">
+    <div class="modal-bg" onclick="closeResetPassModal()"></div>
+    <div class="modal-panel rise">
+      <div class="flex-row" style="margin-bottom:10px;">
+        <h3 style="margin:0;">Change Password</h3>
+        <button type="button" class="btn-soft" onclick="closeResetPassModal()">Close</button>
+      </div>
+      <p id="rpAccountInfo" class="muted"></p>
+      <div id="rpStatus" class="modal-status hidden"></div>
+      <div class="stack">
+        <label for="rpNewPass">New Password</label>
+        <div class="pw-box"><input id="rpNewPass" type="password" placeholder="New password (min 6 chars)" /><button type="button" class="eye-btn" data-target="rpNewPass">👁</button></div>
+      </div>
+      <div class="stack">
+        <label for="rpConfirmPass">Confirm Password</label>
+        <div class="pw-box"><input id="rpConfirmPass" type="password" placeholder="Re-enter new password" /><button type="button" class="eye-btn" data-target="rpConfirmPass">👁</button></div>
+      </div>
+      <button type="button" class="btn-primary btn-full" onclick="saveRecoveredPassword()">Update Password</button>
+    </div>
+  </aside>
+
+  <!-- STUDENT PROFILE & OLD-PASSWORD RESET MODAL -->
   <aside id="studentMenuModal" class="modal hidden" role="dialog" aria-label="Student Profiles">
     <div class="modal-bg" onclick="toggleStudentMenu(false)"></div>
     <div class="modal-panel rise">
@@ -533,8 +567,8 @@
       <div class="terms-body">
         <h4>1. Acceptance</h4>
         <p>By continuing into Grow Schools, you agree to these terms and your institution's policies.</p>
-        <h4>2. Staff &amp; Student Credentials</h4>
-        <p>Staff accounts do not require verification on creation; email OTP reset is provided for forgotten staff passwords. Student passwords can only be changed with the existing password set at enrollment.</p>
+        <h4>2. Credentials &amp; Recovery</h4>
+        <p>Account recovery uses email code verification before opening the password update screen. Student passwords can only be changed with the existing password set at enrollment.</p>
         <h4>3. Storage &amp; Liability</h4>
         <p>Records are stored in browser storage via <code>grow-data.js</code>. Export JSON backups regularly (&copy; 2026 Growx. All rights are reserved).</p>
       </div>
@@ -568,18 +602,20 @@
     }
 
     async function sendOtpEmail(email, code, schoolCode = "") {
-      if (!window.emailjs) {
+      if (!window.emailjs || typeof window.emailjs.send !== "function") {
         throw new Error("EmailJS SDK did not load.");
       }
       return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
         to_email: email,
+        email: email,
+        user_email: email,
         otp_code: code,
         school_code: schoolCode
       });
     }
 
     const { ADMIN_EMAIL, ADMIN_PASS, CLASSES, JUNIOR_CLASSES, GrowStore } = window;
-    let admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, selectedMenuKey = "";
+    let admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedMenuKey = "";
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     let db = GrowStore.load();
     const save = () => GrowStore.save(db);
@@ -623,39 +659,119 @@
       if (!db.session) document.body.classList.add("login-mode");
     }
 
+    function setBoxStatus(id, msg, isErr = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) return el.classList.add("hidden");
+      el.textContent = msg;
+      el.classList.toggle("err", isErr);
+      el.classList.remove("hidden");
+    }
+
     function openTermsModal() { document.getElementById("termsModal").classList.remove("hidden"); }
     function closeTermsModal() { document.getElementById("termsModal").classList.add("hidden"); }
-    function openForgotModal() { pendingReset = null; document.getElementById("fpVerifyStep").classList.add("hidden"); document.getElementById("forgotModal").classList.remove("hidden"); }
+
+    function openForgotModal() {
+      pendingReset = null;
+      verifiedAccount = null;
+      setBoxStatus("fpStatus", "");
+      document.getElementById("forgotModal").classList.remove("hidden");
+    }
     function closeForgotModal() { document.getElementById("forgotModal").classList.add("hidden"); }
+    function closeVerifyCodeModal() { document.getElementById("verifyCodeModal").classList.add("hidden"); }
+    function closeResetPassModal() { document.getElementById("resetPassModal").classList.add("hidden"); }
+
+    async function dispatchOtp(code, email) {
+      const user = db.users.find(
+        u => (u.role === "head_teacher" || u.role === "teacher") &&
+             String(u.school || "").toUpperCase() === code &&
+             String(u.email || "").toLowerCase() === email
+      );
+      if (!user) return { ok: false, message: "No matching account found for that code and email." };
+
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      const res = await sendOtpEmail(email, otp, code);
+      if (res && typeof res.status === "number" && res.status >= 400) {
+        return { ok: false, message: res.text || "Email delivery failed." };
+      }
+      pendingReset = { code, email, otp, expiresAt: Date.now() + 10 * 60 * 1000 };
+      return { ok: true };
+    }
 
     async function requestResetCode() {
       const code = document.getElementById("fpCode").value.trim().toUpperCase();
       const email = document.getElementById("fpEmail").value.trim().toLowerCase();
-      const user = db.users.find(u => (u.role === "head_teacher" || u.role === "teacher") && String(u.school || "").toUpperCase() === code && String(u.email || "").toLowerCase() === email);
-      if (!user) return toast("No Head Teacher or Teacher matches that code and email.");
-      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      if (!code || !email) return setBoxStatus("fpStatus", "Enter both School Code and Email.", true);
+
+      const btn = document.getElementById("fpSendBtn");
+      btn.disabled = true;
+      setBoxStatus("fpStatus", "Sending verification code...");
       try {
-        await sendOtpEmail(email, otp, code);
-        pendingReset = { code, email, otp, expiresAt: Date.now() + 10 * 60 * 1000 };
-        document.getElementById("fpVerifyStep").classList.remove("hidden");
-        toast("6-digit code sent via EmailJS");
+        const out = await dispatchOtp(code, email);
+        if (!out.ok) return setBoxStatus("fpStatus", out.message, true);
+        closeForgotModal();
+        document.getElementById("vcOtp").value = "";
+        setBoxStatus("vcStatus", "");
+        document.getElementById("vcTargetInfo").textContent = `Code sent to ${email} (${code}). Valid for 10 minutes.`;
+        document.getElementById("verifyCodeModal").classList.remove("hidden");
+        toast("Verification code sent");
       } catch (err) {
-        toast(err.message || "Failed to send OTP email.");
+        const detail = err?.text || err?.message || "Could not send email. Check EmailJS template & domain settings.";
+        setBoxStatus("fpStatus", detail, true);
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    function confirmPasswordReset() {
-      const otp = document.getElementById("fpOtp").value.trim();
-      const newPass = document.getElementById("fpNewPass").value;
-      if (!pendingReset || Date.now() > pendingReset.expiresAt) return toast("Code expired. Send a new one.");
-      if (otp !== pendingReset.otp) return toast("Invalid verification code.");
-      if (newPass.length < 6) return toast("Use at least 6 characters.");
-      const user = db.users.find(u => (u.role === "head_teacher" || u.role === "teacher") && String(u.school || "").toUpperCase() === pendingReset.code && String(u.email || "").toLowerCase() === pendingReset.email);
-      if (!user) return toast("Account not found.");
-      user.pass = newPass;
+    async function resendRecoveryCode() {
+      if (!pendingReset) return;
+      setBoxStatus("vcStatus", "Resending code...");
+      try {
+        const out = await dispatchOtp(pendingReset.code, pendingReset.email);
+        if (!out.ok) return setBoxStatus("vcStatus", out.message, true);
+        setBoxStatus("vcStatus", "New code sent to your email.");
+        toast("New code sent");
+      } catch (err) {
+        setBoxStatus("vcStatus", err?.text || err?.message || "Resend failed.", true);
+      }
+    }
+
+    function verifyRecoveryCode() {
+      const otp = document.getElementById("vcOtp").value.trim();
+      if (!pendingReset || Date.now() > pendingReset.expiresAt) {
+        return setBoxStatus("vcStatus", "Code expired. Tap Resend code.", true);
+      }
+      if (otp !== pendingReset.otp) {
+        return setBoxStatus("vcStatus", "Invalid verification code.", true);
+      }
+      verifiedAccount = { code: pendingReset.code, email: pendingReset.email };
       pendingReset = null;
+      closeVerifyCodeModal();
+      document.getElementById("rpNewPass").value = "";
+      document.getElementById("rpConfirmPass").value = "";
+      setBoxStatus("rpStatus", "");
+      document.getElementById("rpAccountInfo").textContent = `Updating password for ${verifiedAccount.email} (${verifiedAccount.code})`;
+      document.getElementById("resetPassModal").classList.remove("hidden");
+    }
+
+    function saveRecoveredPassword() {
+      if (!verifiedAccount) return setBoxStatus("rpStatus", "Verify your code first.", true);
+      const p1 = document.getElementById("rpNewPass").value;
+      const p2 = document.getElementById("rpConfirmPass").value;
+      if (p1.length < 6) return setBoxStatus("rpStatus", "Use at least 6 characters.", true);
+      if (p1 !== p2) return setBoxStatus("rpStatus", "Passwords do not match.", true);
+
+      const user = db.users.find(
+        u => (u.role === "head_teacher" || u.role === "teacher") &&
+             String(u.school || "").toUpperCase() === verifiedAccount.code &&
+             String(u.email || "").toLowerCase() === verifiedAccount.email
+      );
+      if (!user) return setBoxStatus("rpStatus", "Account not found.", true);
+
+      user.pass = p1;
+      verifiedAccount = null;
       save();
-      closeForgotModal();
+      closeResetPassModal();
       toast("Password updated");
     }
 
@@ -705,7 +821,7 @@
       const sc = code && db.schools[code];
       document.documentElement.style.setProperty("--primary", sc?.primary || "#0f766e");
       document.getElementById("topTitle").textContent = sc?.name || "Grow Schools";
-      document.getElementById("topSub").textContent = sc?.desc || (db.session ? db.session.role.replace("_", " ").toUpperCase() : "Sign in to continue");
+      document.getElementById("topSub").textContent = sc?.desc || (db.session ? "Workspace" : "Sign in to continue");
       const box = document.getElementById("topLogo");
       box.innerHTML = sc?.logo ? `<img src="${esc(sc.logo)}" alt="Logo" />` : `<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 8.5L12 14L20 10V17H22V8.5L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 16.68L5 13.18Z"/></svg>`;
     }
@@ -717,13 +833,13 @@
         const code = document.getElementById("stuCode").value.trim().toUpperCase();
         const roll = document.getElementById("stuRoll").value.trim().toLowerCase();
         const stu = db.users.find(x => x.role === "student" && String(x.school || "").toUpperCase() === code && String(x.roll || "").trim().toLowerCase() === roll && x.pass === pass);
-        if (!stu) return setLoginError("Invalid school code, roll no, or password.");
+        if (!stu) return setLoginError("Invalid credentials.");
         db.session = stu; save(); showRoleApp(); return;
       }
       const code = document.getElementById("inCode").value.trim().toUpperCase();
       const email = document.getElementById("inEmail").value.trim().toLowerCase();
-      if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-        db.session = { role: "platform_admin", school: null, name: "Grow Schools Admin", email: ADMIN_EMAIL, pass: ADMIN_PASS };
+      if (!code && email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+        db.session = { role: "platform_admin", school: null, name: "Grow Schools", email: ADMIN_EMAIL, pass: ADMIN_PASS };
         save(); showRoleApp(); return;
       }
       const u = db.users.find(x => (x.role === "head_teacher" || x.role === "teacher") && String(x.email || "").trim().toLowerCase() === email && x.pass === pass);
@@ -780,10 +896,10 @@
       const name = document.getElementById("admName").value.trim();
       const primary = document.getElementById("admColor").value || "#0f766e";
       const desc = document.getElementById("admDesc").value.trim();
-      const htName = document.getElementById("admHtName").value.trim() || "Head Teacher";
+      const htName = document.getElementById("admHtName").value.trim() || "Primary Lead";
       const htEmail = document.getElementById("admHtEmail").value.trim().toLowerCase();
       const htPass = document.getElementById("admHtPass").value;
-      if (!code || !name || !htEmail || !htPass) return toast("Fill school and Head Teacher details.");
+      if (!code || !name || !htEmail || !htPass) return toast("Fill school and lead details.");
       if (db.schools[code]) return toast("Code already exists.");
       db.schools[code] = { name, desc, primary, logo: admLogoData };
       db.users.push({ role: "head_teacher", school: code, name: htName, email: htEmail, pass: htPass });
@@ -805,10 +921,10 @@
       const subject = document.getElementById("htAddSub").value.trim() || "Faculty";
       const email = document.getElementById("htAddEmail").value.trim().toLowerCase();
       const pass = document.getElementById("htAddPass").value;
-      if (!name || !email || !pass) return toast("Fill teacher details.");
+      if (!name || !email || !pass) return toast("Fill member details.");
       db.users.push({ role: "teacher", school: sc, name, subject, email, pass, isIncharge: false, inchargeClass: "" });
       ["htAddName","htAddSub","htAddEmail","htAddPass"].forEach(id => document.getElementById(id).value = "");
-      save(); renderHead(); toast("Teacher added");
+      save(); renderHead(); toast("Member added");
     }
 
     function toggleIncharge(email, cls) {
@@ -837,7 +953,7 @@
       document.getElementById("htBrandDesc").value = info.desc || "";
       document.getElementById("htBrandColor").value = info.primary || "#0f766e";
       const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      document.getElementById("htTeachersList").innerHTML = db.users.filter(u => u.role === "teacher" && u.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> • ${esc(t.subject)} ${t.isIncharge ? `<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>` : ""}<div class="muted" style="margin:2px 0 0;">${esc(t.email)}</div></div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No teachers yet.</p>`;
+      document.getElementById("htTeachersList").innerHTML = db.users.filter(u => u.role === "teacher" && u.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> • ${esc(t.subject)} ${t.isIncharge ? `<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>` : ""}<div class="muted" style="margin:2px 0 0;">${esc(t.email)}</div></div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No members yet.</p>`;
     }
 
     function addTimetableSlot() {
@@ -888,7 +1004,7 @@
 
     function renderTeacher() {
       const u = db.session;
-      document.getElementById("tcRankBadge").innerHTML = u.isIncharge ? `Class Incharge <span class="pill incharge">${esc(u.inchargeClass)}</span>` : "Subject Teacher";
+      document.getElementById("tcRankBadge").innerHTML = u.isIncharge ? `Class Incharge <span class="pill incharge">${esc(u.inchargeClass)}</span>` : "Faculty";
       document.getElementById("tcInchargeNote").textContent = u.isIncharge ? `Can enroll ${u.inchargeClass}.` : "View & attendance mode.";
       document.getElementById("tcEnrollCard").classList.toggle("hidden", !u.isIncharge);
       document.getElementById("tcAttDate").value = db.selectedDate;
