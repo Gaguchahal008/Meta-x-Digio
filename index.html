@@ -98,6 +98,7 @@
     .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
     .btn-soft { background: #e2e8f0; color: var(--ink); }
     .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .btn-full { width: 100%; }
     .flex-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 
@@ -115,6 +116,11 @@
     .att-btn.active.p { background: #15803d; color: #fff; }
     .att-btn.active.a { background: #b91c1c; color: #fff; }
     .att-btn.active.l { background: #b45309; color: #fff; }
+
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--line); margin-bottom: 7px; }
+    .list-check { display: flex; align-items: center; gap: 9px; flex: 1; cursor: pointer; font-size: 13.5px; }
+    .list-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+    .list-done { text-decoration: line-through; color: var(--muted); }
 
     .seg { display: flex; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 16px; margin-bottom: 12px; overflow-x: auto; }
     .seg button { flex: 1; white-space: nowrap; background: transparent; color: var(--muted); padding: 9px 11px; border-radius: 12px; font-size: 12px; }
@@ -235,7 +241,7 @@
       <div class="stat"><strong id="admStudentsCount">0</strong><span>Students</span></div>
     </div>
     <div class="card flex-row">
-      <div><strong>Persistent Store</strong><div class="muted" style="margin:2px 0 0;">Export/import JSON backups anytime.</div></div>
+      <div><strong>Persistent Store</strong><div class="muted" style="margin:2px 0 0;">Auto-saves changes &amp; supports JSON backups.</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn-soft" onclick="exportBackup()">Export JSON</button>
         <button type="button" class="btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
@@ -269,6 +275,7 @@
       <button type="button" id="htSegStaff" class="active" onclick="switchSub('head','staff')">Staff &amp; Brand</button>
       <button type="button" id="htSegOps" onclick="switchSub('head','ops')">Timetable &amp; Exams</button>
       <button type="button" id="htSegCampus" onclick="switchSub('head','campus')">Library</button>
+      <button type="button" id="htSegLists" onclick="switchSub('head','lists')">Lists</button>
       <button type="button" id="htSegCal" onclick="switchSub('head','cal')">Calendar</button>
     </div>
     <div id="headSubStaff">
@@ -286,9 +293,9 @@
       <div class="card">
         <h3>School Branding</h3>
         <div class="row2">
-          <input id="htBrandName" placeholder="School Name" />
-          <input id="htBrandDesc" placeholder="Description" />
-          <input id="htBrandColor" type="color" value="#0f766e" />
+          <input id="htBrandName" placeholder="School Name" data-autosave="brand" />
+          <input id="htBrandDesc" placeholder="Description" data-autosave="brand" />
+          <input id="htBrandColor" type="color" value="#0f766e" data-autosave="brand" />
           <input id="htBrandLogo" type="file" accept="image/*" />
         </div>
         <button type="button" class="btn-soft" onclick="headSaveBrand()">Save Branding</button>
@@ -331,6 +338,16 @@
         <div id="htLibraryList" style="margin-top:12px;"></div>
       </div>
     </div>
+    <div id="headSubLists" class="hidden">
+      <div class="card">
+        <h3>Create List</h3>
+        <div class="row2">
+          <input id="htListTitle" placeholder="e.g. Exam Prep Checklist, Purchase List" onkeydown="if(event.key==='Enter')createSchoolList('htListTitle')" />
+          <button type="button" class="btn-primary" onclick="createSchoolList('htListTitle')">Create List</button>
+        </div>
+      </div>
+      <div id="htListsContainer"></div>
+    </div>
     <div id="headSubCal" class="card hidden">
       <div class="flex-row"><h3 style="margin:0;">School Calendar</h3><span class="pill" id="htCalDate"></span></div>
       <div id="htCalGrid" class="cal-grid"></div>
@@ -344,6 +361,7 @@
     <div class="seg">
       <button type="button" id="tcSegWork" class="active" onclick="switchSub('teacher','work')">Students</button>
       <button type="button" id="tcSegAtt" onclick="switchSub('teacher','att')">Attendance</button>
+      <button type="button" id="tcSegLists" onclick="switchSub('teacher','lists')">Lists</button>
       <button type="button" id="tcSegCal" onclick="switchSub('teacher','cal')">Calendar</button>
     </div>
     <div id="teacherSubWork">
@@ -373,6 +391,16 @@
         <input type="date" id="tcAttDate" style="width:auto;" onchange="renderTeacherAttendance()" />
       </div>
       <div id="tcAttList"></div>
+    </div>
+    <div id="teacherSubLists" class="hidden">
+      <div class="card">
+        <h3>Create List</h3>
+        <div class="row2">
+          <input id="tcListTitle" placeholder="e.g. Lab Items, Pending Tasks" onkeydown="if(event.key==='Enter')createSchoolList('tcListTitle')" />
+          <button type="button" class="btn-primary" onclick="createSchoolList('tcListTitle')">Create List</button>
+        </div>
+      </div>
+      <div id="tcListsContainer"></div>
     </div>
     <div id="teacherSubCal" class="card hidden">
       <div class="flex-row"><h3 style="margin:0;">Calendar</h3><span class="pill" id="tcCalDate"></span></div>
@@ -476,7 +504,7 @@
         <h4>2. Credentials &amp; Recovery</h4>
         <p>Account recovery uses email code verification before opening the password update screen. Student passwords can only be changed with the existing password set at enrollment.</p>
         <h4>3. Storage &amp; Liability</h4>
-        <p>Records are stored in browser storage via <code>grow-data.js</code>. Export JSON backups regularly (&copy; 2026 Growx. All rights are reserved).</p>
+        <p>Records are stored automatically in browser storage via <code>grow-data.js</code>. Export JSON backups regularly (&copy; 2026 Growx. All rights are reserved).</p>
       </div>
     </div>
   </aside>
@@ -539,24 +567,70 @@
       session: null, selectedClass: "", selectedDate: new Date().toISOString().slice(0, 10),
       schools: {}, users: [], studentsFee: {}, attendance: {}, assignments: [],
       notices: [], events: [], timetable: [], seating: [], libraryBooks: [],
-      hostel: [], houses: [], certificates: [], exams: [], aiThreads: {}
+      hostel: [], houses: [], certificates: [], exams: [], lists: [], aiThreads: {}
     });
 
     const GrowStore = window.GrowStore || {
-      load() { try { return { ...FALLBACK_DB(), ...JSON.parse(localStorage.getItem("growx_schools_v1") || "{}") }; } catch { return FALLBACK_DB(); } },
+      load() { try { const d = JSON.parse(localStorage.getItem("growx_schools_v1") || "{}"); return { ...FALLBACK_DB(), ...d, lists: Array.isArray(d.lists) ? d.lists : [] }; } catch { return FALLBACK_DB(); } },
       save(d) { try { localStorage.setItem("growx_schools_v1", JSON.stringify(d)); } catch {} },
       exportJson(d) { return JSON.stringify(d, null, 2); },
-      importJson(t) { const m = { ...FALLBACK_DB(), ...JSON.parse(t) }; this.save(m); return m; }
+      importJson(t) { const d = JSON.parse(t); const m = { ...FALLBACK_DB(), ...d, lists: Array.isArray(d.lists) ? d.lists : [] }; this.save(m); return m; }
     };
 
     let db = null;
     function getDb() {
       if (!db) db = GrowStore.load() || FALLBACK_DB();
       if (!Array.isArray(db.users)) db.users = [];
+      if (!Array.isArray(db.lists)) db.lists = [];
       if (!db.schools || typeof db.schools !== "object") db.schools = {};
       return db;
     }
     const save = () => GrowStore.save(getDb());
+
+    let _autoSaveTimer = null;
+    function scheduleSave(label = "Auto-saved") {
+      clearTimeout(_autoSaveTimer);
+      _autoSaveTimer = setTimeout(() => {
+        save();
+        toast(label);
+      }, 450);
+    }
+
+    document.addEventListener("input", (e) => {
+      const el = e.target;
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+      if (el.dataset.autosave === "brand") {
+        const store = getDb();
+        const code = store.session?.school;
+        if (code && store.schools[code]) {
+          store.schools[code].name = document.getElementById("htBrandName").value.trim() || store.schools[code].name;
+          store.schools[code].desc = document.getElementById("htBrandDesc").value.trim();
+          store.schools[code].primary = document.getElementById("htBrandColor").value || store.schools[code].primary;
+          setTheme(code);
+          scheduleSave("Branding auto-saved");
+        }
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      const el = e.target;
+      if (el instanceof HTMLInputElement && el.dataset.autosave === "brand") {
+        const store = getDb();
+        const code = store.session?.school;
+        if (code && store.schools[code]) {
+          store.schools[code].primary = el.value || store.schools[code].primary;
+          setTheme(code);
+          scheduleSave("Color auto-saved");
+        }
+      }
+    });
+
+    window.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && db) save();
+    });
+    window.addEventListener("pagehide", () => {
+      if (db) save();
+    });
 
     let admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedMenuKey = "";
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -814,16 +888,121 @@
 
     function switchSub(role, tab) {
       const map = {
-        head: [["staff","headSubStaff","htSegStaff"],["ops","headSubOps","htSegOps"],["campus","headSubCampus","htSegCampus"],["cal","headSubCal","htSegCal"]],
-        teacher: [["work","teacherSubWork","tcSegWork"],["att","teacherSubAtt","tcSegAtt"],["cal","teacherSubCal","tcSegCal"]]
+        head: [["staff","headSubStaff","htSegStaff"],["ops","headSubOps","htSegOps"],["campus","headSubCampus","htSegCampus"],["lists","headSubLists","htSegLists"],["cal","headSubCal","htSegCal"]],
+        teacher: [["work","teacherSubWork","tcSegWork"],["att","teacherSubAtt","tcSegAtt"],["lists","teacherSubLists","tcSegLists"],["cal","teacherSubCal","tcSegCal"]]
       };
       (map[role] || []).forEach(([k, box, btn]) => {
         document.getElementById(box).classList.toggle("hidden", k !== tab);
         document.getElementById(btn).classList.toggle("active", k === tab);
       });
       if (tab === "cal") renderCalendar(role);
+      if (tab === "lists") renderSchoolLists(role);
       if (role === "head" && tab === "ops") renderHeadOps();
       if (role === "head" && tab === "campus") renderHeadCampus();
+    }
+
+    function createSchoolList(inputId) {
+      const inp = document.getElementById(inputId);
+      const title = (inp?.value || "").trim();
+      if (!title) return toast("Enter a list title.");
+      const store = getDb();
+      const sc = store.session?.school;
+      if (!sc) return;
+      store.lists.unshift({
+        id: Date.now(),
+        school: sc,
+        title,
+        items: []
+      });
+      inp.value = "";
+      save();
+      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
+      toast("List created");
+    }
+
+    function addListItem(listId, inputId) {
+      const inp = document.getElementById(inputId);
+      const text = (inp?.value || "").trim();
+      if (!text) return toast("Enter an item.");
+      const store = getDb();
+      const list = store.lists.find(l => l.id === listId);
+      if (!list) return;
+      list.items.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, text, done: false });
+      inp.value = "";
+      save();
+      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
+    }
+
+    function toggleListItem(listId, itemId) {
+      const store = getDb();
+      const list = store.lists.find(l => l.id === listId);
+      const item = list?.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.done = !item.done;
+      save();
+      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
+    }
+
+    function deleteListItem(listId, itemId) {
+      const store = getDb();
+      const list = store.lists.find(l => l.id === listId);
+      if (!list) return;
+      list.items = list.items.filter(i => i.id !== itemId);
+      save();
+      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
+    }
+
+    function deleteSchoolList(listId) {
+      const store = getDb();
+      store.lists = store.lists.filter(l => l.id !== listId);
+      save();
+      renderSchoolLists(store.session.role === "head_teacher" ? "head" : "teacher");
+      toast("List deleted");
+    }
+
+    function renderSchoolLists(role) {
+      const store = getDb();
+      const sc = store.session?.school;
+      const containerId = role === "head" ? "htListsContainer" : "tcListsContainer";
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const lists = store.lists.filter(l => l.school === sc);
+      if (!lists.length) {
+        container.innerHTML = `<div class="card"><p class="muted" style="margin:0;">No lists yet. Create one above.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = lists.map(l => {
+        const doneCount = l.items.filter(i => i.done).length;
+        const addInputId = `list_add_${role}_${l.id}`;
+        const itemsHtml = l.items.map(i => `
+          <div class="list-row">
+            <label class="list-check">
+              <input type="checkbox" ${i.done ? "checked" : ""} onchange="toggleListItem(${l.id}, '${esc(i.id)}')" />
+              <span class="${i.done ? "list-done" : ""}">${esc(i.text)}</span>
+            </label>
+            <button type="button" class="btn-soft" style="padding:5px 9px;" onclick="deleteListItem(${l.id}, '${esc(i.id)}')">✕</button>
+          </div>
+        `).join("") || `<p class="muted">No items yet.</p>`;
+
+        return `
+          <div class="card">
+            <div class="flex-row" style="margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;">${esc(l.title)}</h3>
+                <small class="muted">${doneCount} / ${l.items.length} completed</small>
+              </div>
+              <button type="button" class="btn-danger" onclick="deleteSchoolList(${l.id})">Delete List</button>
+            </div>
+            <div class="row2" style="margin-bottom:10px;">
+              <input id="${addInputId}" placeholder="Add item..." onkeydown="if(event.key==='Enter')addListItem(${l.id}, '${addInputId}')" />
+              <button type="button" class="btn-soft" onclick="addListItem(${l.id}, '${addInputId}')">Add Item</button>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
     }
 
     function adminCreateSchool() {
@@ -1060,14 +1239,20 @@
       box.insertAdjacentHTML("beforeend", `<div class="msg u">${esc(text)}</div>`);
       const u = store.session;
       const reply = u.school
-        ? `Summary for ${u.school}: ${store.users.filter(x => x.role === "student" && x.school === u.school).length} students, ${store.timetable.filter(x => x.school === u.school).length} timetable slots.`
+        ? `Summary for ${u.school}: ${store.users.filter(x => x.role === "student" && x.school === u.school).length} students, ${store.timetable.filter(x => x.school === u.school).length} timetable slots, ${store.lists.filter(x => x.school === u.school).length} lists.`
         : `Platform totals: ${Object.keys(store.schools).length} schools, ${store.users.filter(x => x.role === "student").length} students.`;
       box.insertAdjacentHTML("beforeend", `<div class="msg b">${esc(reply)}</div>`);
       box.scrollTop = box.scrollHeight;
     }
 
     document.getElementById("admLogo").onchange = e => readFile(e.target, d => { admLogoData = d; toast("Logo ready"); });
-    document.getElementById("htBrandLogo").onchange = e => readFile(e.target, d => { htLogoData = d; toast("Logo ready"); });
+    document.getElementById("htBrandLogo").onchange = e => readFile(e.target, d => {
+      htLogoData = d;
+      const store = getDb();
+      const sc = store.session?.school && store.schools[store.session.school];
+      if (sc) { sc.logo = d; setTheme(store.session.school); scheduleSave("Logo auto-saved"); }
+      else toast("Logo ready");
+    });
     setTheme(null);
     if (getDb().session) showRoleApp();
   </script>
