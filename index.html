@@ -10,7 +10,7 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --bg: #eef4f3;
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.96);
       --ink: #0f172a;
       --muted: #526071;
       --line: rgba(15, 23, 42, 0.1);
@@ -22,10 +22,9 @@
 
     * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at 15% 0%, #d8f3ee 0%, var(--bg) 52%, #e3eceb 100%); color: var(--ink); overflow-x: hidden; }
-    body.login-mode { overflow: hidden; height: 100dvh; }
 
-    @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .rise { animation: rise 0.3s var(--ease) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .rise { animation: rise 0.25s var(--ease) both; }
 
     .splash {
       position: fixed; inset: 0; z-index: 120;
@@ -35,131 +34,51 @@
       color: #fff;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
       padding: clamp(26px, 6.5vh, 62px) 20px 82px;
-      text-align: center;
-      overflow-y: auto;
-      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+      text-align: center; overflow-y: auto;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
     }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-hero { width: min(430px, 94vw); display: flex; flex-direction: column; align-items: center; }
 
-    .stage-3d {
-      position: relative; width: min(330px, 88vw); height: 192px;
-      perspective: 1100px; display: grid; place-items: center; margin-bottom: 6px;
-    }
-    .stage-ring {
-      position: absolute; width: 244px; height: 92px; bottom: 12px;
-      border-radius: 50%;
-      border: 1px solid rgba(94, 234, 212, 0.42);
-      background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.26), transparent 72%);
-      transform: rotateX(68deg);
-      box-shadow: 0 0 40px rgba(20, 184, 166, 0.28);
-      animation: ringPulse 3.2s ease-in-out infinite;
-    }
-    @keyframes ringPulse {
-      0%, 100% { transform: rotateX(68deg) scale(0.96); opacity: 0.75; }
-      50% { transform: rotateX(68deg) scale(1.06); opacity: 1; }
-    }
-    .cap-assembly {
-      position: relative; width: 150px; height: 118px;
-      transform-style: preserve-3d;
-      animation: capLevitate 3.4s ease-in-out infinite; z-index: 3;
-    }
-    @keyframes capLevitate {
-      0%, 100% { transform: translateY(0px) rotateY(-14deg) rotateX(6deg); }
-      50% { transform: translateY(-10px) rotateY(14deg) rotateX(9deg); }
-    }
-    .cap-top {
-      position: absolute; left: 50%; top: 18px; width: 138px; height: 78px; margin-left: -69px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 58%, #020617 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 14px;
-      transform: rotateX(58deg) rotateZ(-34deg);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-    .cap-top::after {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
-      border-radius: 999px; background: #fbbf24; box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
-    }
-    .cap-base {
-      position: absolute; left: 50%; top: 56px; width: 68px; height: 34px; margin-left: -34px;
-      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
-      border-radius: 0 0 34px 34px; border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-    .cap-cord {
-      position: absolute; right: 20px; top: 54px; width: 3px; height: 42px; border-radius: 999px;
-      background: linear-gradient(180deg, #fde68a, #f59e0b);
-      transform-origin: top center; animation: cordSway 1.5s ease-in-out infinite alternate;
-    }
-    .cap-cord::after {
-      content: ""; position: absolute; bottom: -7px; left: -4.5px; width: 12px; height: 14px;
-      border-radius: 4px 4px 8px 8px; background: #fbbf24;
-    }
-    @keyframes cordSway { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+    .stage-3d { position: relative; width: min(330px, 88vw); height: 186px; perspective: 1100px; display: grid; place-items: center; margin-bottom: 6px; }
+    .stage-ring { position: absolute; width: 240px; height: 90px; bottom: 10px; border-radius: 50%; border: 1px solid rgba(94, 234, 212, 0.42); background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.26), transparent 72%); transform: rotateX(68deg); }
+    .cap-assembly { position: relative; width: 150px; height: 116px; transform-style: preserve-3d; animation: capLevitate 3.4s ease-in-out infinite; z-index: 3; }
+    @keyframes capLevitate { 0%, 100% { transform: translateY(0px) rotateY(-14deg); } 50% { transform: translateY(-9px) rotateY(14deg); } }
+    .cap-top { position: absolute; left: 50%; top: 18px; width: 138px; height: 78px; margin-left: -69px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 58%, #020617 100%); border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 14px; transform: rotateX(58deg) rotateZ(-34deg); }
+    .cap-base { position: absolute; left: 50%; top: 56px; width: 68px; height: 34px; margin-left: -34px; background: linear-gradient(180deg, #334155 0%, #0f172a 100%); border-radius: 0 0 34px 34px; }
+    .cap-cord { position: absolute; right: 20px; top: 54px; width: 3px; height: 42px; border-radius: 999px; background: #fbbf24; }
 
-    .spawn-orbit { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; }
-    .student-node {
-      position: absolute; left: 50%; top: 54%; width: 28px; height: 28px; margin: -14px 0 0 -14px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(153,246,228,0.88));
-      color: #062827; border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
-      display: grid; place-items: center; opacity: 0;
-      animation: studentSpawn 1.2s var(--ease) forwards;
-    }
-    @keyframes studentSpawn {
-      0% { opacity: 0; transform: translate3d(0, 12px, -30px) scale(0.35); }
-      40% { opacity: 1; }
-      100% { opacity: 0.96; transform: translate3d(var(--tx), var(--ty), var(--tz)) scale(1); }
-    }
+    .spawn-orbit { position: absolute; inset: 0; pointer-events: none; }
+    .student-node { position: absolute; left: 50%; top: 54%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 10px; background: rgba(255, 255, 255, 0.94); color: #062827; display: grid; place-items: center; opacity: 0; animation: studentSpawn 1.1s var(--ease) forwards; }
+    @keyframes studentSpawn { 0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.4); } 100% { opacity: 0.95; transform: translate3d(var(--tx), var(--ty), 0) scale(1); } }
 
     .splash-title { margin: 4px 0 2px; font-size: clamp(32px, 8vw, 46px); font-weight: 900; letter-spacing: -0.035em; }
     .splash-by { font-size: 15px; font-weight: 700; color: #99f6e4; letter-spacing: 0.05em; margin-bottom: 18px; }
-    .splash-cta {
-      padding: 13px 36px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, #ffffff, #ccfbf1);
-      color: #062827; font-size: 15px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); transition: transform 0.16s var(--ease);
-    }
-    .splash-cta:active { transform: scale(0.96); }
-    .splash-terms { margin-top: 14px; font-size: 12.5px; color: rgba(255, 255, 255, 0.86); line-height: 1.5; }
+    .splash-cta { padding: 13px 36px; border-radius: 999px; border: none; background: #fff; color: #062827; font-size: 15px; font-weight: 900; cursor: pointer; }
+    .splash-terms { margin-top: 14px; font-size: 12.5px; color: rgba(255, 255, 255, 0.86); }
     .terms-link { color: #2563eb; text-decoration: underline; font-weight: 700; cursor: pointer; background: none; border: none; padding: 0; font-size: inherit; }
     .splash .terms-link { color: #60a5fa; }
-    .splash-footer { position: fixed; bottom: 20px; left: 16px; right: 16px; text-align: center; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.78); pointer-events: none; }
+    .splash-footer { position: fixed; bottom: 20px; left: 16px; right: 16px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.78); pointer-events: none; }
 
-    .topbar {
-      position: sticky; top: 0; z-index: 25;
-      background: linear-gradient(135deg, #0b1f24, var(--primary-dark) 62%, var(--primary));
-      color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 10px 28px rgba(4, 29, 29, 0.22);
-    }
+    .topbar { position: sticky; top: 0; z-index: 25; background: linear-gradient(135deg, #0b1f24, var(--primary-dark) 62%, var(--primary)); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.16); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-name { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11.5px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
 
-    .login-wrap { height: calc(100dvh - 70px); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px 16px; overflow: hidden; }
-    .login-card {
-      width: 100%; max-width: 416px; background: var(--card); backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: 26px; padding: 26px 22px;
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
-    }
-    .login-logo {
-      width: 58px; height: 58px; border-radius: 18px;
-      background: linear-gradient(135deg, var(--primary), #0b1f24); color: #fff;
-      display: grid; place-items: center; margin: 0 auto 14px;
-    }
+    .login-wrap { min-height: calc(100dvh - 70px); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px 32px; }
+    .login-card { width: 100%; max-width: 416px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px 22px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1); }
+    .login-logo { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, var(--primary), #0b1f24); color: #fff; display: grid; place-items: center; margin: 0 auto 14px; }
     .login-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
     .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
     .role-tabs button { padding: 9px 10px; border-radius: 10px; background: transparent; color: var(--muted); font-size: 12.5px; }
     .role-tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09); }
 
     .shell { max-width: 800px; margin: 0 auto; padding: 16px 14px 112px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-    }
-    .card h2, .card h3 { margin: 0 0 8px; letter-spacing: -0.02em; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05); }
+    .card h2, .card h3 { margin: 0 0 8px; }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0 0 12px; }
 
     .stack { margin-bottom: 12px; }
@@ -171,14 +90,10 @@
 
     .pw-box { position: relative; display: flex; align-items: center; }
     .pw-box input { padding-right: 46px; }
-    .eye-btn {
-      position: absolute; right: 6px; width: 34px; height: 34px; border-radius: 10px;
-      border: none; background: rgba(15, 23, 42, 0.06); color: var(--ink); cursor: pointer; font-size: 14px;
-      display: grid; place-items: center; z-index: 2;
-    }
+    .eye-btn { position: absolute; right: 6px; width: 34px; height: 34px; border-radius: 10px; border: none; background: rgba(15, 23, 42, 0.06); color: var(--ink); cursor: pointer; font-size: 14px; display: grid; place-items: center; z-index: 2; }
 
-    button { padding: 9px 13px; border-radius: 13px; border: none; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: transform 0.14s var(--ease); }
-    button:active { transform: scale(0.97); }
+    button { padding: 9px 13px; border-radius: 13px; border: none; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
     .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
     .btn-soft { background: #e2e8f0; color: var(--ink); }
@@ -219,17 +134,8 @@
     .modal-status { background: #f1f5f9; color: #0f172a; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
     .modal-status.err { background: var(--danger-bg); color: var(--danger); }
 
-    .ai-fab {
-      position: fixed; right: 18px; bottom: 20px; z-index: 45;
-      padding: 13px 18px; border-radius: 999px;
-      background: linear-gradient(135deg, #0b1f24, var(--primary)); color: #fff; font-weight: 800; font-size: 13.5px;
-    }
-    .ai-drawer {
-      position: fixed; right: 14px; bottom: 20px; z-index: 55;
-      width: min(440px, calc(100vw - 28px)); max-height: min(640px, 82dvh);
-      background: #0b1324; color: #f8fafc; border: 1px solid rgba(148,163,184,0.22); border-radius: 24px;
-      display: flex; flex-direction: column; overflow: hidden;
-    }
+    .ai-fab { position: fixed; right: 18px; bottom: 20px; z-index: 45; padding: 13px 18px; border-radius: 999px; background: linear-gradient(135deg, #0b1f24, var(--primary)); color: #fff; font-weight: 800; font-size: 13.5px; }
+    .ai-drawer { position: fixed; right: 14px; bottom: 20px; z-index: 55; width: min(440px, calc(100vw - 28px)); max-height: min(640px, 82dvh); background: #0b1324; color: #f8fafc; border: 1px solid rgba(148,163,184,0.22); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
     .ai-head { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .ai-box { display: flex; flex-direction: column; gap: 9px; padding: 13px; overflow-y: auto; flex: 1; }
     .msg { padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.48; max-width: 92%; white-space: pre-line; }
@@ -243,7 +149,7 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body class="login-mode">
+<body>
   <div id="splashScreen" class="splash" role="dialog" aria-label="Grow Schools Intro">
     <div class="splash-hero">
       <div class="stage-3d" aria-hidden="true">
@@ -321,7 +227,7 @@
     </div>
   </section>
 
-  <!-- ADMIN APP -->
+  <!-- PLATFORM APP -->
   <main id="adminApp" class="shell hidden rise">
     <div class="stats">
       <div class="stat"><strong id="admSchoolsCount">0</strong><span>Schools</span></div>
@@ -357,7 +263,7 @@
     <div class="card"><h3>Registered Schools</h3><div id="admSchoolsList"></div></div>
   </main>
 
-  <!-- HEAD TEACHER APP -->
+  <!-- SCHOOL LEAD APP -->
   <main id="headApp" class="shell hidden rise">
     <div class="seg">
       <button type="button" id="htSegStaff" class="active" onclick="switchSub('head','staff')">Staff &amp; Brand</button>
@@ -433,7 +339,7 @@
     </div>
   </main>
 
-  <!-- TEACHER APP -->
+  <!-- FACULTY APP -->
   <main id="teacherApp" class="shell hidden rise">
     <div class="seg">
       <button type="button" id="tcSegWork" class="active" onclick="switchSub('teacher','work')">Students</button>
@@ -488,7 +394,7 @@
     </div>
   </main>
 
-  <!-- STEP 1: REQUEST RECOVERY CODE -->
+  <!-- STEP 1: REQUEST CODE -->
   <aside id="forgotModal" class="modal hidden" role="dialog" aria-label="Account Recovery">
     <div class="modal-bg" onclick="closeForgotModal()"></div>
     <div class="modal-panel rise">
@@ -503,7 +409,7 @@
     </div>
   </aside>
 
-  <!-- STEP 2: CODE VERIFICATION WINDOW -->
+  <!-- STEP 2: VERIFY CODE -->
   <aside id="verifyCodeModal" class="modal hidden" role="dialog" aria-label="Verify Code">
     <div class="modal-bg" onclick="closeVerifyCodeModal()"></div>
     <div class="modal-panel rise">
@@ -521,7 +427,7 @@
     </div>
   </aside>
 
-  <!-- STEP 3: ACCOUNT-SPECIFIC PASSWORD CHANGE WINDOW -->
+  <!-- STEP 3: ACCOUNT-SPECIFIC PASSWORD CHANGE -->
   <aside id="resetPassModal" class="modal hidden" role="dialog" aria-label="Change Password">
     <div class="modal-bg" onclick="closeResetPassModal()"></div>
     <div class="modal-panel rise">
@@ -543,7 +449,7 @@
     </div>
   </aside>
 
-  <!-- STUDENT PROFILE & OLD-PASSWORD RESET MODAL -->
+  <!-- STUDENT PROFILE & OLD-PASSWORD RESET -->
   <aside id="studentMenuModal" class="modal hidden" role="dialog" aria-label="Student Profiles">
     <div class="modal-bg" onclick="toggleStudentMenu(false)"></div>
     <div class="modal-panel rise">
@@ -598,7 +504,7 @@
     const EMAILJS_TEMPLATE_ID = "template_eur2pbg";
 
     if (window.emailjs && typeof window.emailjs.init === "function") {
-      window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      try { window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch {}
     }
 
     async function sendOtpEmail(email, code, schoolCode = "") {
@@ -614,11 +520,36 @@
       });
     }
 
-    const { ADMIN_EMAIL, ADMIN_PASS, CLASSES, JUNIOR_CLASSES, GrowStore } = window;
+    const ADMIN_EMAIL = window.ADMIN_EMAIL || "Admin@grow";
+    const ADMIN_PASS = window.ADMIN_PASS || "admin123plays";
+    const CLASSES = Array.isArray(window.CLASSES) ? window.CLASSES : ["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12"];
+    const JUNIOR_CLASSES = window.JUNIOR_CLASSES instanceof Set ? window.JUNIOR_CLASSES : new Set(["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5"]);
+
+    const FALLBACK_DB = () => ({
+      session: null, selectedClass: "", selectedDate: new Date().toISOString().slice(0, 10),
+      schools: {}, users: [], studentsFee: {}, attendance: {}, assignments: [],
+      notices: [], events: [], timetable: [], seating: [], libraryBooks: [],
+      hostel: [], houses: [], certificates: [], exams: [], aiThreads: {}
+    });
+
+    const GrowStore = window.GrowStore || {
+      load() { try { return { ...FALLBACK_DB(), ...JSON.parse(localStorage.getItem("growx_schools_v1") || "{}") }; } catch { return FALLBACK_DB(); } },
+      save(d) { try { localStorage.setItem("growx_schools_v1", JSON.stringify(d)); } catch {} },
+      exportJson(d) { return JSON.stringify(d, null, 2); },
+      importJson(t) { const m = { ...FALLBACK_DB(), ...JSON.parse(t) }; this.save(m); return m; }
+    };
+
+    let db = null;
+    function getDb() {
+      if (!db) db = GrowStore.load() || FALLBACK_DB();
+      if (!Array.isArray(db.users)) db.users = [];
+      if (!db.schools || typeof db.schools !== "object") db.schools = {};
+      return db;
+    }
+    const save = () => GrowStore.save(getDb());
+
     let admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedMenuKey = "";
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    let db = GrowStore.load();
-    const save = () => GrowStore.save(db);
     const feeKey = s => s.keyId || `${s.school}_roll_${String(s.roll || s.email || "").toLowerCase()}`;
 
     document.addEventListener("click", (e) => {
@@ -635,18 +566,15 @@
       const layer = document.getElementById("studentOrbitLayer");
       if (!layer) return;
       layer.innerHTML = "";
-      const count = 10;
-      for (let i = 0; i < count; i++) {
-        const angle = (i / count) * Math.PI * 2;
+      for (let i = 0; i < 10; i++) {
+        const angle = (i / 10) * Math.PI * 2;
         const tx = Math.round(Math.cos(angle) * (112 + (i % 2) * 20));
         const ty = Math.round(Math.sin(angle) * (36 + (i % 3) * 12));
-        const tz = (i % 3) * 16 - 8;
         const el = document.createElement("div");
         el.className = "student-node";
         el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg>`;
         el.style.setProperty("--tx", `${tx}px`);
         el.style.setProperty("--ty", `${ty}px`);
-        el.style.setProperty("--tz", `${tz}px`);
         el.style.animationDelay = `${Math.min(i * 0.08, 0.65)}s`;
         layer.appendChild(el);
       }
@@ -655,8 +583,7 @@
 
     function continueToLogin() {
       const sp = document.getElementById("splashScreen");
-      if (sp) { sp.classList.add("hide"); setTimeout(() => { if (sp.parentNode) sp.remove(); }, 280); }
-      if (!db.session) document.body.classList.add("login-mode");
+      if (sp) { sp.classList.add("hide"); setTimeout(() => { if (sp.parentNode) sp.remove(); }, 250); }
     }
 
     function setBoxStatus(id, msg, isErr = false) {
@@ -682,7 +609,8 @@
     function closeResetPassModal() { document.getElementById("resetPassModal").classList.add("hidden"); }
 
     async function dispatchOtp(code, email) {
-      const user = db.users.find(
+      const store = getDb();
+      const user = store.users.find(
         u => (u.role === "head_teacher" || u.role === "teacher") &&
              String(u.school || "").toUpperCase() === code &&
              String(u.email || "").toLowerCase() === email
@@ -716,8 +644,7 @@
         document.getElementById("verifyCodeModal").classList.remove("hidden");
         toast("Verification code sent");
       } catch (err) {
-        const detail = err?.text || err?.message || "Could not send email. Check EmailJS template & domain settings.";
-        setBoxStatus("fpStatus", detail, true);
+        setBoxStatus("fpStatus", err?.text || err?.message || "Could not send email.", true);
       } finally {
         btn.disabled = false;
       }
@@ -738,12 +665,8 @@
 
     function verifyRecoveryCode() {
       const otp = document.getElementById("vcOtp").value.trim();
-      if (!pendingReset || Date.now() > pendingReset.expiresAt) {
-        return setBoxStatus("vcStatus", "Code expired. Tap Resend code.", true);
-      }
-      if (otp !== pendingReset.otp) {
-        return setBoxStatus("vcStatus", "Invalid verification code.", true);
-      }
+      if (!pendingReset || Date.now() > pendingReset.expiresAt) return setBoxStatus("vcStatus", "Code expired. Tap Resend code.", true);
+      if (otp !== pendingReset.otp) return setBoxStatus("vcStatus", "Invalid verification code.", true);
       verifiedAccount = { code: pendingReset.code, email: pendingReset.email };
       pendingReset = null;
       closeVerifyCodeModal();
@@ -761,7 +684,8 @@
       if (p1.length < 6) return setBoxStatus("rpStatus", "Use at least 6 characters.", true);
       if (p1 !== p2) return setBoxStatus("rpStatus", "Passwords do not match.", true);
 
-      const user = db.users.find(
+      const store = getDb();
+      const user = store.users.find(
         u => (u.role === "head_teacher" || u.role === "teacher") &&
              String(u.school || "").toUpperCase() === verifiedAccount.code &&
              String(u.email || "").toLowerCase() === verifiedAccount.email
@@ -782,7 +706,7 @@
     }
 
     function exportBackup() {
-      const blob = new Blob([GrowStore.exportJson(db)], { type: "application/json" });
+      const blob = new Blob([GrowStore.exportJson(getDb())], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `growx-schools-backup-${new Date().toISOString().slice(0, 10)}.json`;
@@ -818,49 +742,50 @@
     }
 
     function setTheme(code) {
-      const sc = code && db.schools[code];
+      const store = getDb();
+      const sc = code && store.schools[code];
       document.documentElement.style.setProperty("--primary", sc?.primary || "#0f766e");
       document.getElementById("topTitle").textContent = sc?.name || "Grow Schools";
-      document.getElementById("topSub").textContent = sc?.desc || (db.session ? "Workspace" : "Sign in to continue");
+      document.getElementById("topSub").textContent = sc?.desc || (store.session ? "Workspace" : "Sign in to continue");
       const box = document.getElementById("topLogo");
       box.innerHTML = sc?.logo ? `<img src="${esc(sc.logo)}" alt="Logo" />` : `<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 8.5L12 14L20 10V17H22V8.5L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 16.68L5 13.18Z"/></svg>`;
     }
 
     function login() {
       setLoginError("");
+      const store = getDb();
       const pass = document.getElementById("inPass").value;
       if (loginMode === "student") {
         const code = document.getElementById("stuCode").value.trim().toUpperCase();
         const roll = document.getElementById("stuRoll").value.trim().toLowerCase();
-        const stu = db.users.find(x => x.role === "student" && String(x.school || "").toUpperCase() === code && String(x.roll || "").trim().toLowerCase() === roll && x.pass === pass);
+        const stu = store.users.find(x => x.role === "student" && String(x.school || "").toUpperCase() === code && String(x.roll || "").trim().toLowerCase() === roll && x.pass === pass);
         if (!stu) return setLoginError("Invalid credentials.");
-        db.session = stu; save(); showRoleApp(); return;
+        store.session = stu; save(); showRoleApp(); return;
       }
       const code = document.getElementById("inCode").value.trim().toUpperCase();
       const email = document.getElementById("inEmail").value.trim().toLowerCase();
       if (!code && email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-        db.session = { role: "platform_admin", school: null, name: "Grow Schools", email: ADMIN_EMAIL, pass: ADMIN_PASS };
+        store.session = { role: "platform_admin", school: null, name: "Grow Schools", email: ADMIN_EMAIL, pass: ADMIN_PASS };
         save(); showRoleApp(); return;
       }
-      const u = db.users.find(x => (x.role === "head_teacher" || x.role === "teacher") && String(x.email || "").trim().toLowerCase() === email && x.pass === pass);
+      const u = store.users.find(x => (x.role === "head_teacher" || x.role === "teacher") && String(x.email || "").trim().toLowerCase() === email && x.pass === pass);
       if (!u || !code || String(u.school || "").toUpperCase() !== code) return setLoginError("Invalid credentials or school code.");
-      db.session = u; save(); showRoleApp();
+      store.session = u; save(); showRoleApp();
     }
 
     function logout() {
-      db.session = null; save(); toggleAiDrawer(false); toggleStudentMenu(false);
+      const store = getDb();
+      store.session = null; save(); toggleAiDrawer(false); toggleStudentMenu(false);
       ["aiFab", "teacherMenuBtn", "logoutBtn", "adminApp", "headApp", "teacherApp", "studentApp"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.body.classList.add("login-mode");
       document.getElementById("loginPage").classList.remove("hidden");
       document.getElementById("inPass").value = ""; setTheme(null);
     }
 
     function showRoleApp() {
-      const u = db.session;
+      const u = getDb().session;
       if (!u) return;
       const sp = document.getElementById("splashScreen");
       if (sp) sp.remove();
-      document.body.classList.remove("login-mode");
       document.getElementById("loginPage").classList.add("hidden");
       document.getElementById("logoutBtn").classList.remove("hidden");
       document.getElementById("aiFab").classList.remove("hidden");
@@ -892,6 +817,7 @@
     }
 
     function adminCreateSchool() {
+      const store = getDb();
       const code = document.getElementById("admCode").value.trim().toUpperCase();
       const name = document.getElementById("admName").value.trim();
       const primary = document.getElementById("admColor").value || "#0f766e";
@@ -900,133 +826,134 @@
       const htEmail = document.getElementById("admHtEmail").value.trim().toLowerCase();
       const htPass = document.getElementById("admHtPass").value;
       if (!code || !name || !htEmail || !htPass) return toast("Fill school and lead details.");
-      if (db.schools[code]) return toast("Code already exists.");
-      db.schools[code] = { name, desc, primary, logo: admLogoData };
-      db.users.push({ role: "head_teacher", school: code, name: htName, email: htEmail, pass: htPass });
+      if (store.schools[code]) return toast("Code already exists.");
+      store.schools[code] = { name, desc, primary, logo: admLogoData };
+      store.users.push({ role: "head_teacher", school: code, name: htName, email: htEmail, pass: htPass });
       admLogoData = "";
       ["admCode","admName","admDesc","admLogo","admHtName","admHtEmail","admHtPass"].forEach(id => document.getElementById(id).value = "");
       save(); renderAdmin(); toast("School created");
     }
 
     function renderAdmin() {
-      document.getElementById("admSchoolsCount").textContent = Object.keys(db.schools).length;
-      document.getElementById("admHeadsCount").textContent = db.users.filter(u => u.role === "head_teacher").length;
-      document.getElementById("admStudentsCount").textContent = db.users.filter(u => u.role === "student").length;
-      document.getElementById("admSchoolsList").innerHTML = Object.entries(db.schools).map(([c, s]) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(c)}</span><div class="muted" style="margin:2px 0 0;">${esc(s.desc || "")}</div></div></div>`).join("") || `<p class="muted">No schools yet.</p>`;
+      const store = getDb();
+      document.getElementById("admSchoolsCount").textContent = Object.keys(store.schools).length;
+      document.getElementById("admHeadsCount").textContent = store.users.filter(u => u.role === "head_teacher").length;
+      document.getElementById("admStudentsCount").textContent = store.users.filter(u => u.role === "student").length;
+      document.getElementById("admSchoolsList").innerHTML = Object.entries(store.schools).map(([c, s]) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(c)}</span><div class="muted" style="margin:2px 0 0;">${esc(s.desc || "")}</div></div></div>`).join("") || `<p class="muted">No schools yet.</p>`;
     }
 
     function headAddTeacher() {
-      const sc = db.session.school;
+      const store = getDb(), sc = store.session.school;
       const name = document.getElementById("htAddName").value.trim();
       const subject = document.getElementById("htAddSub").value.trim() || "Faculty";
       const email = document.getElementById("htAddEmail").value.trim().toLowerCase();
       const pass = document.getElementById("htAddPass").value;
       if (!name || !email || !pass) return toast("Fill member details.");
-      db.users.push({ role: "teacher", school: sc, name, subject, email, pass, isIncharge: false, inchargeClass: "" });
+      store.users.push({ role: "teacher", school: sc, name, subject, email, pass, isIncharge: false, inchargeClass: "" });
       ["htAddName","htAddSub","htAddEmail","htAddPass"].forEach(id => document.getElementById(id).value = "");
       save(); renderHead(); toast("Member added");
     }
 
     function toggleIncharge(email, cls) {
-      const sc = db.session.school, t = db.users.find(u => u.role === "teacher" && u.school === sc && u.email === email);
+      const store = getDb(), sc = store.session.school, t = store.users.find(u => u.role === "teacher" && u.school === sc && u.email === email);
       if (!t) return;
       if (t.isIncharge && t.inchargeClass === cls) { t.isIncharge = false; t.inchargeClass = ""; }
       else {
-        db.users.forEach(u => { if (u.role === "teacher" && u.school === sc && u.inchargeClass === cls) { u.isIncharge = false; u.inchargeClass = ""; } });
+        store.users.forEach(u => { if (u.role === "teacher" && u.school === sc && u.inchargeClass === cls) { u.isIncharge = false; u.inchargeClass = ""; } });
         t.isIncharge = true; t.inchargeClass = cls;
       }
       save(); renderHead(); toast("Updated incharge");
     }
 
     function headSaveBrand() {
-      const sc = db.schools[db.session.school]; if (!sc) return;
+      const store = getDb(), sc = store.schools[store.session.school]; if (!sc) return;
       sc.name = document.getElementById("htBrandName").value.trim() || sc.name;
       sc.desc = document.getElementById("htBrandDesc").value.trim();
       sc.primary = document.getElementById("htBrandColor").value || sc.primary;
       if (htLogoData) sc.logo = htLogoData;
-      htLogoData = ""; setTheme(db.session.school); save(); toast("Branding saved");
+      htLogoData = ""; setTheme(store.session.school); save(); toast("Branding saved");
     }
 
     function renderHead() {
-      const sc = db.session.school, info = db.schools[sc] || {};
+      const store = getDb(), sc = store.session.school, info = store.schools[sc] || {};
       document.getElementById("htBrandName").value = info.name || "";
       document.getElementById("htBrandDesc").value = info.desc || "";
       document.getElementById("htBrandColor").value = info.primary || "#0f766e";
       const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      document.getElementById("htTeachersList").innerHTML = db.users.filter(u => u.role === "teacher" && u.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> • ${esc(t.subject)} ${t.isIncharge ? `<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>` : ""}<div class="muted" style="margin:2px 0 0;">${esc(t.email)}</div></div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No members yet.</p>`;
+      document.getElementById("htTeachersList").innerHTML = store.users.filter(u => u.role === "teacher" && u.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> • ${esc(t.subject)} ${t.isIncharge ? `<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>` : ""}<div class="muted" style="margin:2px 0 0;">${esc(t.email)}</div></div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No members yet.</p>`;
     }
 
     function addTimetableSlot() {
-      const sc = db.session.school;
-      db.timetable.unshift({ id: Date.now(), school: sc, className: document.getElementById("ttClass").value, period: document.getElementById("ttPeriod").value.trim() || "P1", subject: document.getElementById("ttSubject").value.trim() || "General", teacherEmail: document.getElementById("ttTeacher").value.trim().toLowerCase(), room: document.getElementById("ttRoom").value.trim() || "R1", onLeave: false });
+      const store = getDb(), sc = store.session.school;
+      store.timetable.unshift({ id: Date.now(), school: sc, className: document.getElementById("ttClass").value, period: document.getElementById("ttPeriod").value.trim() || "P1", subject: document.getElementById("ttSubject").value.trim() || "General", teacherEmail: document.getElementById("ttTeacher").value.trim().toLowerCase(), room: document.getElementById("ttRoom").value.trim() || "R1", onLeave: false });
       document.getElementById("ttSubject").value = ""; save(); renderHeadOps(); toast("Slot added");
     }
 
     function addSeating() {
-      const sc = db.session.school, roll = document.getElementById("seatRoll").value.trim();
-      const stu = db.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase());
-      db.seating.unshift({ id: Date.now(), school: sc, room: document.getElementById("seatRoom").value.trim() || "Hall A", className: document.getElementById("seatClass").value, roll, studentName: stu?.name || `Roll ${roll}`, seat: document.getElementById("seatCode").value.trim() || "A1" });
+      const store = getDb(), sc = store.session.school, roll = document.getElementById("seatRoll").value.trim();
+      const stu = store.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase());
+      store.seating.unshift({ id: Date.now(), school: sc, room: document.getElementById("seatRoom").value.trim() || "Hall A", className: document.getElementById("seatClass").value, roll, studentName: stu?.name || `Roll ${roll}`, seat: document.getElementById("seatCode").value.trim() || "A1" });
       document.getElementById("seatRoll").value = ""; save(); renderHeadOps(); toast("Seat assigned");
     }
 
     function renderHeadOps() {
-      const sc = db.session.school;
-      document.getElementById("htTimetableList").innerHTML = db.timetable.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.className)} • ${esc(x.period)}</strong><span>${esc(x.subject)} (${esc(x.room)})</span></div>`).join("") || `<p class="muted">No slots.</p>`;
-      document.getElementById("htSeatingList").innerHTML = db.seating.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.studentName)}</strong><span class="pill">${esc(x.room)} • ${esc(x.seat)}</span></div>`).join("") || `<p class="muted">No seating yet.</p>`;
+      const store = getDb(), sc = store.session.school;
+      document.getElementById("htTimetableList").innerHTML = store.timetable.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.className)} • ${esc(x.period)}</strong><span>${esc(x.subject)} (${esc(x.room)})</span></div>`).join("") || `<p class="muted">No slots.</p>`;
+      document.getElementById("htSeatingList").innerHTML = store.seating.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.studentName)}</strong><span class="pill">${esc(x.room)} • ${esc(x.seat)}</span></div>`).join("") || `<p class="muted">No seating yet.</p>`;
     }
 
     function addLibraryBook() {
-      const sc = db.session.school, title = document.getElementById("libTitle").value.trim(); if (!title) return;
+      const store = getDb(), sc = store.session.school, title = document.getElementById("libTitle").value.trim(); if (!title) return;
       const roll = document.getElementById("libBorrower").value.trim();
-      const stu = roll ? db.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase()) : null;
-      db.libraryBooks.unshift({ id: Date.now(), school: sc, title, borrowerKeyId: stu ? feeKey(stu) : "", borrowerName: stu ? `${stu.name} (${stu.roll})` : "Available", status: stu ? "Issued" : "Available", dueDate: document.getElementById("libDue").value || db.selectedDate });
+      const stu = roll ? store.users.find(u => u.role === "student" && u.school === sc && String(u.roll).toLowerCase() === roll.toLowerCase()) : null;
+      store.libraryBooks.unshift({ id: Date.now(), school: sc, title, borrowerKeyId: stu ? feeKey(stu) : "", borrowerName: stu ? `${stu.name} (${stu.roll})` : "Available", status: stu ? "Issued" : "Available", dueDate: document.getElementById("libDue").value || store.selectedDate });
       document.getElementById("libTitle").value = ""; save(); renderHeadCampus(); toast("Library updated");
     }
 
     function renderHeadCampus() {
-      const sc = db.session.school;
-      document.getElementById("htLibraryList").innerHTML = db.libraryBooks.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.title)}</strong><span class="pill">${esc(x.borrowerName)} • ${esc(x.status)}</span></div>`).join("") || `<p class="muted">No books.</p>`;
+      const store = getDb(), sc = store.session.school;
+      document.getElementById("htLibraryList").innerHTML = store.libraryBooks.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.title)}</strong><span class="pill">${esc(x.borrowerName)} • ${esc(x.status)}</span></div>`).join("") || `<p class="muted">No books.</p>`;
     }
 
     function teacherAddStudent() {
-      const u = db.session, sc = u.school, name = document.getElementById("tcStuName").value.trim(), className = document.getElementById("tcStuClass").value;
+      const store = getDb(), u = store.session, sc = u.school, name = document.getElementById("tcStuName").value.trim(), className = document.getElementById("tcStuClass").value;
       if (!(u.isIncharge && u.inchargeClass === className)) return toast(`Only Class Incharge of ${className} can add students.`);
       const roll = document.getElementById("tcStuRoll").value.trim(), fee = Number(document.getElementById("tcStuFee").value) || 2000, pass = document.getElementById("tcStuPass").value;
       if (!name || !roll || !pass) return toast("Fill Name, Roll No, and Password.");
       const keyId = `${sc}_roll_${roll.toLowerCase()}`;
-      db.users.push({ role: "student", school: sc, keyId, name, className, roll, pass });
-      db.studentsFee[keyId] = { amount: fee, paid: false };
+      store.users.push({ role: "student", school: sc, keyId, name, className, roll, pass });
+      store.studentsFee[keyId] = { amount: fee, paid: false };
       ["tcStuName","tcStuRoll","tcStuPass"].forEach(id => document.getElementById(id).value = "");
       save(); renderTeacher(); toast("Student created");
     }
 
-    function toggleFee(keyId) { db.studentsFee[keyId] = { amount: db.studentsFee[keyId]?.amount || 2000, paid: !db.studentsFee[keyId]?.paid }; save(); renderTeacherStudents(); }
+    function toggleFee(keyId) { const store = getDb(); store.studentsFee[keyId] = { amount: store.studentsFee[keyId]?.amount || 2000, paid: !store.studentsFee[keyId]?.paid }; save(); renderTeacherStudents(); }
 
     function renderTeacher() {
-      const u = db.session;
+      const store = getDb(), u = store.session;
       document.getElementById("tcRankBadge").innerHTML = u.isIncharge ? `Class Incharge <span class="pill incharge">${esc(u.inchargeClass)}</span>` : "Faculty";
       document.getElementById("tcInchargeNote").textContent = u.isIncharge ? `Can enroll ${u.inchargeClass}.` : "View & attendance mode.";
       document.getElementById("tcEnrollCard").classList.toggle("hidden", !u.isIncharge);
-      document.getElementById("tcAttDate").value = db.selectedDate;
+      document.getElementById("tcAttDate").value = store.selectedDate;
       renderTeacherStudents(); renderTeacherAttendance();
     }
 
     function renderTeacherStudents() {
-      const sc = db.session.school, q = (document.getElementById("tcSearch").value || "").trim().toLowerCase();
-      const list = db.users.filter(u => u.role === "student" && u.school === sc).filter(s => !q || s.name.toLowerCase().includes(q) || String(s.roll || "").toLowerCase().includes(q) || String(s.className || "").toLowerCase().includes(q));
+      const store = getDb(), sc = store.session.school, q = (document.getElementById("tcSearch").value || "").trim().toLowerCase();
+      const list = store.users.filter(u => u.role === "student" && u.school === sc).filter(s => !q || s.name.toLowerCase().includes(q) || String(s.roll || "").toLowerCase().includes(q) || String(s.className || "").toLowerCase().includes(q));
       document.getElementById("tcStudentList").innerHTML = list.map(s => {
-        const kid = feeKey(s), f = db.studentsFee[kid] || { amount: 2000, paid: false };
+        const kid = feeKey(s), f = store.studentsFee[kid] || { amount: 2000, paid: false };
         return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span><div class="muted" style="margin:2px 0 0;">Roll ${esc(s.roll)} • ₹${f.amount}</div></div><button type="button" class="btn-soft" onclick="toggleFee('${esc(kid)}')">${f.paid ? "Paid" : "Mark Paid"}</button></div>`;
       }).join("") || `<p class="muted">No students.</p>`;
     }
 
-    function setAttendance(kid, d, status) { db.attendance[`${d}_${kid}`] = status; save(); renderTeacherAttendance(); }
+    function setAttendance(kid, d, status) { const store = getDb(); store.attendance[`${d}_${kid}`] = status; save(); renderTeacherAttendance(); }
 
     function renderTeacherAttendance() {
-      const sc = db.session.school, d = document.getElementById("tcAttDate").value;
-      const list = db.users.filter(u => u.role === "student" && u.school === sc);
+      const store = getDb(), sc = store.session.school, d = document.getElementById("tcAttDate").value;
+      const list = store.users.filter(u => u.role === "student" && u.school === sc);
       document.getElementById("tcAttList").innerHTML = list.map(s => {
-        const kid = feeKey(s), st = db.attendance[`${d}_${kid}`] || "Present";
+        const kid = feeKey(s), st = store.attendance[`${d}_${kid}`] || "Present";
         return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span></div><div class="att-btns"><button type="button" class="att-btn p ${st==="Present"?"active":""}" onclick="setAttendance('${esc(kid)}','${esc(d)}','Present')">Present</button><button type="button" class="att-btn a ${st==="Absent"?"active":""}" onclick="setAttendance('${esc(kid)}','${esc(d)}','Absent')">Absent</button><button type="button" class="att-btn l ${st==="Late"?"active":""}" onclick="setAttendance('${esc(kid)}','${esc(d)}','Late')">Late</button></div></div>`;
       }).join("") || `<p class="muted">No students.</p>`;
     }
@@ -1038,8 +965,8 @@
     }
 
     function renderTeacherProfileMenu() {
-      const sc = db.session.school;
-      const list = db.users.filter(u => u.role === "student" && u.school === sc);
+      const store = getDb(), sc = store.session.school;
+      const list = store.users.filter(u => u.role === "student" && u.school === sc);
       document.getElementById("teacherMenuList").innerHTML = list.map(s => {
         const kid = feeKey(s);
         return `<div class="item"><div><strong>${esc(s.name)}</strong> • ${esc(s.className)} (Roll ${esc(s.roll)})</div><button type="button" class="btn-outline" onclick="selectStudentProfile('${esc(kid)}')">Open Profile</button></div>`;
@@ -1049,11 +976,12 @@
 
     function selectStudentProfile(kid) {
       selectedMenuKey = kid;
-      const stu = db.users.find(u => u.role === "student" && feeKey(u) === kid);
+      const store = getDb();
+      const stu = store.users.find(u => u.role === "student" && feeKey(u) === kid);
       const box = document.getElementById("teacherSelectedProfile");
       if (!stu) return box.classList.add("hidden");
-      const f = db.studentsFee[kid] || { amount: 2000, paid: false };
-      const att = db.attendance[`${db.selectedDate}_${kid}`] || "Present";
+      const f = store.studentsFee[kid] || { amount: 2000, paid: false };
+      const att = store.attendance[`${store.selectedDate}_${kid}`] || "Present";
       box.classList.remove("hidden");
       box.innerHTML = `
         <h4 style="margin:0 0 6px;">${esc(stu.name)}</h4>
@@ -1067,9 +995,10 @@
     }
 
     function teacherChangeStudentPassword(keyId) {
+      const store = getDb();
       const oldPass = document.getElementById("stuOldPassInput").value;
       const newPass = document.getElementById("stuNewPassInput").value;
-      const stu = db.users.find(u => u.role === "student" && feeKey(u) === keyId);
+      const stu = store.users.find(u => u.role === "student" && feeKey(u) === keyId);
       if (!stu) return toast("Student not found.");
       if (stu.pass !== oldPass) return toast("Old password does not match.");
       if (!newPass || newPass.length < 4) return toast("Enter a new password (min 4 chars).");
@@ -1080,31 +1009,31 @@
     }
 
     function renderStudent() {
-      const u = db.session, kid = feeKey(u), f = db.studentsFee[kid] || { amount: 2000, paid: false };
+      const store = getDb(), u = store.session, kid = feeKey(u), f = store.studentsFee[kid] || { amount: 2000, paid: false };
       document.getElementById("stClassPill").textContent = `${u.className} • Roll ${u.roll}`;
       document.getElementById("stHello").textContent = `Hi, ${u.name}`;
-      document.getElementById("stAttPill").textContent = db.attendance[`${db.selectedDate}_${kid}`] || "Present";
+      document.getElementById("stAttPill").textContent = store.attendance[`${store.selectedDate}_${kid}`] || "Present";
       document.getElementById("stFeePill").textContent = f.paid ? "Paid" : `₹${f.amount} Due`;
     }
 
     function addEvent(inputId) {
-      const title = document.getElementById(inputId).value.trim(); if (!title) return;
-      db.events.push({ school: db.session.school, date: db.selectedDate, title });
-      document.getElementById(inputId).value = ""; save(); renderCalendar(db.session.role === "head_teacher" ? "head" : "teacher");
+      const store = getDb(), title = document.getElementById(inputId).value.trim(); if (!title) return;
+      store.events.push({ school: store.session.school, date: store.selectedDate, title });
+      document.getElementById(inputId).value = ""; save(); renderCalendar(store.session.role === "head_teacher" ? "head" : "teacher");
     }
 
     function renderCalendar(role) {
-      const now = new Date(), y = now.getFullYear(), m = now.getMonth(), days = new Date(y, m + 1, 0).getDate(), pre = `${y}-${String(m + 1).padStart(2, "0")}`;
+      const store = getDb(), now = new Date(), y = now.getFullYear(), m = now.getMonth(), days = new Date(y, m + 1, 0).getDate(), pre = `${y}-${String(m + 1).padStart(2, "0")}`;
       const prefix = role === "head" ? "ht" : "tc";
-      document.getElementById(`${prefix}CalDate`).textContent = db.selectedDate;
+      document.getElementById(`${prefix}CalDate`).textContent = store.selectedDate;
       let g = "";
       for (let d = 1; d <= days; d++) {
         const ds = `${pre}-${String(d).padStart(2, "0")}`;
-        const hasEv = db.events.some(e => e.school === db.session.school && e.date === ds);
-        g += `<div class="cal-day ${db.selectedDate === ds ? "active" : ""} ${hasEv ? "ev" : ""}" onclick="db.selectedDate='${ds}';save();renderCalendar('${role}');">${d}</div>`;
+        const hasEv = store.events.some(e => e.school === store.session.school && e.date === ds);
+        g += `<div class="cal-day ${store.selectedDate === ds ? "active" : ""} ${hasEv ? "ev" : ""}" onclick="getDb().selectedDate='${ds}';save();renderCalendar('${role}');">${d}</div>`;
       }
       document.getElementById(`${prefix}CalGrid`).innerHTML = g;
-      document.getElementById(`${prefix}EvList`).innerHTML = db.events.filter(e => e.school === db.session.school && e.date === db.selectedDate).map(e => `<div class="item"><strong>${esc(e.title)}</strong><span class="pill">${esc(e.date)}</span></div>`).join("") || `<p class="muted">No events.</p>`;
+      document.getElementById(`${prefix}EvList`).innerHTML = store.events.filter(e => e.school === store.session.school && e.date === store.selectedDate).map(e => `<div class="item"><strong>${esc(e.title)}</strong><span class="pill">${esc(e.date)}</span></div>`).join("") || `<p class="muted">No events.</p>`;
     }
 
     function toggleAiDrawer(force) {
@@ -1115,14 +1044,14 @@
     }
 
     function sendAi() {
-      const inp = document.getElementById("aiInput"), text = inp.value.trim(); if (!text || !db.session) return;
+      const store = getDb(), inp = document.getElementById("aiInput"), text = inp.value.trim(); if (!text || !store.session) return;
       inp.value = "";
       const box = document.getElementById("aiBox");
       box.insertAdjacentHTML("beforeend", `<div class="msg u">${esc(text)}</div>`);
-      const u = db.session;
+      const u = store.session;
       const reply = u.school
-        ? `Summary for ${u.school}: ${db.users.filter(x => x.role === "student" && x.school === u.school).length} students, ${db.timetable.filter(x => x.school === u.school).length} timetable slots.`
-        : `Platform totals: ${Object.keys(db.schools).length} schools, ${db.users.filter(x => x.role === "student").length} students.`;
+        ? `Summary for ${u.school}: ${store.users.filter(x => x.role === "student" && x.school === u.school).length} students, ${store.timetable.filter(x => x.school === u.school).length} timetable slots.`
+        : `Platform totals: ${Object.keys(store.schools).length} schools, ${store.users.filter(x => x.role === "student").length} students.`;
       box.insertAdjacentHTML("beforeend", `<div class="msg b">${esc(reply)}</div>`);
       box.scrollTop = box.scrollHeight;
     }
@@ -1130,7 +1059,7 @@
     document.getElementById("admLogo").onchange = e => readFile(e.target, d => { admLogoData = d; toast("Logo ready"); });
     document.getElementById("htBrandLogo").onchange = e => readFile(e.target, d => { htLogoData = d; toast("Logo ready"); });
     setTheme(null);
-    if (db.session) showRoleApp();
+    if (getDb().session) showRoleApp();
   </script>
 </body>
 </html>
