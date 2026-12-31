@@ -181,13 +181,16 @@
     .class-btn.incharge-cls { border-color: #2563eb; }
     .class-btn small { display: block; font-size: 10.5px; opacity: 0.8; margin-top: 2px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-    .cal-day { padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .cal-day.hol { background: #fef3c7; color: #92400e; }
-    .cal-day.active { background: var(--primary); color: #fff; }
-    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 8px; }
-    .hist-box { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 14px; padding: 9px; text-align: center; cursor: pointer; }
-    .hist-box strong { display: block; font-size: 11.5px; }
-    .hist-box span { font-size: 11px; font-weight: 800; }
+    .cal-dow { text-align: center; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; padding-bottom: 2px; }
+    .cal-day { min-height: 54px; padding: 6px 4px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-soft); text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.hol { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+    .cal-day.present { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .cal-day.absent { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .cal-day.late { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+    .cal-day.active { outline: 2px solid var(--primary); }
+    .cal-tag { font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; background: rgba(17, 24, 39, 0.08); }
+    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--line); margin-bottom: 7px; }
     .list-check { display: flex; align-items: center; gap: 9px; flex: 1; cursor: pointer; font-size: 13.5px; }
     .list-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
@@ -240,7 +243,7 @@
     </div>
     <div class="ref-actions">
       <button type="button" id="searchTopBtn" class="circle-btn hidden" onclick="focusSearch()" aria-label="Search">🔍</button>
-      <button type="button" id="prevAttTopBtn" class="circle-btn hidden" onclick="openPreviousAttendanceModal()" aria-label="Previous attendance">🔔</button>
+      <button type="button" id="prevAttTopBtn" class="circle-btn hidden" onclick="openFullMonthAttendanceModal()" aria-label="Attendance calendar">🔔</button>
       <button type="button" id="profileTopBtn" class="circle-btn avatar hidden" onclick="goProfile()" aria-label="Profile">G</button>
       <button type="button" id="logoutBtn" class="circle-btn hidden" onclick="logout()" aria-label="Logout">⎋</button>
     </div>
@@ -343,7 +346,7 @@
       <div class="quick-row">
         <button type="button" class="quick-pill" onclick="openHeadTimetable()">📅 Timetable</button>
         <button type="button" class="quick-pill" onclick="openHeadDatesheets()">📄 Datesheets</button>
-        <button type="button" class="quick-pill" onclick="openPreviousAttendanceModal()">🕒 Previous Att</button>
+        <button type="button" class="quick-pill" onclick="openFullMonthAttendanceModal()">🕒 Month Att</button>
         <button type="button" class="quick-pill" onclick="switchHeadTab('lists')">📢 Circulars</button>
       </div>
 
@@ -466,7 +469,16 @@
 
     <div id="headTabCampus" class="card hidden"><h3>Library Books</h3><div class="row2"><input id="libTitle" placeholder="Book Title" /><input id="libBorrower" placeholder="Roll No" /><input id="libDue" type="date" /></div><button type="button" class="btn-primary" onclick="addLibraryBook()">Add / Issue Book</button><div id="htLibraryList" style="margin-top:10px;"></div></div>
     <div id="headTabLists" class="hidden"><div class="card"><h3>Create List</h3><div class="row2"><input id="htListTitle" placeholder="List title..." /><button type="button" class="btn-primary" onclick="createSchoolList('htListTitle')">Create List</button></div></div><div id="htListsContainer"></div></div>
-    <div id="headTabBoard" class="hidden"><div id="htLeaderboardBox"></div><div class="card"><div class="flex-row"><h3 style="margin:0;">15-Day Attendance</h3><button type="button" class="btn-soft" onclick="openPreviousAttendanceModal()">Previous Attendance</button></div><div id="ht15DaysBox" class="history-grid" style="margin-top:10px;"></div></div></div>
+    <div id="headTabBoard" class="hidden">
+      <div id="htLeaderboardBox"></div>
+      <div class="card">
+        <div class="flex-row" style="margin-bottom:10px;">
+          <div><h3 style="margin:0;">Last 7 Days Attendance</h3><div class="muted" style="margin:0;">Calendar strip • Tap any day for details</div></div>
+          <button type="button" class="btn-outline" onclick="openFullMonthAttendanceModal()">See more attendance</button>
+        </div>
+        <div id="ht7DaysBox"></div>
+      </div>
+    </div>
     <div id="headTabCal" class="card hidden"><div class="flex-row"><h3 style="margin:0;">Holidays</h3><span class="pill holiday">Sundays = Holiday</span></div><div id="htCalGrid" class="cal-grid"></div><div class="row2" style="margin-top:12px;"><input id="htHolDate" type="date" /><input id="htHolTitle" placeholder="Holiday reason" /><button type="button" class="btn-primary" onclick="addHoliday('school')">Mark Holiday</button></div><div id="htHolList"></div></div>
     <div id="headTabProfile" class="card hidden">
       <h3>School Branding</h3>
@@ -543,12 +555,18 @@
 
     <div id="teacherTabAtt" class="hidden">
       <div class="card">
-        <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Attendance</h3><div style="display:flex;gap:8px;"><button type="button" class="btn-outline" onclick="openPreviousAttendanceModal()">Previous Att</button><input type="date" id="tcAttDate" style="width:auto;" onchange="renderTeacherAttendance()" /></div></div>
+        <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Attendance</h3><div style="display:flex;gap:8px;"><button type="button" class="btn-outline" onclick="openFullMonthAttendanceModal()">See more attendance</button><input type="date" id="tcAttDate" style="width:auto;" onchange="renderTeacherAttendance()" /></div></div>
         <div id="tcAttBanner" class="muted"></div>
         <div id="tcAttList"></div>
       </div>
       <div class="card" id="tcHolidayCard"><h3>Mark Class Holiday</h3><div class="row2"><input id="tcHolDate" type="date" /><input id="tcHolTitle" placeholder="Reason" /><button type="button" class="btn-soft" onclick="addHoliday('class')">Mark Holiday</button></div></div>
-      <div class="card"><h3>Previous 15 Days</h3><div id="tc15DaysBox" class="history-grid"></div></div>
+      <div class="card">
+        <div class="flex-row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Last 7 Days Calendar</h3>
+          <button type="button" class="btn-outline" onclick="openFullMonthAttendanceModal()">See more attendance</button>
+        </div>
+        <div id="tc7DaysBox"></div>
+      </div>
     </div>
 
     <div id="teacherTabMaterials" class="hidden">
@@ -611,7 +629,7 @@
       <div class="card" style="margin-top:12px;">
         <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">Where Everything Lives</h3><span class="pill">Location Map</span></div>
         <div class="loc-row" onclick="switchStudentTab('overview')"><div><strong>Attendance &amp; Fee Summary</strong><small>Dashboard &gt; Fees &amp; Att</small></div><span class="loc-chip">Open</span></div>
-        <div class="loc-row" onclick="openPreviousAttendanceModal()"><div><strong>Previous 15-Day Attendance</strong><small>Top Bell 🔔 / Attendance &gt; 15 Days</small></div><span class="loc-chip">Modal</span></div>
+        <div class="loc-row" onclick="openFullMonthAttendanceModal()"><div><strong>Full-Month Attendance Calendar</strong><small>Top Bell 🔔 / Attendance &gt; See more</small></div><span class="loc-chip">Calendar</span></div>
         <div class="loc-row" onclick="switchStudentTab('timetable')"><div><strong>Class Timetable (9 Periods)</strong><small>Home &gt; Timetable (Mon–Sat)</small></div><span class="loc-chip">Open</span></div>
         <div class="loc-row" onclick="switchStudentTab('datesheets')"><div><strong>Exam Datesheets</strong><small>Home &gt; Datesheets (Class PDF/Img)</small></div><span class="loc-chip">Open</span></div>
         <div class="loc-row" onclick="switchStudentTab('materials')"><div><strong>Study Material</strong><small>Academics &gt; Materials (Subject Filter)</small></div><span class="loc-chip">Open</span></div>
@@ -626,7 +644,7 @@
       <div class="att-hero">
         <div class="att-hero-top"><span class="att-pill" id="stClassVal">-</span><span class="att-pill" id="stRollVal">-</span></div>
         <div class="att-pct" id="stRateVal">0%</div>
-        <div class="att-sub">15-Day Attendance • Today: <strong id="stAttPill">-</strong></div>
+        <div class="att-sub">Recent Attendance • Today: <strong id="stAttPill">-</strong></div>
         <div class="att-3">
           <div class="att-box"><strong id="stFeeTotalVal">₹0</strong><span>TOTAL FEE</span></div>
           <div class="att-box"><strong id="stFeeGivenVal">₹0</strong><span>GIVEN</span></div>
@@ -635,10 +653,10 @@
       </div>
       <div class="card">
         <div class="flex-row" style="margin-bottom:10px;">
-          <div><h3 style="margin:0;">Previous 15 Days</h3><div class="muted" style="margin:0;">Location: Attendance &gt; 15-Day Grid</div></div>
-          <button type="button" class="btn-outline" onclick="openPreviousAttendanceModal()">Previous Att</button>
+          <div><h3 style="margin:0;">Last 7 Days Attendance</h3><div class="muted" style="margin:0;">Calendar strip • Tap any day</div></div>
+          <button type="button" class="btn-outline" onclick="openFullMonthAttendanceModal()">See more attendance</button>
         </div>
-        <div id="st15DaysBox" class="history-grid"></div>
+        <div id="st7DaysBox"></div>
       </div>
     </div>
 
@@ -705,24 +723,46 @@
     </div>
   </aside>
 
-  <!-- Previous Attendance Modal -->
-  <aside id="prevAttModal" class="modal hidden" role="dialog" aria-label="Previous Attendance">
+  <!-- Full-Month Attendance Calendar Modal -->
+  <aside id="prevAttModal" class="modal hidden" role="dialog" aria-label="Full-Month Attendance Calendar">
     <div class="modal-bg" onclick="closePreviousAttendanceModal()"></div>
     <div class="modal-panel rise">
-      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Previous Attendance</h3><button type="button" class="btn-soft" onclick="closePreviousAttendanceModal()">Close</button></div>
+      <div class="flex-row" style="margin-bottom:10px;">
+        <h3 style="margin:0;">Attendance Calendar</h3>
+        <button type="button" class="btn-soft" onclick="closePreviousAttendanceModal()">Close</button>
+      </div>
       <div class="row2">
-        <div><label for="prevAttDate">Date</label><input type="date" id="prevAttDate" onchange="renderPreviousAttendanceModal()" /></div>
-        <div id="prevAttClassWrap"><label for="prevAttClass">Class</label><select id="prevAttClass" onchange="renderPreviousAttendanceModal()"></select></div>
-        <div><label for="prevAttFilter">Status</label><select id="prevAttFilter" onchange="renderPreviousAttendanceModal()"><option value="ALL">All</option><option value="Present">Present</option><option value="Absent">Absent</option><option value="Late">Late</option><option value="Unmarked">Unmarked</option></select></div>
+        <div>
+          <label for="attMonthPicker">Month</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn-soft" onclick="stepAttendanceMonth(-1)" aria-label="Previous month">◀</button>
+            <input type="month" id="attMonthPicker" onchange="renderFullMonthAttendanceModal()" />
+            <button type="button" class="btn-soft" onclick="stepAttendanceMonth(1)" aria-label="Next month">▶</button>
+          </div>
+        </div>
+        <div id="prevAttClassWrap">
+          <label for="prevAttClass">Class</label>
+          <select id="prevAttClass" onchange="renderFullMonthAttendanceModal()"></select>
+        </div>
+        <div>
+          <label for="prevAttFilter">Status Filter</label>
+          <select id="prevAttFilter" onchange="renderFullMonthAttendanceModal()">
+            <option value="ALL">All</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Late">Late</option>
+            <option value="Unmarked">Unmarked</option>
+          </select>
+        </div>
       </div>
       <div class="flex-row" style="margin-bottom:10px;justify-content:flex-start;">
-        <button type="button" class="btn-soft" onclick="setPrevAttOffset(0)">Today</button>
-        <button type="button" class="btn-soft" onclick="setPrevAttOffset(-1)">Yesterday</button>
-        <button type="button" class="btn-soft" onclick="setPrevAttOffset(-7)">7d</button>
-        <button type="button" class="btn-soft" onclick="setPrevAttOffset(-15)">15d</button>
-        <button type="button" id="prevAttLoadEditorBtn" class="btn-primary hidden" onclick="loadPrevDateIntoTeacherEditor()">Load in Editor</button>
+        <span class="pill ok">P = Present</span>
+        <span class="pill warn">A = Absent</span>
+        <span class="pill holiday">Hol / L = Holiday / Leave</span>
+        <button type="button" id="prevAttLoadEditorBtn" class="btn-primary hidden" onclick="loadPrevDateIntoTeacherEditor()">Load Day in Editor</button>
       </div>
-      <div id="prevAttSummary" class="modal-status"></div>
+      <div id="attMonthCalendarGrid"></div>
+      <div id="prevAttSummary" class="modal-status" style="margin-top:12px;"></div>
       <div id="prevAttList"></div>
     </div>
   </aside>
@@ -766,6 +806,7 @@
 
     let db = null, admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedFolderSchool = null;
     let htTtSelectedClass = null, htTtDay = "Monday", htTtViewDay = "Monday", tcTtDay = "Monday", stTtDay = "Monday", htDsSelectedClass = null;
+    let attModalSelectedDate = null;
 
     function getDb() {
       if (!db) db = GrowStore.load() || FALLBACK_DB();
@@ -884,7 +925,7 @@
     }
 
     function logout() { getDb().session = null; save(); closePreviousAttendanceModal(); closeSchoolsFolderModal(); ["searchTopBtn","prevAttTopBtn","profileTopBtn","logoutBtn","pillDock","adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden")); document.getElementById("loginPage").classList.remove("hidden"); setTheme(null); }
-    function focusSearch() { const u = getDb().session; if (u?.role === "teacher") { switchTeacherTab("home"); document.getElementById("tcSearch")?.focus(); } else if (u?.role === "platform_admin") { openSchoolsFolderModal(); } else if (u?.role === "student") { switchStudentTab("home"); toast("Use the Location Map on Home to jump anywhere."); } else toast("Use Previous Att to check records."); }
+    function focusSearch() { const u = getDb().session; if (u?.role === "teacher") { switchTeacherTab("home"); document.getElementById("tcSearch")?.focus(); } else if (u?.role === "platform_admin") { openSchoolsFolderModal(); } else if (u?.role === "student") { switchStudentTab("home"); toast("Use the Location Map on Home to jump anywhere."); } else toast("Use the bell icon for the Attendance Calendar."); }
     function goProfile() { const u = getDb().session; if (u?.role === "head_teacher") switchHeadTab("profile"); else if (u?.role === "teacher") switchTeacherTab("profile"); else if (u?.role === "student") switchStudentTab("profile"); }
 
     function setDockActive(key) { document.querySelectorAll("#pillDock .dock-btn").forEach(b => b.classList.toggle("active", b.dataset.dock === key)); }
@@ -911,7 +952,7 @@
       if (tab === "datesheets") renderHeadDatesheetsView();
       if (tab === "lists") renderSchoolLists("head");
       if (tab === "cal") renderCalendar("head");
-      if (tab === "board") { renderLeaderboard("htLeaderboardBox"); render15DaysGrid("ht15DaysBox"); }
+      if (tab === "board") { renderLeaderboard("htLeaderboardBox"); render7DaysCalendarStrip("ht7DaysBox"); }
       if (tab === "campus") renderHeadCampus();
     }
     function openHeadTimetable() { htTtSelectedClass = null; switchHeadTab("timetable"); }
@@ -924,7 +965,7 @@
       if (tab === "classes") renderTeacherClassesHub();
       if (tab === "timetable") renderTeacherTimetable();
       if (tab === "datesheets") renderTeacherDatesheets();
-      if (tab === "att") { renderTeacherAttendance(); render15DaysGrid("tc15DaysBox"); }
+      if (tab === "att") { renderTeacherAttendance(); render7DaysCalendarStrip("tc7DaysBox"); }
       if (tab === "materials") { populateTeacherMaterialSelectors(); renderTeacherMaterials(); }
       if (tab === "certs") { populateCertStudentSelector(); renderTeacherCerts(); }
       if (tab === "lists") renderSchoolLists("teacher");
@@ -1008,12 +1049,110 @@
     function adminEditStudent(kid, code) { const s = getDb(), st = s.users.find(x => x.role === "student" && x.school === code && feeKey(x) === kid); if (!st) return; const n = prompt("Name:", st.name); if (n === null) return; st.name = n.trim() || st.name; save(); renderAdmin(); renderSchoolsFolderModal(); }
     function adminDeleteStudent(kid, code) { if (!confirm("Delete student?")) return; const s = getDb(); s.users = s.users.filter(x => !(x.role === "student" && x.school === code && feeKey(x) === kid)); delete s.studentsFee[kid]; save(); renderAdmin(); renderSchoolsFolderModal(); }
 
-    /* Previous Attendance Modal */
-    function openPreviousAttendanceModal(presetDate = "") { const store = getDb(), u = store.session; if (!u || u.role === "platform_admin") return; document.getElementById("prevAttDate").value = presetDate || store.selectedDate || shiftDate(-1); const clsWrap = document.getElementById("prevAttClassWrap"), clsSel = document.getElementById("prevAttClass"); if (u.role === "student") { clsWrap.classList.add("hidden"); document.getElementById("prevAttLoadEditorBtn").classList.add("hidden"); } else { clsWrap.classList.remove("hidden"); clsSel.innerHTML = `<option value="ALL">All Classes</option>` + CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); clsSel.value = u.role === "teacher" && u.isIncharge ? u.inchargeClass : (store.selectedClass || "ALL"); document.getElementById("prevAttLoadEditorBtn").classList.toggle("hidden", u.role !== "teacher"); } document.getElementById("prevAttModal").classList.remove("hidden"); renderPreviousAttendanceModal(); }
+    /* Last 7 Days Calendar Strip + Full-Month Attendance Calendar Modal */
+    function getDayAttendanceSnapshot(store, u, ds, cls, single = null) {
+      const hol = getHolidayForDate(store, u.school, ds, cls === "ALL" ? "" : cls);
+      if (hol) return { clsName: "hol", tag: "Hol", label: hol.title, hol, p: 0, a: 0, l: 0, un: 0 };
+      const students = single ? [single] : store.users.filter(s => s.role === "student" && s.school === u.school && (cls === "ALL" || s.className === cls));
+      let p = 0, a = 0, l = 0, un = 0;
+      students.forEach(s => { const st = store.attendance[`${ds}_${feeKey(s)}`]; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; else un++; });
+      if (single) {
+        const st = store.attendance[`${ds}_${feeKey(single)}`] || "Unmarked";
+        if (st === "Present") return { clsName: "present", tag: "P", label: "Present", hol: null, p: 1, a: 0, l: 0, un: 0 };
+        if (st === "Absent") return { clsName: "absent", tag: "A", label: "Absent", hol: null, p: 0, a: 1, l: 0, un: 0 };
+        if (st === "Late") return { clsName: "late", tag: "L", label: "Leave", hol: null, p: 0, a: 0, l: 1, un: 0 };
+        return { clsName: "", tag: "—", label: "Unmarked", hol: null, p: 0, a: 0, l: 0, un: 1 };
+      }
+      if (!students.length) return { clsName: "", tag: "—", label: "No students", hol: null, p: 0, a: 0, l: 0, un: 0 };
+      if (p + a + l === 0) return { clsName: "", tag: "—", label: "Unmarked", hol: null, p, a, l, un };
+      const rate = Math.round((p / (p + a + l)) * 100);
+      return { clsName: rate >= 75 ? "present" : "absent", tag: `${rate}%`, label: `${p}P ${a}A ${l}L`, hol: null, p, a, l, un };
+    }
+
+    function render7DaysCalendarStrip(containerId, single = null) {
+      const store = getDb(), u = store.session, box = document.getElementById(containerId);
+      if (!box || !u) return;
+      const cls = single ? single.className : (u.role === "teacher" && u.isIncharge ? u.inchargeClass : (store.selectedClass || "ALL"));
+      const days = Array.from({ length: 7 }, (_, i) => shiftDate(-(6 - i)));
+      const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      box.innerHTML = `<div class="week-strip">` + days.map(ds => {
+        const dt = new Date(`${ds}T00:00:00`);
+        const snap = getDayAttendanceSnapshot(store, u, ds, cls, single);
+        return `<div class="cal-day ${snap.clsName} ${store.selectedDate===ds?"active":""}" onclick="openFullMonthAttendanceModal('${esc(ds)}')">
+          <span style="font-size:10px;opacity:0.75;">${dows[dt.getDay()]}</span>
+          <span>${dt.getDate()}</span>
+          <span class="cal-tag">${esc(snap.tag)}</span>
+        </div>`;
+      }).join("") + `</div>`;
+    }
+
+    function openFullMonthAttendanceModal(presetDate = "") {
+      const store = getDb(), u = store.session; if (!u || u.role === "platform_admin") return;
+      attModalSelectedDate = presetDate || store.selectedDate || shiftDate(0);
+      document.getElementById("attMonthPicker").value = attModalSelectedDate.slice(0, 7);
+      const clsWrap = document.getElementById("prevAttClassWrap"), clsSel = document.getElementById("prevAttClass");
+      if (u.role === "student") {
+        clsWrap.classList.add("hidden");
+        document.getElementById("prevAttLoadEditorBtn").classList.add("hidden");
+      } else {
+        clsWrap.classList.remove("hidden");
+        clsSel.innerHTML = `<option value="ALL">All Classes</option>` + CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        clsSel.value = u.role === "teacher" && u.isIncharge ? u.inchargeClass : (store.selectedClass || "ALL");
+        document.getElementById("prevAttLoadEditorBtn").classList.toggle("hidden", u.role !== "teacher");
+      }
+      document.getElementById("prevAttModal").classList.remove("hidden");
+      renderFullMonthAttendanceModal();
+    }
     function closePreviousAttendanceModal() { document.getElementById("prevAttModal").classList.add("hidden"); }
-    function setPrevAttOffset(days) { document.getElementById("prevAttDate").value = shiftDate(days); renderPreviousAttendanceModal(); }
-    function loadPrevDateIntoTeacherEditor() { const store = getDb(), d = document.getElementById("prevAttDate").value; if (!d) return; store.selectedDate = d; const cls = document.getElementById("prevAttClass").value; if (cls && cls !== "ALL") store.selectedClass = cls; save(); closePreviousAttendanceModal(); document.getElementById("tcAttDate").value = d; switchTeacherTab("att"); toast(`Loaded ${d}`); }
-    function renderPreviousAttendanceModal() { const store = getDb(), u = store.session; if (!u) return; const d = document.getElementById("prevAttDate").value || shiftDate(-1), filter = document.getElementById("prevAttFilter").value || "ALL", cls = u.role === "student" ? u.className : (document.getElementById("prevAttClass").value || "ALL"); const hol = getHolidayForDate(store, u.school, d, cls === "ALL" ? "" : cls); const students = store.users.filter(s => s.role === "student" && s.school === u.school && (u.role === "student" ? feeKey(s) === feeKey(u) : (cls === "ALL" || s.className === cls))); let p = 0, a = 0, l = 0, un = 0; const rows = students.map(s => { const st = store.attendance[`${d}_${feeKey(s)}`] || "Unmarked"; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; else un++; return { s, st }; }).filter(r => filter === "ALL" || r.st === filter); const sum = document.getElementById("prevAttSummary"); sum.classList.toggle("err", Boolean(hol)); sum.textContent = hol ? `${d}: ${hol.title}` : `${d} • Present: ${p} | Absent: ${a} | Late: ${l} | Unmarked: ${un}`; document.getElementById("prevAttList").innerHTML = rows.map(({ s, st }) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> Roll ${esc(s.roll)}</div><span class="pill ${st==="Present"?"ok":"warn"}">${esc(st)}</span></div>`).join("") || `<p class="muted">No records.</p>`; }
+    function stepAttendanceMonth(delta) {
+      const inp = document.getElementById("attMonthPicker");
+      const [y, m] = (inp.value || shiftDate(0).slice(0, 7)).split("-").map(Number);
+      const d = new Date(y, (m - 1) + delta, 1);
+      inp.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      attModalSelectedDate = `${inp.value}-01`;
+      renderFullMonthAttendanceModal();
+    }
+    function loadPrevDateIntoTeacherEditor() {
+      const store = getDb(), d = attModalSelectedDate || shiftDate(0);
+      store.selectedDate = d;
+      const cls = document.getElementById("prevAttClass").value;
+      if (cls && cls !== "ALL") store.selectedClass = cls;
+      save(); closePreviousAttendanceModal();
+      document.getElementById("tcAttDate").value = d;
+      switchTeacherTab("att"); toast(`Loaded ${d}`);
+    }
+    function renderFullMonthAttendanceModal() {
+      const store = getDb(), u = store.session; if (!u) return;
+      const ym = document.getElementById("attMonthPicker").value || shiftDate(0).slice(0, 7);
+      const [year, month] = ym.split("-").map(Number);
+      const firstDow = new Date(year, month - 1, 1).getDay();
+      const totalDays = new Date(year, month, 0).getDate();
+      const single = u.role === "student" ? u : null;
+      const cls = single ? u.className : (document.getElementById("prevAttClass").value || "ALL");
+      const filter = document.getElementById("prevAttFilter").value || "ALL";
+
+      let cells = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day empty"></div>`;
+      for (let day = 1; day <= totalDays; day++) {
+        const ds = `${ym}-${String(day).padStart(2, "0")}`;
+        const snap = getDayAttendanceSnapshot(store, u, ds, cls, single);
+        cells += `<div class="cal-day ${snap.clsName} ${attModalSelectedDate===ds?"active":""}" onclick="attModalSelectedDate='${ds}';renderFullMonthAttendanceModal();">
+          <span>${day}</span>
+          <span class="cal-tag">${esc(snap.tag)}</span>
+        </div>`;
+      }
+      document.getElementById("attMonthCalendarGrid").innerHTML = `<div class="cal-grid" style="margin-top:0;">${cells}</div>`;
+
+      const d = attModalSelectedDate || `${ym}-01`;
+      const hol = getHolidayForDate(store, u.school, d, cls === "ALL" ? "" : cls);
+      const students = store.users.filter(s => s.role === "student" && s.school === u.school && (single ? feeKey(s) === feeKey(single) : (cls === "ALL" || s.className === cls)));
+      let p = 0, a = 0, l = 0, un = 0;
+      const rows = students.map(s => { const st = store.attendance[`${d}_${feeKey(s)}`] || "Unmarked"; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; else un++; return { s, st }; }).filter(r => filter === "ALL" || r.st === filter);
+      const sum = document.getElementById("prevAttSummary");
+      sum.classList.toggle("err", Boolean(hol));
+      sum.textContent = hol ? `${d}: ${hol.title}` : `${d} • Present: ${p} | Absent: ${a} | Late: ${l} | Unmarked: ${un}`;
+      document.getElementById("prevAttList").innerHTML = rows.map(({ s, st }) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> Roll ${esc(s.roll)}</div><span class="pill ${st==="Present"?"ok":"warn"}">${esc(st)}</span></div>`).join("") || `<p class="muted">No records for this filter.</p>`;
+    }
 
     function renderHead() { const store = getDb(), sc = store.session.school, info = store.schools[sc] || {}; document.getElementById("htBrandName").value = info.name || ""; document.getElementById("htBrandDesc").value = info.desc || ""; document.getElementById("htBrandColor").value = info.primary || "#4f46e5"; renderThemePresets("htThemePresets", "ht", info.primary || "#4f46e5"); document.getElementById("htHolDate").value = store.selectedDate; const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); document.getElementById("htTeachersList").innerHTML = store.users.filter(x => x.role === "teacher" && x.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc((t.subjects||[t.subject||"General"]).join(", "))}</span> ${t.isIncharge?`<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>`:""}</div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No staff yet.</p>`; renderHeadDashboard(); }
     function renderHeadDashboard() { const store = getDb(), sc = store.session.school, d = store.selectedDate; const students = store.users.filter(x => x.role === "student" && x.school === sc); const staff = store.users.filter(x => x.role === "teacher" && x.school === sc); let p = 0, a = 0, l = 0; students.forEach(s => { const st = store.attendance[`${d}_${feeKey(s)}`]; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; }); const marked = p + a + l, rate = marked ? Math.round((p / marked) * 100) : 0; document.getElementById("htHeroTotal").textContent = `Total: ${students.length}`; document.getElementById("htHeroRate").textContent = `${rate}%`; document.getElementById("htHeroBar").style.width = `${rate}%`; document.getElementById("htPresentCount").textContent = p; document.getElementById("htAbsentCount").textContent = a; document.getElementById("htLateCount").textContent = l; const odd = students.filter(s => Number(String(s.roll || "").replace(/\D/g, "")) % 2 === 1).length; document.getElementById("htStuTotal").textContent = students.length; document.getElementById("htStuM").textContent = odd; document.getElementById("htStuF").textContent = students.length - odd; const inc = staff.filter(t => t.isIncharge).length; document.getElementById("htStaffTotal").textContent = staff.length; document.getElementById("htStaffInc").textContent = inc; document.getElementById("htStaffSub").textContent = staff.length - inc; document.getElementById("htOvClasses").textContent = CLASSES.length; document.getElementById("htOvLists").textContent = store.lists.filter(x => x.school === sc).length; document.getElementById("htOvDs").textContent = store.datesheets.filter(x => x.school === sc).length; }
@@ -1032,14 +1171,13 @@
 
     function renderTeacher() { const store = getDb(), u = store.session, subs = Array.isArray(u.subjects) && u.subjects.length ? u.subjects : [u.subject || "General"]; document.getElementById("tcRankBadge").textContent = u.isIncharge ? `Incharge: ${u.inchargeClass}` : "Faculty"; document.getElementById("tcSubjectsBadge").textContent = `Subjects: ${subs.join(", ")}`; document.getElementById("tcActiveClassSub").textContent = store.selectedClass || u.inchargeClass || "Class 10"; document.getElementById("tcEnrollCard").classList.toggle("hidden", !u.isIncharge); document.getElementById("tcAttDate").value = store.selectedDate; document.getElementById("tcHolDate").value = store.selectedDate; renderTeacherStudents(); }
     function selectTeacherClass(cls) { const store = getDb(); store.selectedClass = cls; document.getElementById("matClass").value = cls; save(); renderTeacherClassesHub(); toast(`Selected ${cls}`); }
-    function renderTeacherClassesHub() { const store = getDb(), u = store.session, sc = u.school, active = store.selectedClass || u.inchargeClass || "Class 10"; document.getElementById("tcActiveClassPill").textContent = `Active: ${active}`; document.getElementById("tcClassGrid").innerHTML = CLASSES.map(c => `<button type="button" class="class-btn ${c===active?"selected":""} ${u.isIncharge&&u.inchargeClass===c?"incharge-cls":""}" onclick="selectTeacherClass('${esc(c)}')"><strong>${esc(c)}</strong><small>${store.users.filter(x=>x.role==="student"&&x.school===sc&&x.className===c).length} students</small></button>`).join(""); const list = store.users.filter(x => x.role === "student" && x.school === sc && x.className === active); document.getElementById("tcClassWorkspace").innerHTML = `<div class="flex-row" style="margin-bottom:8px;"><h4 style="margin:0;">${esc(active)}</h4><div style="display:flex;gap:6px;"><button type="button" class="btn-primary" onclick="switchTeacherTab('att')">Attendance</button><button type="button" class="btn-outline" onclick="openPreviousAttendanceModal()">Previous Att</button></div></div>` + (list.map(s => `<div class="item"><strong>${esc(s.name)}</strong><span class="pill">Roll ${esc(s.roll)}</span></div>`).join("") || `<p class="muted">No students in ${esc(active)}.</p>`); }
+    function renderTeacherClassesHub() { const store = getDb(), u = store.session, sc = u.school, active = store.selectedClass || u.inchargeClass || "Class 10"; document.getElementById("tcActiveClassPill").textContent = `Active: ${active}`; document.getElementById("tcClassGrid").innerHTML = CLASSES.map(c => `<button type="button" class="class-btn ${c===active?"selected":""} ${u.isIncharge&&u.inchargeClass===c?"incharge-cls":""}" onclick="selectTeacherClass('${esc(c)}')"><strong>${esc(c)}</strong><small>${store.users.filter(x=>x.role==="student"&&x.school===sc&&x.className===c).length} students</small></button>`).join(""); const list = store.users.filter(x => x.role === "student" && x.school === sc && x.className === active); document.getElementById("tcClassWorkspace").innerHTML = `<div class="flex-row" style="margin-bottom:8px;"><h4 style="margin:0;">${esc(active)}</h4><div style="display:flex;gap:6px;"><button type="button" class="btn-primary" onclick="switchTeacherTab('att')">Attendance</button><button type="button" class="btn-outline" onclick="openFullMonthAttendanceModal()">See more attendance</button></div></div>` + (list.map(s => `<div class="item"><strong>${esc(s.name)}</strong><span class="pill">Roll ${esc(s.roll)}</span></div>`).join("") || `<p class="muted">No students in ${esc(active)}.</p>`); }
     function teacherAddStudent() { const store = getDb(), u = store.session, sc = u.school, name = document.getElementById("tcStuName").value.trim(), cls = document.getElementById("tcStuClass").value; if (!(u.isIncharge && u.inchargeClass === cls)) return toast(`Only Incharge of ${cls} can add students.`); const roll = document.getElementById("tcStuRoll").value.trim(), pass = document.getElementById("tcStuPass").value; if (!name || !roll || !pass) return toast("Fill fields."); const kid = `${sc}_roll_${roll.toLowerCase()}`; store.users.push({ role: "student", school: sc, keyId: kid, name, className: cls, roll, pass, photo: "" }); store.studentsFee[kid] = { total: Number(document.getElementById("tcStuFeeTotal").value) || 24000, given: Number(document.getElementById("tcStuFeeGiven").value) || 0 }; save(); renderTeacher(); toast("Student created"); }
     function addFeePayment(kid) { const add = Number(prompt("Amount received (₹):", "1000") || "0"); if (add <= 0) return; const store = getDb(), f = normalizeFee(store, kid); f.given = Math.min(f.total, f.given + add); store.studentsFee[kid] = f; save(); renderTeacherStudents(); }
     function renderTeacherStudents() { const store = getDb(), sc = store.session.school, q = (document.getElementById("tcSearch").value || "").trim().toLowerCase(); const list = store.users.filter(u => u.role === "student" && u.school === sc).filter(s => !q || s.name.toLowerCase().includes(q) || String(s.roll || "").toLowerCase().includes(q) || String(s.className || "").toLowerCase().includes(q)); document.getElementById("tcStudentList").innerHTML = list.map(s => { const kid = feeKey(s), f = normalizeFee(store, kid); return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span><div class="muted" style="margin:2px 0 0;">Roll ${esc(s.roll)} • Fee ₹${f.given}/₹${f.total}</div></div><button type="button" class="btn-soft" onclick="addFeePayment('${esc(kid)}')">+ Fee</button></div>`; }).join("") || `<p class="muted">No students.</p>`; }
-    function setAttendance(kid, d, st) { const store = getDb(), u = store.session, stu = store.users.find(x => x.role === "student" && feeKey(x) === kid); if (!(u.role === "teacher" && u.isIncharge && stu && u.inchargeClass === stu.className)) return toast("Incharge only."); if (getHolidayForDate(store, u.school, d, stu.className)) return toast("Holiday."); store.attendance[`${d}_${kid}`] = st; save(); renderTeacherAttendance(); }
+    function setAttendance(kid, d, st) { const store = getDb(), u = store.session, stu = store.users.find(x => x.role === "student" && feeKey(x) === kid); if (!(u.role === "teacher" && u.isIncharge && stu && u.inchargeClass === stu.className)) return toast("Incharge only."); if (getHolidayForDate(store, u.school, d, stu.className)) return toast("Holiday."); store.attendance[`${d}_${kid}`] = st; save(); renderTeacherAttendance(); render7DaysCalendarStrip("tc7DaysBox"); }
     function renderTeacherAttendance() { const store = getDb(), u = store.session, d = document.getElementById("tcAttDate").value || store.selectedDate; store.selectedDate = d; const list = store.users.filter(x => x.role === "student" && x.school === u.school && (!u.isIncharge || x.className === u.inchargeClass)); const canMark = Boolean(u.isIncharge), hol = getHolidayForDate(store, u.school, d, u.inchargeClass || ""); document.getElementById("tcAttBanner").textContent = hol ? `Holiday: ${hol.title}` : (canMark ? "Incharge mode: mark attendance." : "Read-only."); document.getElementById("tcAttList").innerHTML = list.map(s => { const kid = feeKey(s), st = store.attendance[`${d}_${kid}`] || "Unmarked"; return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(st)}</span></div><div class="att-btns"><button type="button" class="att-btn p ${st==="Present"?"active":""}" ${!canMark||hol?"disabled":""} onclick="setAttendance('${esc(kid)}','${esc(d)}','Present')">P</button><button type="button" class="att-btn a ${st==="Absent"?"active":""}" ${!canMark||hol?"disabled":""} onclick="setAttendance('${esc(kid)}','${esc(d)}','Absent')">A</button><button type="button" class="att-btn l ${st==="Late"?"active":""}" ${!canMark||hol?"disabled":""} onclick="setAttendance('${esc(kid)}','${esc(d)}','Late')">L</button></div></div>`; }).join("") || `<p class="muted">No students.</p>`; }
     function addHoliday(scope) { const store = getDb(), u = store.session, date = scope === "school" ? document.getElementById("htHolDate").value : document.getElementById("tcHolDate").value, title = (scope === "school" ? document.getElementById("htHolTitle").value : document.getElementById("tcHolTitle").value).trim() || "Holiday"; if (!date) return; store.holidays.push({ id: Date.now(), school: u.school, scope, className: scope === "class" ? u.inchargeClass : "", date, title }); save(); renderCalendar(u.role === "head_teacher" ? "head" : "teacher"); toast("Holiday saved"); }
-    function render15DaysGrid(id, single = null) { const store = getDb(), u = store.session, box = document.getElementById(id); if (!box) return; const students = single ? [single] : store.users.filter(x => x.role === "student" && x.school === u.school && (!u.isIncharge || x.className === u.inchargeClass)); const out = []; for (let i = 0; i < 15; i++) { const ds = shiftDate(-i), hol = getHolidayForDate(store, u.school, ds, single?.className || u.inchargeClass || ""); let lbl = "Unmarked"; if (hol) lbl = "Holiday"; else if (students.length) { const vals = students.map(s => store.attendance[`${ds}_${feeKey(s)}`]).filter(Boolean); lbl = vals.length ? (single ? vals[0] : `${vals.filter(v=>v==="Present").length}/${vals.length} P`) : "Unmarked"; } out.push(`<div class="hist-box" onclick="openPreviousAttendanceModal('${esc(ds)}')"><strong>${esc(ds.slice(5))}</strong><span>${esc(lbl)}</span></div>`); } box.innerHTML = out.join(""); }
     function populateTeacherMaterialSelectors() { const u = getDb().session, subs = Array.isArray(u.subjects) && u.subjects.length ? u.subjects : [u.subject || "General"]; document.getElementById("matSubject").innerHTML = subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join(""); }
     function uploadStudyMaterial() { const store = getDb(), u = store.session, title = document.getElementById("matTitle").value.trim(); if (!title) return; store.studyMaterials.unshift({ id: Date.now(), school: u.school, className: document.getElementById("matClass").value, subject: document.getElementById("matSubject").value, title, link: document.getElementById("matLink").value.trim() }); save(); renderTeacherMaterials(); toast("Uploaded"); }
     function renderTeacherMaterials() { const store = getDb(), sc = store.session.school; document.getElementById("tcMaterialsList").innerHTML = store.studyMaterials.filter(m => m.school === sc).map(m => `<div class="item"><strong>${esc(m.title)}</strong><span class="pill">${esc(m.className)} • ${esc(m.subject)}</span></div>`).join("") || `<p class="muted">No materials.</p>`; }
@@ -1061,11 +1199,11 @@
       const certs = s.certificates.filter(c => c.studentKey === kid);
       document.getElementById("stCertCountVal").textContent = certs.length;
       document.getElementById("stCertCountHome").textContent = certs.length;
-      let m15 = 0, p15 = 0; for (let i = 0; i < 15; i++) { const v = s.attendance[`${shiftDate(-i)}_${kid}`]; if (v) { m15++; if (v === "Present") p15++; } }
-      document.getElementById("stRateVal").textContent = `${m15 ? Math.round((p15/m15)*100) : 0}%`;
+      let m7 = 0, p7 = 0; for (let i = 0; i < 7; i++) { const v = s.attendance[`${shiftDate(-i)}_${kid}`]; if (v) { m7++; if (v === "Present") p7++; } }
+      document.getElementById("stRateVal").textContent = `${m7 ? Math.round((p7/m7)*100) : 0}%`;
       const hol = getHolidayForDate(s, u.school, s.selectedDate, u.className);
       document.getElementById("stAttPill").textContent = hol ? hol.title : (s.attendance[`${s.selectedDate}_${kid}`] || "Unmarked");
-      renderStudentDatesheets(); renderStudentTimetable(); render15DaysGrid("st15DaysBox", u);
+      renderStudentDatesheets(); renderStudentTimetable(); render7DaysCalendarStrip("st7DaysBox", u);
       const mats = s.studyMaterials.filter(m => m.school === u.school && m.className === u.className);
       document.getElementById("stMatSubjectFilter").innerHTML = `<option value="">All Subjects</option>` + [...new Set(mats.map(m => m.subject))].map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
       renderStudentMaterials();
