@@ -348,7 +348,7 @@
 
       <div class="sec-title">Academic</div>
       <div class="tile-grid">
-        <button type="button" class="tile-card" onclick="openHeadTimetable()"><span class="tile-ico">📋</span><div><strong>Timetable</strong><small>6 days • 8 periods</small></div></button>
+        <button type="button" class="tile-card" onclick="openHeadTimetable()"><span class="tile-ico">📋</span><div><strong>Timetable</strong><small>6 days • 9 periods</small></div></button>
         <button type="button" class="tile-card" onclick="openHeadDatesheets()"><span class="tile-ico">📄</span><div><strong>Datesheets</strong><small>Exam schedule upload</small></div></button>
       </div>
 
@@ -405,11 +405,11 @@
 
     <div id="headTabClasses" class="card hidden"><h3>All Classes</h3><div id="htClassGrid" class="class-grid"></div></div>
 
-    <!-- HEAD TEACHER: 6-Day × 8-Period Timetable Builder -->
+    <!-- HEAD TEACHER: 6-Day × 9-Period Timetable Builder + School-Wide View -->
     <div id="headTabTimetable" class="hidden">
       <div id="htTtClassPicker" class="card">
-        <h3>Timetable — Select a Class</h3>
-        <p class="muted">Pick a class to manage its 6-day (Mon–Sat), 8-period schedule with Lunch Break.</p>
+        <h3>Timetable — Select a Class to Edit</h3>
+        <p class="muted">Pick a class to manage its 6-day (Mon–Sat), 9-period schedule with Lunch Break.</p>
         <div id="htTtClassGrid" class="class-grid"></div>
       </div>
       <div id="htTtEditor" class="card hidden">
@@ -420,6 +420,14 @@
         </div>
         <div class="day-tabs" id="htTtDayTabs"></div>
         <div id="htTtPeriodRows"></div>
+      </div>
+      <div class="card">
+        <div class="flex-row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">School Timetable View (All Accounts)</h3>
+          <select id="htTtViewClassSel" style="width:auto;" onchange="renderHeadTimetableView()"></select>
+        </div>
+        <div class="day-tabs" id="htTtViewDayTabs"></div>
+        <div id="htTtViewBody"></div>
       </div>
     </div>
 
@@ -486,7 +494,7 @@
 
       <div class="sec-title">Academic</div>
       <div class="tile-grid">
-        <button type="button" class="tile-card" onclick="switchTeacherTab('timetable')"><span class="tile-ico">📋</span><div><strong>Timetable</strong><small>View class slots</small></div></button>
+        <button type="button" class="tile-card" onclick="switchTeacherTab('timetable')"><span class="tile-ico">📋</span><div><strong>Timetable</strong><small>9 periods • Mon–Sat</small></div></button>
         <button type="button" class="tile-card" onclick="switchTeacherTab('materials')"><span class="tile-ico">📖</span><div><strong>Study Material</strong><small>Notes &amp; files</small></div></button>
       </div>
 
@@ -516,7 +524,7 @@
     </div>
 
     <div id="teacherTabTimetable" class="card hidden">
-      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Class Timetable</h3><select id="tcTtClassSel" style="width:auto;" onchange="renderTeacherTimetable()"></select></div>
+      <div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Class Timetable (9 Periods)</h3><select id="tcTtClassSel" style="width:auto;" onchange="renderTeacherTimetable()"></select></div>
       <div class="day-tabs" id="tcTtDayTabs"></div>
       <div id="tcTtBody"></div>
     </div>
@@ -573,7 +581,7 @@
       <div id="stDatesheetsList"></div>
     </div>
     <div class="card">
-      <h3>My Class Timetable</h3>
+      <h3>My Class Timetable (9 Periods)</h3>
       <div class="day-tabs" id="stTtDayTabs"></div>
       <div id="stTtBody"></div>
     </div>
@@ -640,6 +648,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="./grow-data.js"></script>
   <script>
+    const PERIOD_COUNT = 9;
     const EMAILJS_PUBLIC_KEY = "yl6jgWCJCccnCWxjP", EMAILJS_SERVICE_ID = "service_amg86jg", EMAILJS_TEMPLATE_ID = "template_eur2pbg";
     if (window.emailjs?.init) { try { window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch {} }
     async function sendOtpEmail(email, code, schoolCode = "") { const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, email, user_email: email, otp_code: code, passcode: code, code, school_code: schoolCode, expiry_time: expiresAt, valid_until: expiresAt }); }
@@ -667,7 +676,7 @@
     const GrowStore = window.GrowStore || { load() { try { return { ...FALLBACK_DB(), ...JSON.parse(localStorage.getItem("growx_schools_v1") || "{}") }; } catch { return FALLBACK_DB(); } }, save(d) { localStorage.setItem("growx_schools_v1", JSON.stringify(d)); }, exportJson(d) { return JSON.stringify(d, null, 2); }, importJson(t) { const m = { ...FALLBACK_DB(), ...JSON.parse(t) }; this.save(m); return m; } };
 
     let db = null, admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedFolderSchool = null;
-    let htTtSelectedClass = null, htTtDay = "Monday", tcTtDay = "Monday", stTtDay = "Monday", htDsSelectedClass = null;
+    let htTtSelectedClass = null, htTtDay = "Monday", htTtViewDay = "Monday", tcTtDay = "Monday", stTtDay = "Monday", htDsSelectedClass = null;
 
     function getDb() {
       if (!db) db = GrowStore.load() || FALLBACK_DB();
@@ -835,7 +844,7 @@
       ["adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden"));
       setTheme(u.role === "platform_admin" ? null : u.school);
       const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      ["tcStuClass","matClass","tcTtClassSel"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+      ["tcStuClass","matClass","tcTtClassSel","htTtViewClassSel"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
       if (u.role === "platform_admin") { document.getElementById("adminApp").classList.remove("hidden"); renderAdmin(); }
       else if (u.role === "head_teacher") { document.getElementById("headApp").classList.remove("hidden"); renderHead(); switchHeadTab("home"); }
       else if (u.role === "teacher") { document.getElementById("teacherApp").classList.remove("hidden"); renderTeacher(); switchTeacherTab("home"); }
@@ -843,10 +852,10 @@
       renderSharedThought();
     }
 
-    /* 6-Day × 8-Period Timetable Builder (with Lunch Break) */
+    /* 6-Day × 9-Period Timetable Builder (with Lunch Break) + All-School View */
     function ttKey(school, cls, day) { return `${school}__${cls}__${day}`; }
     function getDefaultDayPeriods() {
-      return Array.from({ length: 8 }, (_, i) => ({
+      return Array.from({ length: PERIOD_COUNT }, (_, i) => ({
         num: i + 1, from: "", to: "", subject: "", teacher: "", isLunch: false
       }));
     }
@@ -857,34 +866,39 @@
         picker.classList.remove("hidden"); editor.classList.add("hidden");
         document.getElementById("htTtClassGrid").innerHTML = CLASSES.map(c => {
           const filled = DAYS.reduce((acc, d) => acc + ((store.timetableGrid[ttKey(sc, c, d)] || []).filter(p => p.from || p.subject || p.isLunch).length), 0);
-          return `<button type="button" class="class-btn" onclick="htTtSelectedClass='${esc(c)}';renderHeadTimetableView();"><strong>${esc(c)}</strong><small>${filled} slots set</small></button>`;
+          return `<button type="button" class="class-btn" onclick="htTtSelectedClass='${esc(c)}';document.getElementById('htTtViewClassSel').value='${esc(c)}';renderHeadTimetableView();"><strong>${esc(c)}</strong><small>${filled} slots set</small></button>`;
         }).join("");
-        return;
-      }
-      picker.classList.add("hidden"); editor.classList.remove("hidden");
-      document.getElementById("htTtEditorTitle").textContent = `${htTtSelectedClass} Timetable`;
-      document.getElementById("htTtDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===htTtDay?"active":""}" onclick="htTtDay='${d}';renderHeadTimetableView();">${d.slice(0,3)}</button>`).join("");
-      const teachers = store.users.filter(u => u.school === sc && u.role === "teacher");
-      const periods = store.timetableGrid[ttKey(sc, htTtSelectedClass, htTtDay)] || getDefaultDayPeriods();
-      document.getElementById("htTtPeriodRows").innerHTML = periods.map((p, idx) => `
-        <div class="period-card ${p.isLunch?"lunch":""}" id="ttRow_${idx}">
-          <div class="period-head">
-            <strong>Period ${idx + 1}</strong>
-            <label class="lunch-toggle"><input type="checkbox" id="ttLunch_${idx}" ${p.isLunch?"checked":""} onchange="toggleLunchRow(${idx}, this.checked)" /> Lunch Break</label>
-          </div>
-          <div class="row2" style="margin-bottom:0;">
-            <div><label>From</label><input type="time" id="ttFrom_${idx}" value="${esc(p.from)}" /></div>
-            <div><label>To</label><input type="time" id="ttTo_${idx}" value="${esc(p.to)}" /></div>
-            <div><label>Subject</label><input id="ttSub_${idx}" placeholder="Subject" value="${p.isLunch?"":esc(p.subject)}" ${p.isLunch?"disabled":""} /></div>
-            <div><label>Teacher</label>
-              <select id="ttTch_${idx}" ${p.isLunch?"disabled":""}>
-                <option value="">Select Teacher</option>
-                ${teachers.map(t => `<option value="${esc(t.name)}" ${p.teacher===t.name?"selected":""}>${esc(t.name)}</option>`).join("")}
-              </select>
+      } else {
+        picker.classList.add("hidden"); editor.classList.remove("hidden");
+        document.getElementById("htTtEditorTitle").textContent = `${htTtSelectedClass} Timetable (9 Periods)`;
+        document.getElementById("htTtDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===htTtDay?"active":""}" onclick="htTtDay='${d}';renderHeadTimetableView();">${d.slice(0,3)}</button>`).join("");
+        const teachers = store.users.filter(u => u.school === sc && u.role === "teacher");
+        const saved = store.timetableGrid[ttKey(sc, htTtSelectedClass, htTtDay)] || [];
+        const periods = getDefaultDayPeriods().map((def, i) => ({ ...def, ...(saved[i] || {}), num: i + 1 }));
+        document.getElementById("htTtPeriodRows").innerHTML = periods.map((p, idx) => `
+          <div class="period-card ${p.isLunch?"lunch":""}" id="ttRow_${idx}">
+            <div class="period-head">
+              <strong>Period ${idx + 1}</strong>
+              <label class="lunch-toggle"><input type="checkbox" id="ttLunch_${idx}" ${p.isLunch?"checked":""} onchange="toggleLunchRow(${idx}, this.checked)" /> Lunch Break</label>
+            </div>
+            <div class="row2" style="margin-bottom:0;">
+              <div><label>From</label><input type="time" id="ttFrom_${idx}" value="${esc(p.from)}" /></div>
+              <div><label>To</label><input type="time" id="ttTo_${idx}" value="${esc(p.to)}" /></div>
+              <div><label>Subject</label><input id="ttSub_${idx}" placeholder="Subject" value="${p.isLunch?"":esc(p.subject)}" ${p.isLunch?"disabled":""} /></div>
+              <div><label>Teacher</label>
+                <select id="ttTch_${idx}" ${p.isLunch?"disabled":""}>
+                  <option value="">Select Teacher</option>
+                  ${teachers.map(t => `<option value="${esc(t.name)}" ${p.teacher===t.name?"selected":""}>${esc(t.name)}</option>`).join("")}
+                </select>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `).join("");
+      }
+      const viewCls = document.getElementById("htTtViewClassSel").value || htTtSelectedClass || CLASSES[0];
+      document.getElementById("htTtViewClassSel").value = viewCls;
+      document.getElementById("htTtViewDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===htTtViewDay?"active":""}" onclick="htTtViewDay='${d}';renderHeadTimetableView();">${d.slice(0,3)}</button>`).join("");
+      renderTimetableReadOnly("htTtViewBody", viewCls, htTtViewDay);
     }
     function toggleLunchRow(idx, isLunch) {
       const card = document.getElementById(`ttRow_${idx}`), sub = document.getElementById(`ttSub_${idx}`), tch = document.getElementById(`ttTch_${idx}`);
@@ -894,7 +908,7 @@
     }
     function saveHeadTimetableDay() {
       const store = getDb(), sc = store.session.school; if (!htTtSelectedClass) return;
-      store.timetableGrid[ttKey(sc, htTtSelectedClass, htTtDay)] = Array.from({ length: 8 }, (_, idx) => {
+      store.timetableGrid[ttKey(sc, htTtSelectedClass, htTtDay)] = Array.from({ length: PERIOD_COUNT }, (_, idx) => {
         const isLunch = document.getElementById(`ttLunch_${idx}`).checked;
         return {
           num: idx + 1,
@@ -905,17 +919,20 @@
           teacher: isLunch ? "" : document.getElementById(`ttTch_${idx}`).value
         };
       });
-      save(); toast(`Saved ${htTtSelectedClass} (${htTtDay})`);
+      save(); toast(`Saved ${htTtSelectedClass} (${htTtDay}) • 9 periods`);
+      renderHeadTimetableView();
     }
     function renderTimetableReadOnly(containerId, cls, day) {
       const store = getDb(), sc = store.session.school;
-      const periods = (store.timetableGrid[ttKey(sc, cls, day)] || []).filter(p => p.from || p.to || p.subject || p.isLunch);
-      document.getElementById(containerId).innerHTML = periods.length ? periods.map(p => `
+      const saved = store.timetableGrid[ttKey(sc, cls, day)] || [];
+      const periods = getDefaultDayPeriods().map((def, i) => ({ ...def, ...(saved[i] || {}), num: i + 1 }));
+      const hasAny = periods.some(p => p.from || p.to || p.subject || p.teacher || p.isLunch);
+      document.getElementById(containerId).innerHTML = hasAny ? periods.map(p => `
         <div class="item" style="${p.isLunch?"background:#fef3c7;border-color:#fde68a;":""}">
-          <div><strong>${p.isLunch ? "🍽 Lunch Break" : `Period ${p.num} • ${esc(p.subject || "Untitled")}`}</strong><div class="muted" style="margin:2px 0 0;">${p.from || "--:--"} – ${p.to || "--:--"}${!p.isLunch && p.teacher ? ` • ${esc(p.teacher)}` : ""}</div></div>
-          <span class="pill ${p.isLunch?"holiday":""}">${p.isLunch?"Break":"Class"}</span>
+          <div><strong>${p.isLunch ? `Period ${p.num} • 🍽 Lunch Break` : `Period ${p.num} • ${esc(p.subject || "Free Period")}`}</strong><div class="muted" style="margin:2px 0 0;">${p.from || "--:--"} – ${p.to || "--:--"}${!p.isLunch && p.teacher ? ` • ${esc(p.teacher)}` : ""}</div></div>
+          <span class="pill ${p.isLunch?"holiday":""}">${p.isLunch?"Break":"Period "+p.num}</span>
         </div>
-      `).join("") : `<p class="muted">No timetable uploaded for ${esc(cls)} on ${esc(day)}.</p>`;
+      `).join("") : `<p class="muted">No timetable set for ${esc(cls)} on ${esc(day)} (9 periods total).</p>`;
     }
     function renderTeacherTimetable() {
       const cls = document.getElementById("tcTtClassSel").value || CLASSES[0];
