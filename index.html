@@ -26,22 +26,37 @@
     html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); overflow-x: hidden; }
 
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes capFloat3d {
+      0%, 100% { transform: perspective(900px) rotateX(14deg) rotateY(-18deg) translateY(0px); }
+      50% { transform: perspective(900px) rotateX(8deg) rotateY(18deg) translateY(-10px); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.9; }
+    }
     .rise { animation: rise 0.24s var(--ease) both; }
 
-    /* Splash */
-    .splash { position: fixed; inset: 0; z-index: 120; background: radial-gradient(circle at 50% 14%, rgba(167, 139, 250, 0.35), transparent 48%), linear-gradient(165deg, #2e1065 0%, #4f46e5 55%, #0f172a 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease); }
+    /* 3D Splash */
+    .splash { position: fixed; inset: 0; z-index: 120; background: radial-gradient(circle at 50% 18%, rgba(196, 181, 253, 0.34), transparent 46%), radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.18), transparent 45%), linear-gradient(160deg, #1e0b4b 0%, #3b28cc 52%, #090d16 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease); }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-title { margin: 6px 0 2px; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; }
-    .splash-by { font-size: 13px; font-weight: 700; color: #ddd6fe; letter-spacing: 0.08em; margin-bottom: 20px; }
-    .splash-cta { padding: 13px 36px; border-radius: 999px; border: none; background: #fff; color: #2e1065; font-size: 15px; font-weight: 900; cursor: pointer; }
+    .stage-3d { position: relative; width: 126px; height: 126px; display: grid; place-items: center; margin-bottom: 10px; perspective: 900px; }
+    .halo-3d { position: absolute; width: 112px; height: 112px; border-radius: 34px; background: radial-gradient(circle, rgba(167, 139, 250, 0.65), rgba(79, 70, 229, 0.05) 72%); filter: blur(10px); animation: haloPulse 3.2s ease-in-out infinite; }
+    .cap-3d { position: relative; width: 92px; height: 92px; border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,0.24), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.32); box-shadow: 0 24px 48px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.45); display: grid; place-items: center; font-size: 48px; animation: capFloat3d 4.2s ease-in-out infinite; transform-style: preserve-3d; }
+    .splash-title { margin: 4px 0 2px; font-size: 42px; font-weight: 900; letter-spacing: -0.03em; text-shadow: 0 10px 26px rgba(0,0,0,0.35); }
+    .splash-by { font-size: 13px; font-weight: 700; color: #ddd6fe; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px; }
+    .splash-cta { padding: 13px 38px; border-radius: 999px; border: none; background: #fff; color: #2e1065; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 14px 28px rgba(0,0,0,0.28); transition: transform 0.16s var(--ease); }
+    .splash-cta:hover { transform: translateY(-2px); }
     .splash-terms { margin-top: 14px; font-size: 12.5px; color: rgba(255, 255, 255, 0.88); }
+    .splash-rights { margin-top: 8px; font-size: 11.5px; color: rgba(221, 214, 254, 0.78); }
     .terms-link { color: var(--primary); text-decoration: underline; font-weight: 700; cursor: pointer; background: none; border: none; padding: 0; font-size: inherit; }
     .splash .terms-link { color: #c4b5fd; }
 
-    /* Reference Header */
-    .ref-header { position: sticky; top: 0; z-index: 25; background: rgba(244, 243, 248, 0.94); backdrop-filter: blur(12px); padding: 14px 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .ref-greet { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .ref-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+    /* Reference Header with Cap Logo Above & Left of GrowX / Grow Schools */
+    .ref-header { position: sticky; top: 0; z-index: 25; background: rgba(244, 243, 248, 0.94); backdrop-filter: blur(12px); padding: 12px 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .brand-stack { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .brand-cap-row { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: var(--primary); letter-spacing: 0.04em; text-transform: uppercase; }
+    .cap-badge { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; display: grid; place-items: center; font-size: 13px; box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25); }
+    .ref-name { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); margin-top: 2px; }
     .ref-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .ref-actions { display: flex; align-items: center; gap: 8px; }
     .circle-btn { width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line); background: #eceaf3; color: #1f2937; display: grid; place-items: center; font-size: 15px; font-weight: 800; cursor: pointer; overflow: hidden; padding: 0; }
@@ -49,17 +64,29 @@
     .circle-btn img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Login */
-    .login-wrap { min-height: calc(100dvh - 76px); display: flex; align-items: center; justify-content: center; padding: 20px 16px 36px; }
+    .login-wrap { min-height: calc(100dvh - 82px); display: flex; align-items: center; justify-content: center; padding: 20px 16px 36px; }
     .login-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 24px 20px; box-shadow: 0 20px 44px rgba(17, 24, 39, 0.08); }
-    .login-hero { background: linear-gradient(135deg, #4f46e5, #6d28d9); color: #fff; border-radius: 22px; padding: 18px; text-align: center; margin-bottom: 16px; }
+    .login-hero { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-radius: 22px; padding: 18px; text-align: center; margin-bottom: 16px; }
     .login-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
     .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #edeaf6; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
     .role-tabs button { padding: 9px 10px; border-radius: 11px; background: transparent; color: var(--muted); font-size: 12.5px; }
     .role-tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 4px 10px rgba(17, 24, 39, 0.08); }
 
-    .shell { max-width: 820px; margin: 0 auto; padding: 6px 14px 118px; }
+    .shell { max-width: 820px; margin: 0 auto; padding: 8px 14px 118px; }
     .sec-title { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; color: #111827; margin: 16px 0 10px; }
-    .sec-title::before { content: ""; width: 3.5px; height: 15px; border-radius: 999px; background: #6d28d9; display: inline-block; }
+    .sec-title::before { content: ""; width: 3.5px; height: 15px; border-radius: 999px; background: var(--primary); display: inline-block; }
+
+    /* Theme Presets */
+    .theme-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .theme-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .theme-chip.active { border-color: #111827; box-shadow: 0 4px 10px rgba(17, 24, 39, 0.12); }
+    .theme-swatch { width: 12px; height: 12px; border-radius: 999px; }
+
+    /* Folder Browser Cards */
+    .folder-card { background: linear-gradient(135deg, #fff, #f5f3ff); border: 1.5px solid rgba(79, 70, 229, 0.2); border-radius: 22px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; margin-bottom: 12px; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08); }
+    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .folder-tile { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 18px; padding: 14px; text-align: left; cursor: pointer; transition: transform 0.16s var(--ease); }
+    .folder-tile:hover { transform: translateY(-2px); }
 
     /* Thought Banner */
     .thought-card { position: relative; border-radius: 22px; padding: 16px 18px; color: #fff; background: radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.45), transparent 46%), linear-gradient(125deg, #312e81 0%, #5b21b6 55%, #4c1d95 100%); box-shadow: 0 14px 28px rgba(76, 29, 149, 0.22); margin-bottom: 14px; }
@@ -124,9 +151,9 @@
     .pw-box input { padding-right: 44px; }
     .eye-btn { position: absolute; right: 6px; width: 32px; height: 32px; border-radius: 10px; border: none; background: rgba(17, 24, 39, 0.06); cursor: pointer; }
     button { padding: 9px 13px; border-radius: 13px; border: none; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-    .btn-primary { background: linear-gradient(135deg, #4f46e5, #5b21b6); color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
     .btn-soft { background: #edeaf6; color: #1f2937; }
-    .btn-outline { background: transparent; color: #4f46e5; border: 1.5px solid #4f46e5; }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .btn-full { width: 100%; }
     .flex-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
@@ -143,24 +170,25 @@
     .att-btn.active.l { background: #b45309; color: #fff; }
     .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; }
     .class-btn { padding: 11px 10px; border-radius: 15px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-align: left; }
-    .class-btn.selected { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .class-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
     .class-btn.incharge-cls { border-color: #2563eb; }
     .class-btn small { display: block; font-size: 10.5px; opacity: 0.8; margin-top: 2px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .cal-day { padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; }
     .cal-day.hol { background: #fef3c7; color: #92400e; }
-    .cal-day.active { background: #4f46e5; color: #fff; }
+    .cal-day.active { background: var(--primary); color: #fff; }
     .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 8px; }
     .hist-box { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 14px; padding: 9px; text-align: center; cursor: pointer; }
     .hist-box strong { display: block; font-size: 11.5px; }
     .hist-box span { font-size: 11px; font-weight: 800; }
     .list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--line); margin-bottom: 7px; }
     .list-check { display: flex; align-items: center; gap: 9px; flex: 1; cursor: pointer; font-size: 13.5px; }
-    .list-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: #4f46e5; }
+    .list-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
     .list-done { text-decoration: line-through; color: var(--muted); }
     .cert-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; }
+    .thumb-sm { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); }
 
-    /* Floating 5-Icon Pill Dock (Exact Match) */
+    /* Floating 5-Icon Pill Dock */
     .pill-dock {
       position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40;
       width: min(390px, calc(100vw - 24px)); height: 60px; border-radius: 999px;
@@ -168,23 +196,23 @@
       box-shadow: 0 14px 30px rgba(46, 16, 101, 0.32);
     }
     .dock-btn { border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.85); display: grid; place-items: center; font-size: 18px; padding: 0; transition: 0.18s var(--ease); }
-    .dock-btn.active { background: #43319c; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+    .dock-btn.active { background: rgba(0, 0, 0, 0.24); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
 
     /* Modals & Grow Bot */
     .modal { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-end; justify-content: center; }
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); }
-    .modal-panel { position: relative; z-index: 2; width: min(720px, 100%); max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 26px 26px 0 0; padding: 20px; }
+    .modal-panel { position: relative; z-index: 2; width: min(760px, 100%); max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 26px 26px 0 0; padding: 20px; }
     .modal-status { background: #f1f5f9; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
     .modal-status.err { background: var(--danger-bg); color: var(--danger); }
 
     .ai-fab { position: fixed; right: 16px; bottom: 88px; z-index: 45; padding: 10px 15px; border-radius: 999px; background: #1e1b4b; color: #fff; font-weight: 800; font-size: 12px; box-shadow: 0 10px 22px rgba(30, 27, 75, 0.28); }
     .ai-drawer { position: fixed; right: 14px; bottom: 88px; z-index: 55; width: min(420px, calc(100vw - 28px)); max-height: min(560px, 74dvh); background: #0b1324; color: #f8fafc; border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
-    .ai-head { background: linear-gradient(135deg, #4f46e5, #2e1065); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .ai-head { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
     .ai-chips { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; background: #111c33; }
     .ai-chip { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; font-size: 11px; }
     .ai-box { display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow-y: auto; flex: 1; }
     .msg { padding: 9px 12px; border-radius: 15px; font-size: 12.5px; line-height: 1.45; max-width: 90%; white-space: pre-line; }
-    .msg.u { align-self: flex-end; background: #4f46e5; color: #fff; }
+    .msg.u { align-self: flex-end; background: var(--primary); color: #fff; }
     .msg.b { align-self: flex-start; background: #1e293b; color: #f1f5f9; }
     .ai-foot { display: flex; gap: 6px; padding: 10px; background: #111c33; }
     .ai-foot input { background: #1e293b; color: #fff; border-color: #334155; }
@@ -194,17 +222,24 @@
   </style>
 </head>
 <body>
-  <div id="splashScreen" class="splash" role="dialog" aria-label="Grow Schools Intro">
-    <div style="font-size:52px;">🎓</div>
+  <div id="splashScreen" class="splash" role="dialog" aria-label="Grow Schools 3D Intro">
+    <div class="stage-3d">
+      <div class="halo-3d"></div>
+      <div class="cap-3d" aria-hidden="true">🎓</div>
+    </div>
     <h1 class="splash-title">Grow Schools</h1>
-    <div class="splash-by">By Growx</div>
+    <div class="splash-by">By GrowX</div>
     <button type="button" class="splash-cta" onclick="continueToLogin()">Continue</button>
     <div class="splash-terms">By continuing, you agree to our <button type="button" class="terms-link" onclick="openTermsModal()">terms and conditions</button>.</div>
+    <div class="splash-rights">&copy; 2026 GrowX. All rights reserved.</div>
   </div>
 
   <header class="ref-header">
-    <div style="min-width:0;">
-      <div class="ref-greet" id="topGreet">Growx</div>
+    <div class="brand-stack">
+      <div class="brand-cap-row">
+        <span class="cap-badge" aria-hidden="true">🎓</span>
+        <span id="topBrandLabel">GrowX</span>
+      </div>
       <div class="ref-name" id="topTitle">Grow Schools</div>
       <div class="ref-sub" id="topSub">Sign in to continue</div>
     </div>
@@ -219,7 +254,8 @@
   <section id="loginPage" class="login-wrap rise">
     <div class="login-card">
       <div class="login-hero">
-        <div style="font-size:22px;font-weight:900;">Grow Schools</div>
+        <div style="font-size:26px;line-height:1;">🎓</div>
+        <div style="font-size:22px;font-weight:900;margin-top:4px;">Grow Schools</div>
         <div style="font-size:12.5px;opacity:0.9;margin-top:4px;">Manage Classes, Attendance, Exams &amp; More</div>
       </div>
       <div class="role-tabs">
@@ -231,6 +267,9 @@
         <div id="staffLoginFields">
           <div class="stack"><label for="inCode">School Code</label><input id="inCode" placeholder="e.g. GS-101" /></div>
           <div class="stack"><label for="inEmail">Email</label><input id="inEmail" placeholder="name@school.edu" /></div>
+          <div style="text-align:right;margin-bottom:10px;">
+            <button type="button" class="terms-link" onclick="openForgotModal()">Forgot password</button>
+          </div>
         </div>
         <div id="studentLoginFields" class="hidden">
           <div class="stack"><label for="stuCode">School Code</label><input id="stuCode" placeholder="e.g. GS-101" /></div>
@@ -245,7 +284,7 @@
         </div>
         <button type="submit" class="btn-primary btn-full">Login</button>
       </form>
-      <div style="text-align:center;margin-top:12px;"><button type="button" class="terms-link" onclick="openForgotModal()">Forgot password</button></div>
+      <div class="muted" style="text-align:center;margin-top:12px;margin-bottom:0;">&copy; 2026 GrowX. All rights reserved.</div>
     </div>
   </section>
 
@@ -256,6 +295,18 @@
       <div class="att-pct" id="admStudentsBadge">0</div>
       <div class="att-sub">Total Enrolled Students</div>
     </div>
+
+    <div class="folder-card" onclick="openSchoolsFolderModal()">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="tile-ico" style="width:50px;height:50px;font-size:24px;">📁</div>
+        <div>
+          <strong style="font-size:15px;">Schools Folder</strong>
+          <div class="muted" style="margin:2px 0 0;">Open all school folders, view teacher/student counts, edit &amp; delete</div>
+        </div>
+      </div>
+      <span class="pill" id="admFolderCount">0 folders</span>
+    </div>
+
     <div class="card flex-row">
       <div><strong>Backup &amp; Restore</strong><div class="muted" style="margin:2px 0 0;">Export or import JSON snapshots.</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -264,16 +315,18 @@
         <input id="importFile" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(this)" />
       </div>
     </div>
+
     <div class="card">
       <h3>Add New School</h3>
+      <div class="theme-presets" id="admThemePresets"></div>
       <div class="row2">
         <input id="admCode" placeholder="Code (GS-101)" />
         <input id="admName" placeholder="School Name" />
-        <input id="admColor" type="color" value="#4f46e5" />
+        <input id="admColor" type="color" value="#4f46e5" onchange="syncThemePresetFromColor('adm', this.value)" />
       </div>
       <div class="row2">
         <input id="admDesc" placeholder="Description" />
-        <input id="admLogo" type="file" accept="image/*" />
+        <div><label for="admLogo">School Logo</label><input id="admLogo" type="file" accept="image/*" /></div>
       </div>
       <div class="row2">
         <input id="admHtName" placeholder="Primary Lead Name" />
@@ -282,6 +335,7 @@
       </div>
       <button type="button" class="btn-primary" onclick="adminCreateSchool()">Create School</button>
     </div>
+
     <div class="card"><h3>Registered Schools</h3><div id="admSchoolsList"></div></div>
   </main>
 
@@ -382,7 +436,12 @@
     <div id="headTabLists" class="hidden"><div class="card"><h3>Create List</h3><div class="row2"><input id="htListTitle" placeholder="List title..." /><button type="button" class="btn-primary" onclick="createSchoolList('htListTitle')">Create List</button></div></div><div id="htListsContainer"></div></div>
     <div id="headTabBoard" class="hidden"><div id="htLeaderboardBox"></div><div class="card"><div class="flex-row"><h3 style="margin:0;">15-Day Attendance</h3><button type="button" class="btn-soft" onclick="openPreviousAttendanceModal()">Previous Attendance</button></div><div id="ht15DaysBox" class="history-grid" style="margin-top:10px;"></div></div></div>
     <div id="headTabCal" class="card hidden"><div class="flex-row"><h3 style="margin:0;">Holidays</h3><span class="pill holiday">Sundays = Holiday</span></div><div id="htCalGrid" class="cal-grid"></div><div class="row2" style="margin-top:12px;"><input id="htHolDate" type="date" /><input id="htHolTitle" placeholder="Holiday reason" /><button type="button" class="btn-primary" onclick="addHoliday('school')">Mark Holiday</button></div><div id="htHolList"></div></div>
-    <div id="headTabProfile" class="card hidden"><h3>School Branding</h3><div class="row2"><input id="htBrandName" placeholder="School Name" data-autosave="brand" /><input id="htBrandDesc" placeholder="Description" data-autosave="brand" /><input id="htBrandColor" type="color" value="#4f46e5" data-autosave="brand" /><input id="htBrandLogo" type="file" accept="image/*" /></div><button type="button" class="btn-soft" onclick="headSaveBrand()">Save Branding</button></div>
+    <div id="headTabProfile" class="card hidden">
+      <h3>School Branding</h3>
+      <div class="theme-presets" id="htThemePresets"></div>
+      <div class="row2"><input id="htBrandName" placeholder="School Name" /><input id="htBrandDesc" placeholder="Description" /><input id="htBrandColor" type="color" value="#4f46e5" onchange="syncThemePresetFromColor('ht', this.value)" /><input id="htBrandLogo" type="file" accept="image/*" /></div>
+      <button type="button" class="btn-soft" onclick="headSaveBrand()">Save Branding</button>
+    </div>
   </main>
 
   <!-- FACULTY APP -->
@@ -495,6 +554,21 @@
     <button type="button" class="dock-btn" data-dock="dashboard" onclick="dockNav('dashboard')" title="Dashboard">👤</button>
   </nav>
 
+  <!-- Admin Schools Folder Browser Modal -->
+  <aside id="schoolsFolderModal" class="modal hidden" role="dialog" aria-label="Schools Folder Browser">
+    <div class="modal-bg" onclick="closeSchoolsFolderModal()"></div>
+    <div class="modal-panel rise">
+      <div class="flex-row" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="folderBackBtn" class="btn-soft hidden" onclick="selectedFolderSchool=null;renderSchoolsFolderModal();">← Folders</button>
+          <h3 id="folderModalTitle" style="margin:0;">📁 Schools Folder</h3>
+        </div>
+        <button type="button" class="btn-soft" onclick="closeSchoolsFolderModal()">Close</button>
+      </div>
+      <div id="folderModalBody"></div>
+    </div>
+  </aside>
+
   <!-- Previous Attendance Modal -->
   <aside id="prevAttModal" class="modal hidden" role="dialog" aria-label="Previous Attendance">
     <div class="modal-bg" onclick="closePreviousAttendanceModal()"></div>
@@ -518,10 +592,10 @@
   </aside>
 
   <!-- Recovery & Info Modals -->
-  <aside id="forgotModal" class="modal hidden"><div class="modal-bg" onclick="closeForgotModal()"></div><div class="modal-panel rise"><div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Account Recovery</h3><button type="button" class="btn-soft" onclick="closeForgotModal()">Close</button></div><div id="fpStatus" class="modal-status hidden"></div><div class="stack"><label>School Code</label><input id="fpCode" /></div><div class="stack"><label>Email</label><input id="fpEmail" /></div><button type="button" id="fpSendBtn" class="btn-primary btn-full" onclick="requestResetCode()">Send Code</button></div></aside>
+  <aside id="forgotModal" class="modal hidden"><div class="modal-bg" onclick="closeForgotModal()"></div><div class="modal-panel rise"><div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Staff Account Recovery</h3><button type="button" class="btn-soft" onclick="closeForgotModal()">Close</button></div><div id="fpStatus" class="modal-status hidden"></div><div class="stack"><label>School Code</label><input id="fpCode" /></div><div class="stack"><label>Staff Email</label><input id="fpEmail" /></div><button type="button" id="fpSendBtn" class="btn-primary btn-full" onclick="requestResetCode()">Send Code</button></div></aside>
   <aside id="verifyCodeModal" class="modal hidden"><div class="modal-bg" onclick="closeVerifyCodeModal()"></div><div class="modal-panel rise"><div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Verify Code</h3><button type="button" class="btn-soft" onclick="closeVerifyCodeModal()">Close</button></div><p id="vcTargetInfo" class="muted"></p><div id="vcStatus" class="modal-status hidden"></div><div class="stack"><input id="vcOtp" maxlength="6" placeholder="000000" /></div><button type="button" class="btn-primary btn-full" onclick="verifyRecoveryCode()">Verify</button></div></aside>
   <aside id="resetPassModal" class="modal hidden"><div class="modal-bg" onclick="closeResetPassModal()"></div><div class="modal-panel rise"><div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">New Password</h3><button type="button" class="btn-soft" onclick="closeResetPassModal()">Close</button></div><p id="rpAccountInfo" class="muted"></p><div id="rpStatus" class="modal-status hidden"></div><div class="stack"><input id="rpNewPass" type="password" placeholder="New password" /></div><div class="stack"><input id="rpConfirmPass" type="password" placeholder="Confirm password" /></div><button type="button" class="btn-primary btn-full" onclick="saveRecoveredPassword()">Update</button></div></aside>
-  <aside id="termsModal" class="modal hidden"><div class="modal-bg" onclick="closeTermsModal()"></div><div class="modal-panel rise"><div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Terms</h3><button type="button" class="btn-soft" onclick="closeTermsModal()">Close</button></div><p class="muted">Records auto-save locally in <code>grow-data.js</code>. (&copy; 2026 Growx)</p></div></aside>
+  <aside id="termsModal" class="modal hidden"><div class="modal-bg" onclick="closeTermsModal()"></div><div class="modal-panel rise"><div class="flex-row" style="margin-bottom:10px;"><h3 style="margin:0;">Terms &amp; Conditions</h3><button type="button" class="btn-soft" onclick="closeTermsModal()">Close</button></div><p class="muted">Records auto-save locally in <code>grow-data.js</code>. &copy; 2026 GrowX. All rights reserved.</p></div></aside>
 
   <!-- Grow Bot -->
   <button type="button" id="aiFab" class="ai-fab hidden" onclick="toggleAiDrawer(true)">Grow bot</button>
@@ -541,10 +615,17 @@
     async function sendOtpEmail(email, code, schoolCode = "") { const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, email, user_email: email, otp_code: code, passcode: code, code, school_code: schoolCode, expiry_time: expiresAt, valid_until: expiresAt }); }
     const ADMIN_EMAIL = window.ADMIN_EMAIL || "Admin@grow", ADMIN_PASS = window.ADMIN_PASS || "admin123plays";
     const CLASSES = Array.isArray(window.CLASSES) ? window.CLASSES : ["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12"];
+    const THEME_PRESETS = [
+      { id: "indigo", name: "Indigo Pulse", primary: "#4f46e5", dark: "#2e1065", dock: "#5843b8" },
+      { id: "violet", name: "Royal Violet", primary: "#7c3aed", dark: "#3b0764", dock: "#6d28d9" },
+      { id: "emerald", name: "Emerald Tech", primary: "#059669", dark: "#064e3b", dock: "#047857" },
+      { id: "coral", name: "Sunset Coral", primary: "#e11d48", dark: "#4c0519", dock: "#be123c" },
+      { id: "gold", name: "Slate Gold", primary: "#b45309", dark: "#1e293b", dock: "#92400e" }
+    ];
     const FALLBACK_DB = () => ({ session: null, selectedClass: "Class 10", selectedDate: new Date().toISOString().slice(0, 10), schools: {}, users: [], studentsFee: {}, attendance: {}, holidays: [], studyMaterials: [], certificates: [], timetable: [], seating: [], libraryBooks: [], lists: [], aiThreads: {}, aiApiKey: "" });
     const GrowStore = window.GrowStore || { load() { try { return { ...FALLBACK_DB(), ...JSON.parse(localStorage.getItem("growx_schools_v1") || "{}") }; } catch { return FALLBACK_DB(); } }, save(d) { localStorage.setItem("growx_schools_v1", JSON.stringify(d)); }, exportJson(d) { return JSON.stringify(d, null, 2); }, importJson(t) { const m = { ...FALLBACK_DB(), ...JSON.parse(t) }; this.save(m); return m; } };
 
-    let db = null, admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null;
+    let db = null, admLogoData = "", htLogoData = "", loginMode = "staff", pendingReset = null, verifiedAccount = null, selectedFolderSchool = null;
     function getDb() { if (!db) db = GrowStore.load() || FALLBACK_DB(); ["users","holidays","studyMaterials","certificates","lists","seating","libraryBooks","timetable"].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; }); return db; }
     const save = () => GrowStore.save(getDb());
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -557,27 +638,74 @@
     function readFile(inp, cb) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(f); }
 
     document.addEventListener("click", e => { const btn = e.target.closest(".eye-btn"); if (!btn) return; const i = document.getElementById(btn.dataset.target); if (i) i.type = i.type === "password" ? "text" : "password"; });
-    function continueToLogin() { const sp = document.getElementById("splashScreen"); sp.classList.add("hide"); setTimeout(() => sp.remove(), 220); }
+    function continueToLogin() { const sp = document.getElementById("splashScreen"); sp.classList.add("hide"); setTimeout(() => sp.remove(), 260); }
     function dismissThought(id) { document.getElementById(id)?.classList.add("hidden"); }
     function openTermsModal() { document.getElementById("termsModal").classList.remove("hidden"); }
     function closeTermsModal() { document.getElementById("termsModal").classList.add("hidden"); }
-    function openForgotModal() { document.getElementById("forgotModal").classList.remove("hidden"); }
+    function openForgotModal() { if (loginMode !== "staff") return; document.getElementById("fpCode").value = document.getElementById("inCode").value.trim().toUpperCase(); document.getElementById("fpEmail").value = document.getElementById("inEmail").value.trim(); document.getElementById("forgotModal").classList.remove("hidden"); }
     function closeForgotModal() { document.getElementById("forgotModal").classList.add("hidden"); }
     function closeVerifyCodeModal() { document.getElementById("verifyCodeModal").classList.add("hidden"); }
     function closeResetPassModal() { document.getElementById("resetPassModal").classList.add("hidden"); }
 
+    function applyThemeColors(primary, dark, dock) {
+      const root = document.documentElement.style;
+      root.setProperty("--primary", primary || "#4f46e5");
+      root.setProperty("--primary-dark", dark || "#2e1065");
+      root.setProperty("--dock-bg", dock || primary || "#5843b8");
+    }
+
+    function renderThemePresets(containerId, targetPrefix, activeColor) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = THEME_PRESETS.map(t => `<button type="button" class="theme-chip ${activeColor?.toLowerCase()===t.primary.toLowerCase()?"active":""}" onclick="selectThemePreset('${targetPrefix}','${t.id}')"><span class="theme-swatch" style="background:${t.primary};"></span>${esc(t.name)}</button>`).join("");
+    }
+
+    function selectThemePreset(prefix, presetId) {
+      const t = THEME_PRESETS.find(x => x.id === presetId) || THEME_PRESETS[0];
+      const colorInp = document.getElementById(`${prefix === "adm" ? "admColor" : "htBrandColor"}`);
+      if (colorInp) colorInp.value = t.primary;
+      if (prefix === "adm") {
+        window._admTheme = t;
+        renderThemePresets("admThemePresets", "adm", t.primary);
+      } else {
+        window._htTheme = t;
+        applyThemeColors(t.primary, t.dark, t.dock);
+        renderThemePresets("htThemePresets", "ht", t.primary);
+      }
+    }
+
+    function syncThemePresetFromColor(prefix, hex) {
+      const match = THEME_PRESETS.find(t => t.primary.toLowerCase() === hex.toLowerCase());
+      if (prefix === "adm") {
+        window._admTheme = match || { primary: hex, dark: "#2e1065", dock: hex };
+        renderThemePresets("admThemePresets", "adm", hex);
+      } else {
+        window._htTheme = match || { primary: hex, dark: "#2e1065", dock: hex };
+        applyThemeColors(hex, window._htTheme.dark, window._htTheme.dock);
+        renderThemePresets("htThemePresets", "ht", hex);
+      }
+    }
+
     function setTheme(code) {
       const store = getDb(), sc = code && store.schools[code], u = store.session;
-      const hr = new Date().getHours();
-      document.getElementById("topGreet").textContent = u ? (hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening") : "Growx";
+      document.getElementById("topBrandLabel").textContent = sc?.name ? `GrowX • ${sc.code || code}` : "GrowX";
       document.getElementById("topTitle").textContent = u?.name || sc?.name || "Grow Schools";
       document.getElementById("topSub").textContent = sc?.name || (u ? "Workspace" : "Sign in to continue");
+      if (sc?.primary) applyThemeColors(sc.primary, sc.dark || "#2e1065", sc.dock || sc.primary);
+      else applyThemeColors("#4f46e5", "#2e1065", "#5843b8");
       const pBtn = document.getElementById("profileTopBtn");
       if (u?.photo) pBtn.innerHTML = `<img src="${esc(u.photo)}" alt="Profile" />`;
+      else if (sc?.logo && u?.role === "head_teacher") pBtn.innerHTML = `<img src="${esc(sc.logo)}" alt="Logo" />`;
       else pBtn.textContent = (u?.name || sc?.name || "G").slice(0, 1).toUpperCase();
     }
 
-    function setLoginMode(m) { loginMode = m; document.getElementById("tabStaffLogin").classList.toggle("active", m === "staff"); document.getElementById("tabStudentLogin").classList.toggle("active", m === "student"); document.getElementById("staffLoginFields").classList.toggle("hidden", m !== "staff"); document.getElementById("studentLoginFields").classList.toggle("hidden", m !== "student"); }
+    function setLoginMode(m) {
+      loginMode = m;
+      document.getElementById("tabStaffLogin").classList.toggle("active", m === "staff");
+      document.getElementById("tabStudentLogin").classList.toggle("active", m === "student");
+      document.getElementById("staffLoginFields").classList.toggle("hidden", m !== "staff");
+      document.getElementById("studentLoginFields").classList.toggle("hidden", m !== "student");
+    }
     function setLoginError(msg) { const el = document.getElementById("loginErr"); el.textContent = msg; el.classList.toggle("hidden", !msg); }
 
     function login() {
@@ -596,8 +724,8 @@
       save(); showRoleApp();
     }
 
-    function logout() { getDb().session = null; save(); toggleAiDrawer(false); closePreviousAttendanceModal(); ["searchTopBtn","prevAttTopBtn","profileTopBtn","logoutBtn","pillDock","aiFab","adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden")); document.getElementById("loginPage").classList.remove("hidden"); setTheme(null); }
-    function focusSearch() { const u = getDb().session; if (u?.role === "teacher") { switchTeacherTab("home"); document.getElementById("tcSearch")?.focus(); } else toast("Use Grow Bot or Previous Att to search."); }
+    function logout() { getDb().session = null; save(); toggleAiDrawer(false); closePreviousAttendanceModal(); closeSchoolsFolderModal(); ["searchTopBtn","prevAttTopBtn","profileTopBtn","logoutBtn","pillDock","aiFab","adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden")); document.getElementById("loginPage").classList.remove("hidden"); setTheme(null); }
+    function focusSearch() { const u = getDb().session; if (u?.role === "teacher") { switchTeacherTab("home"); document.getElementById("tcSearch")?.focus(); } else if (u?.role === "platform_admin") { openSchoolsFolderModal(); } else toast("Use Grow Bot or Previous Att to search."); }
     function goProfile() { const u = getDb().session; if (u?.role === "head_teacher") switchHeadTab("profile"); else if (u?.role === "teacher") switchTeacherTab("profile"); }
 
     function setDockActive(key) { document.querySelectorAll("#pillDock .dock-btn").forEach(b => b.classList.toggle("active", b.dataset.dock === key)); }
@@ -655,6 +783,148 @@
       renderAiHistory();
     }
 
+    /* Admin Schools Folder Browser + Edit/Delete */
+    function openSchoolsFolderModal(code = null) {
+      selectedFolderSchool = code;
+      document.getElementById("schoolsFolderModal").classList.remove("hidden");
+      renderSchoolsFolderModal();
+    }
+    function closeSchoolsFolderModal() {
+      selectedFolderSchool = null;
+      document.getElementById("schoolsFolderModal").classList.add("hidden");
+    }
+    function renderSchoolsFolderModal() {
+      const store = getDb();
+      const backBtn = document.getElementById("folderBackBtn");
+      const titleEl = document.getElementById("folderModalTitle");
+      const bodyEl = document.getElementById("folderModalBody");
+
+      if (!selectedFolderSchool) {
+        backBtn.classList.add("hidden");
+        titleEl.textContent = "📁 Schools Folder";
+        const entries = Object.entries(store.schools);
+        if (!entries.length) {
+          bodyEl.innerHTML = `<p class="muted">No school folders yet.</p>`;
+          return;
+        }
+        bodyEl.innerHTML = `<div class="folder-grid">` + entries.map(([code, sc]) => {
+          const tCount = store.users.filter(u => u.school === code && (u.role === "teacher" || u.role === "head_teacher")).length;
+          const sCount = store.users.filter(u => u.school === code && u.role === "student").length;
+          return `<div class="folder-tile" onclick="openSchoolsFolderModal('${esc(code)}')">
+            <div class="flex-row" style="margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${sc.logo ? `<img class="thumb-sm" src="${sc.logo}" alt="Logo" />` : `<span class="tile-ico" style="width:42px;height:42px;">📂</span>`}
+                <div><strong>${esc(sc.name)}</strong><div class="muted" style="margin:0;">${esc(code)}</div></div>
+              </div>
+              <span class="theme-swatch" style="width:14px;height:14px;background:${esc(sc.primary || "#4f46e5")};"></span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="pill">Teachers: ${tCount}</span>
+              <span class="pill ok">Students: ${sCount}</span>
+            </div>
+          </div>`;
+        }).join("") + `</div>`;
+        return;
+      }
+
+      const code = selectedFolderSchool;
+      const sc = store.schools[code];
+      if (!sc) { selectedFolderSchool = null; renderSchoolsFolderModal(); return; }
+      backBtn.classList.remove("hidden");
+      titleEl.textContent = `📂 ${sc.name} (${code})`;
+
+      const staffList = store.users.filter(u => u.school === code && (u.role === "teacher" || u.role === "head_teacher"));
+      const studentList = store.users.filter(u => u.school === code && u.role === "student");
+
+      bodyEl.innerHTML = `
+        <div class="overview-grid" style="margin-bottom:14px;">
+          <div class="overview-card"><div class="overview-ico">👩‍🏫</div><strong>${staffList.length}</strong><span>Total Teachers</span></div>
+          <div class="overview-card"><div class="overview-ico">🎓</div><strong>${studentList.length}</strong><span>Total Students</span></div>
+          <div class="overview-card"><div class="overview-ico">🎨</div><strong style="font-size:13px;">${esc(sc.themeName || "Custom")}</strong><span>Theme</span></div>
+        </div>
+        <div class="card">
+          <div class="flex-row" style="margin-bottom:8px;">
+            <h4 style="margin:0;">School Settings</h4>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-soft" onclick="adminEditSchool('${esc(code)}')">Edit School</button>
+              <button type="button" class="btn-danger" onclick="adminDeleteSchool('${esc(code)}')">Delete School</button>
+            </div>
+          </div>
+          <div class="muted" style="margin:0;">${esc(sc.desc || "No description")}</div>
+        </div>
+        <div class="card">
+          <h4>Teachers &amp; Leads (${staffList.length})</h4>
+          ${staffList.map(t => `<div class="item">
+            <div><strong>${esc(t.name)}</strong> <span class="pill">${esc(t.role)}</span><div class="muted" style="margin:2px 0 0;">${esc(t.email || "")} ${t.isIncharge ? `• Incharge: ${esc(t.inchargeClass)}` : ""}</div></div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-soft" onclick="adminEditUser('${esc(t.email)}','${esc(code)}')">Edit</button>
+              <button type="button" class="btn-danger" onclick="adminDeleteUser('${esc(t.email)}','${esc(code)}')">Delete</button>
+            </div>
+          </div>`).join("") || `<p class="muted">No teachers in this school.</p>`}
+        </div>
+        <div class="card">
+          <h4>Students (${studentList.length})</h4>
+          ${studentList.map(s => {
+            const kid = feeKey(s);
+            return `<div class="item">
+              <div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span><div class="muted" style="margin:2px 0 0;">Roll ${esc(s.roll)}</div></div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-soft" onclick="adminEditStudent('${esc(kid)}','${esc(code)}')">Edit</button>
+                <button type="button" class="btn-danger" onclick="adminDeleteStudent('${esc(kid)}','${esc(code)}')">Delete</button>
+              </div>
+            </div>`;
+          }).join("") || `<p class="muted">No students in this school.</p>`}
+        </div>
+      `;
+    }
+
+    function adminEditSchool(code) {
+      const store = getDb(), sc = store.schools[code]; if (!sc) return;
+      const name = prompt("School Name:", sc.name); if (name === null) return;
+      const desc = prompt("Description:", sc.desc || ""); if (desc === null) return;
+      const primary = prompt("Primary Theme Hex:", sc.primary || "#4f46e5"); if (primary === null) return;
+      sc.name = name.trim() || sc.name; sc.desc = desc.trim(); sc.primary = primary.trim() || sc.primary;
+      save(); renderAdmin(); renderSchoolsFolderModal(); toast("School updated");
+    }
+    function adminDeleteSchool(code) {
+      if (!confirm(`Delete school ${code} and all its users?`)) return;
+      const store = getDb();
+      delete store.schools[code];
+      store.users = store.users.filter(u => u.school !== code);
+      store.holidays = store.holidays.filter(h => h.school !== code);
+      store.lists = store.lists.filter(l => l.school !== code);
+      selectedFolderSchool = null;
+      save(); renderAdmin(); renderSchoolsFolderModal(); toast("School deleted");
+    }
+    function adminEditUser(email, code) {
+      const store = getDb(), u = store.users.find(x => x.school === code && x.email === email); if (!u) return;
+      const name = prompt("Teacher Name:", u.name); if (name === null) return;
+      const cls = prompt("Incharge Class (leave blank if none):", u.inchargeClass || ""); if (cls === null) return;
+      u.name = name.trim() || u.name; u.inchargeClass = cls.trim(); u.isIncharge = Boolean(u.inchargeClass);
+      save(); renderSchoolsFolderModal(); toast("Teacher updated");
+    }
+    function adminDeleteUser(email, code) {
+      if (!confirm("Delete this teacher?")) return;
+      const store = getDb();
+      store.users = store.users.filter(x => !(x.school === code && x.email === email));
+      save(); renderSchoolsFolderModal(); toast("Teacher deleted");
+    }
+    function adminEditStudent(kid, code) {
+      const store = getDb(), s = store.users.find(x => x.role === "student" && x.school === code && feeKey(x) === kid); if (!s) return;
+      const name = prompt("Student Name:", s.name); if (name === null) return;
+      const roll = prompt("Roll No:", s.roll); if (roll === null) return;
+      const cls = prompt("Class:", s.className); if (cls === null) return;
+      s.name = name.trim() || s.name; s.roll = roll.trim() || s.roll; s.className = cls.trim() || s.className;
+      save(); renderAdmin(); renderSchoolsFolderModal(); toast("Student updated");
+    }
+    function adminDeleteStudent(kid, code) {
+      if (!confirm("Delete this student?")) return;
+      const store = getDb();
+      store.users = store.users.filter(x => !(x.role === "student" && x.school === code && feeKey(x) === kid));
+      delete store.studentsFee[kid];
+      save(); renderAdmin(); renderSchoolsFolderModal(); toast("Student deleted");
+    }
+
     /* Previous Attendance Modal */
     function openPreviousAttendanceModal(presetDate = "") {
       const store = getDb(), u = store.session; if (!u || u.role === "platform_admin") return;
@@ -681,6 +951,7 @@
     function renderHead() {
       const store = getDb(), sc = store.session.school, info = store.schools[sc] || {};
       document.getElementById("htBrandName").value = info.name || ""; document.getElementById("htBrandDesc").value = info.desc || ""; document.getElementById("htBrandColor").value = info.primary || "#4f46e5";
+      renderThemePresets("htThemePresets", "ht", info.primary || "#4f46e5");
       document.getElementById("htHolDate").value = store.selectedDate;
       const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
       document.getElementById("htTeachersList").innerHTML = store.users.filter(x => x.role === "teacher" && x.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc((t.subjects||[t.subject||"General"]).join(", "))}</span> ${t.isIncharge?`<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>`:""}</div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No staff yet.</p>`;
@@ -707,7 +978,7 @@
 
     function headAddTeacher() { const store = getDb(), sc = store.session.school, name = document.getElementById("htAddName").value.trim(), email = document.getElementById("htAddEmail").value.trim().toLowerCase(), pass = document.getElementById("htAddPass").value, subjects = (document.getElementById("htAddSubs").value || "General").split(",").map(x => x.trim()).filter(Boolean); if (!name || !email || !pass) return toast("Fill staff details."); store.users.push({ role: "teacher", school: sc, name, subjects, subject: subjects.join(", "), email, pass, isIncharge: false, inchargeClass: "", photo: "" }); save(); renderHead(); toast("Staff added"); }
     function toggleIncharge(email, cls) { const store = getDb(), sc = store.session.school, t = store.users.find(u => u.role === "teacher" && u.school === sc && u.email === email); if (!t) return; if (t.isIncharge && t.inchargeClass === cls) { t.isIncharge = false; t.inchargeClass = ""; } else { store.users.forEach(u => { if (u.role === "teacher" && u.school === sc && u.inchargeClass === cls) { u.isIncharge = false; u.inchargeClass = ""; } }); t.isIncharge = true; t.inchargeClass = cls; } save(); renderHead(); toast("Incharge updated"); }
-    function headSaveBrand() { const store = getDb(), sc = store.schools[store.session.school]; if (!sc) return; sc.name = document.getElementById("htBrandName").value.trim() || sc.name; sc.desc = document.getElementById("htBrandDesc").value.trim(); sc.primary = document.getElementById("htBrandColor").value || sc.primary; if (htLogoData) sc.logo = htLogoData; setTheme(store.session.school); save(); toast("Saved"); }
+    function headSaveBrand() { const store = getDb(), sc = store.schools[store.session.school]; if (!sc) return; const theme = window._htTheme || {}; sc.name = document.getElementById("htBrandName").value.trim() || sc.name; sc.desc = document.getElementById("htBrandDesc").value.trim(); sc.primary = document.getElementById("htBrandColor").value || sc.primary; sc.dark = theme.dark || sc.dark || "#2e1065"; sc.dock = theme.dock || sc.primary; sc.themeName = theme.name || sc.themeName || "Custom"; if (htLogoData) sc.logo = htLogoData; setTheme(store.session.school); save(); toast("Saved"); }
     function renderHeadClasses() { const store = getDb(), sc = store.session.school; document.getElementById("htClassGrid").innerHTML = CLASSES.map(c => `<div class="class-btn"><strong>${esc(c)}</strong><small>${store.users.filter(u => u.role === "student" && u.school === sc && u.className === c).length} students</small></div>`).join(""); }
     function addTimetableSlot() { const store = getDb(), sc = store.session.school; store.timetable.unshift({ id: Date.now(), school: sc, className: document.getElementById("ttClass").value, period: document.getElementById("ttPeriod").value.trim() || "P1", subject: document.getElementById("ttSubject").value.trim() || "General", room: document.getElementById("ttRoom").value.trim() || "R1" }); save(); renderHeadOps(); }
     function addSeating() { const store = getDb(), sc = store.session.school, roll = document.getElementById("seatRoll").value.trim(); store.seating.unshift({ id: Date.now(), school: sc, room: document.getElementById("seatRoom").value.trim() || "Hall A", className: document.getElementById("seatClass").value, roll, seat: document.getElementById("seatCode").value.trim() || "A1" }); save(); renderHeadOps(); }
@@ -716,8 +987,23 @@
     function renderHeadCampus() { const store = getDb(), sc = store.session.school; document.getElementById("htLibraryList").innerHTML = store.libraryBooks.filter(x => x.school === sc).map(x => `<div class="item"><strong>${esc(x.title)}</strong><span class="pill">${esc(x.borrower)}</span></div>`).join("") || `<p class="muted">No books.</p>`; }
     function renderLeaderboard(id) { const store = getDb(), sc = store.session.school, s = store.users.filter(u => u.role === "student" && u.school === sc).length; document.getElementById(id).innerHTML = `<div class="card"><h3>House Leaderboard</h3><div class="item"><strong>Red House</strong><span class="pill">${s*100+250} pts</span></div><div class="item"><strong>Green House</strong><span class="pill">${s*90+210} pts</span></div><div class="item"><strong>Blue House</strong><span class="pill">${s*80+190} pts</span></div></div>`; }
 
-    function adminCreateSchool() { const store = getDb(), code = document.getElementById("admCode").value.trim().toUpperCase(), name = document.getElementById("admName").value.trim(), email = document.getElementById("admHtEmail").value.trim().toLowerCase(), pass = document.getElementById("admHtPass").value; if (!code || !name || !email || !pass || store.schools[code]) return toast("Check fields."); store.schools[code] = { name, desc: document.getElementById("admDesc").value.trim(), primary: document.getElementById("admColor").value || "#4f46e5", logo: admLogoData }; store.users.push({ role: "head_teacher", school: code, name: document.getElementById("admHtName").value.trim() || "Lead", email, pass }); save(); renderAdmin(); toast("Created"); }
-    function renderAdmin() { const store = getDb(); document.getElementById("admSchoolsBadge").textContent = `${Object.keys(store.schools).length} Schools`; document.getElementById("admStudentsBadge").textContent = store.users.filter(u => u.role === "student").length; document.getElementById("admSchoolsList").innerHTML = Object.entries(store.schools).map(([c, s]) => `<div class="item"><strong>${esc(s.name)}</strong><span class="pill">${esc(c)}</span></div>`).join("") || `<p class="muted">No schools.</p>`; }
+    function adminCreateSchool() {
+      const store = getDb(), code = document.getElementById("admCode").value.trim().toUpperCase(), name = document.getElementById("admName").value.trim(), email = document.getElementById("admHtEmail").value.trim().toLowerCase(), pass = document.getElementById("admHtPass").value;
+      if (!code || !name || !email || !pass || store.schools[code]) return toast("Check fields or duplicate code.");
+      const theme = window._admTheme || THEME_PRESETS[0], primary = document.getElementById("admColor").value || theme.primary;
+      store.schools[code] = { code, name, desc: document.getElementById("admDesc").value.trim(), primary, dark: theme.dark || "#2e1065", dock: theme.dock || primary, themeName: theme.name || "Custom", logo: admLogoData };
+      store.users.push({ role: "head_teacher", school: code, name: document.getElementById("admHtName").value.trim() || "Lead", email, pass });
+      admLogoData = ""; document.getElementById("admLogo").value = "";
+      save(); renderAdmin(); toast("School created");
+    }
+    function renderAdmin() {
+      const store = getDb(), count = Object.keys(store.schools).length;
+      renderThemePresets("admThemePresets", "adm", document.getElementById("admColor").value || "#4f46e5");
+      document.getElementById("admSchoolsBadge").textContent = `${count} Schools`;
+      document.getElementById("admFolderCount").textContent = `${count} folders`;
+      document.getElementById("admStudentsBadge").textContent = store.users.filter(u => u.role === "student").length;
+      document.getElementById("admSchoolsList").innerHTML = Object.entries(store.schools).map(([c, s]) => `<div class="item"><div style="display:flex;align-items:center;gap:10px;">${s.logo?`<img class="thumb-sm" src="${s.logo}" alt="Logo" />`:""}<div><strong>${esc(s.name)}</strong><div class="muted" style="margin:0;">${esc(s.themeName || "Custom")}</div></div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="openSchoolsFolderModal('${esc(c)}')">Open Folder</button><span class="pill">${esc(c)}</span></div></div>`).join("") || `<p class="muted">No schools.</p>`;
+    }
     function exportBackup() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([GrowStore.exportJson(getDb())], { type: "application/json" })); a.download = `growx-backup-${shiftDate(0)}.json`; a.click(); }
     function importBackup(inp) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { db = GrowStore.importJson(r.result); renderAdmin(); toast("Restored"); }; r.readAsText(f); }
 
@@ -776,6 +1062,30 @@
     }
     function renderStudentMaterials() { const s = getDb(), u = s.session, sub = document.getElementById("stMatSubjectFilter").value; document.getElementById("stMaterialsList").innerHTML = s.studyMaterials.filter(m => m.school === u.school && m.className === u.className && (!sub || m.subject === sub)).map(m => `<div class="item"><strong>${esc(m.title)}</strong><span class="pill">${esc(m.subject)}</span></div>`).join("") || `<p class="muted">No materials.</p>`; }
 
+    /* Staff Recovery */
+    async function requestResetCode() {
+      const store = getDb(), code = document.getElementById("fpCode").value.trim().toUpperCase(), email = document.getElementById("fpEmail").value.trim().toLowerCase(), st = document.getElementById("fpStatus");
+      const acc = store.users.find(u => (u.role === "teacher" || u.role === "head_teacher") && String(u.school || "").toUpperCase() === code && String(u.email || "").toLowerCase() === email);
+      if (!acc) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Staff account not found for this school code."; return; }
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      pendingReset = { role: acc.role, school: code, email, otp, expires: Date.now() + 15 * 60 * 1000 };
+      try { await sendOtpEmail(email, otp, code); } catch {}
+      st.classList.remove("hidden"); st.classList.remove("err"); st.textContent = `Code sent (demo: ${otp}).`;
+      closeForgotModal(); document.getElementById("vcTargetInfo").textContent = `${email} (${code})`; document.getElementById("verifyCodeModal").classList.remove("hidden");
+    }
+    function verifyRecoveryCode() {
+      const otp = document.getElementById("vcOtp").value.trim(), st = document.getElementById("vcStatus");
+      if (!pendingReset || Date.now() > pendingReset.expires || otp !== pendingReset.otp) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Invalid or expired code."; return; }
+      verifiedAccount = { ...pendingReset }; pendingReset = null; closeVerifyCodeModal();
+      document.getElementById("rpAccountInfo").textContent = `${verifiedAccount.email} (${verifiedAccount.school})`; document.getElementById("resetPassModal").classList.remove("hidden");
+    }
+    function saveRecoveredPassword() {
+      const p1 = document.getElementById("rpNewPass").value, p2 = document.getElementById("rpConfirmPass").value, st = document.getElementById("rpStatus");
+      if (p1.length < 4 || p1 !== p2) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Passwords must match (min 4 chars)."; return; }
+      const store = getDb(), acc = store.users.find(u => u.school === verifiedAccount.school && String(u.email || "").toLowerCase() === verifiedAccount.email);
+      if (acc) acc.pass = p1; verifiedAccount = null; save(); closeResetPassModal(); toast("Password updated");
+    }
+
     /* Grow Bot */
     function setGeminiKey() { const s = getDb(), k = prompt("Gemini API key:", s.aiApiKey || ""); if (k === null) return; s.aiApiKey = k.trim(); save(); toast(s.aiApiKey ? "Gemini AI active" : "Offline AI active"); }
     function clearAiHistory() { const s = getDb(); delete s.aiThreads[aiThreadKey()]; save(); renderAiHistory(); }
@@ -806,6 +1116,7 @@
     document.getElementById("htBrandLogo").onchange = e => readFile(e.target, d => { htLogoData = d; });
     document.getElementById("tcPhotoInput").onchange = e => readFile(e.target, d => { const u = getDb().session; u.photo = d; const r = getDb().users.find(x => x.email === u.email); if (r) r.photo = d; save(); setTheme(u.school); });
     document.getElementById("stPhotoInput").onchange = e => readFile(e.target, d => { const u = getDb().session; u.photo = d; const r = getDb().users.find(x => feeKey(x) === feeKey(u)); if (r) r.photo = d; save(); setTheme(u.school); });
+    renderThemePresets("admThemePresets", "adm", "#4f46e5");
     setTheme(null);
     if (getDb().session) showRoleApp();
   </script>
