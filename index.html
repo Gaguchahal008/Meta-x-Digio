@@ -98,11 +98,18 @@
     .quick-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
     .quick-row::-webkit-scrollbar { display: none; }
     .quick-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: #1f2937; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .quick-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .tile-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: flex; align-items: center; gap: 11px; text-align: left; cursor: pointer; box-shadow: 0 6px 16px rgba(17, 24, 39, 0.04); }
     .tile-ico { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; background: #f3e8ff; }
     .tile-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #111827; }
-    .tile-card small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+    .tile-card small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
+
+    /* Location Directory */
+    .loc-chip { font-size: 10.5px; font-weight: 700; color: #4338ca; background: rgba(79, 70, 229, 0.1); padding: 3px 9px; border-radius: 999px; }
+    .loc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--line); margin-bottom: 7px; cursor: pointer; }
+    .loc-row strong { display: block; font-size: 13px; }
+    .loc-row small { display: block; font-size: 11px; color: var(--muted); }
 
     /* Hero & Overview */
     .att-hero { border-radius: 24px; padding: 18px; color: #fff; background: radial-gradient(circle at 90% 15%, rgba(236, 72, 153, 0.35), transparent 45%), linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #3730a3 100%); box-shadow: 0 16px 32px rgba(59, 40, 204, 0.24); margin-bottom: 14px; }
@@ -431,7 +438,7 @@
       </div>
     </div>
 
-    <!-- HEAD TEACHER: Exam Datesheets (Datesheets -> Class -> Calendar Exam Period -> Upload) -->
+    <!-- HEAD TEACHER: Exam Datesheets -->
     <div id="headTabDatesheets" class="hidden">
       <div id="htDsClassPicker" class="card">
         <h3>Exam Datesheets — Select a Class</h3>
@@ -559,37 +566,119 @@
     <div id="teacherTabProfile" class="card hidden"><h3>Profile Photo</h3><input id="tcPhotoInput" type="file" accept="image/*" /><div class="muted" style="margin-top:8px;" id="tcSubjectsBadge"></div></div>
   </main>
 
-  <!-- STUDENT APP -->
+  <!-- REDESIGNED STUDENT APP (WITH HOME + LOCATIONS) -->
   <main id="studentApp" class="shell hidden rise">
-    <div class="thought-card">
-      <div class="thought-top"><span class="thought-badge">✦ Today's Thought</span><span class="thought-badge" id="stClassBadge">-</span></div>
-      <div class="thought-quote" id="stThoughtText">“The whole purpose of education is to turn mirrors into windows.”</div>
-      <div class="thought-foot"><span id="stThoughtAuthor">— Sydney J. Harris</span><span id="stThoughtDate"></span></div>
+    <div class="quick-row" id="stNavBar" style="margin-bottom:10px;">
+      <button type="button" class="quick-pill active" data-sttab="home" onclick="switchStudentTab('home')">🏠 Home</button>
+      <button type="button" class="quick-pill" data-sttab="overview" onclick="switchStudentTab('overview')">📊 Fees &amp; Att</button>
+      <button type="button" class="quick-pill" data-sttab="timetable" onclick="switchStudentTab('timetable')">📅 Timetable</button>
+      <button type="button" class="quick-pill" data-sttab="datesheets" onclick="switchStudentTab('datesheets')">📄 Datesheets</button>
+      <button type="button" class="quick-pill" data-sttab="materials" onclick="switchStudentTab('materials')">📖 Materials</button>
+      <button type="button" class="quick-pill" data-sttab="certs" onclick="switchStudentTab('certs')">🏅 Certs</button>
+      <button type="button" class="quick-pill" data-sttab="holidays" onclick="switchStudentTab('holidays')">🗓️ Holidays</button>
+      <button type="button" class="quick-pill" data-sttab="profile" onclick="switchStudentTab('profile')">👤 Profile</button>
     </div>
-    <div class="att-hero">
-      <div class="att-hero-top"><span class="att-pill" id="stClassVal">-</span><span class="att-pill" id="stRollVal">-</span></div>
-      <div class="att-pct" id="stRateVal">0%</div>
-      <div class="att-sub">15-Day Attendance • Today: <strong id="stAttPill">-</strong></div>
-      <div class="att-3">
-        <div class="att-box"><strong id="stFeeTotalVal">₹0</strong><span>TOTAL FEE</span></div>
-        <div class="att-box"><strong id="stFeeGivenVal">₹0</strong><span>GIVEN</span></div>
-        <div class="att-box"><strong id="stFeeDueVal">₹0</strong><span>DUE</span></div>
+
+    <!-- Student Home -->
+    <div id="stTabHome">
+      <div class="thought-card">
+        <div class="thought-top">
+          <span class="thought-badge">✦ Today's Thought</span>
+          <span class="thought-badge" id="stClassBadge">-</span>
+        </div>
+        <div class="thought-quote" id="stThoughtText">“The whole purpose of education is to turn mirrors into windows.”</div>
+        <div class="thought-foot"><span id="stThoughtAuthor">— Sydney J. Harris</span><span id="stThoughtDate"></span></div>
+      </div>
+
+      <div class="sec-title">Essentials &amp; Locations</div>
+      <div class="tile-grid">
+        <button type="button" class="tile-card" onclick="switchStudentTab('overview')"><span class="tile-ico">📊</span><div><strong>Fees &amp; Attendance</strong><small>Loc: Dashboard &gt; Hero</small></div></button>
+        <button type="button" class="tile-card" onclick="switchStudentTab('datesheets')"><span class="tile-ico">📄</span><div><strong>Exam Datesheets</strong><small>Loc: Home &gt; Datesheets</small></div></button>
+      </div>
+
+      <div class="sec-title">Academic</div>
+      <div class="tile-grid">
+        <button type="button" class="tile-card" onclick="switchStudentTab('timetable')"><span class="tile-ico">📋</span><div><strong>Timetable</strong><small>Loc: Home &gt; 9 Periods</small></div></button>
+        <button type="button" class="tile-card" onclick="switchStudentTab('materials')"><span class="tile-ico">📖</span><div><strong>Study Material</strong><small>Loc: Academics &gt; Notes</small></div></button>
+      </div>
+
+      <div class="sec-title">Records &amp; Profile</div>
+      <div class="tile-grid">
+        <button type="button" class="tile-card" onclick="switchStudentTab('certs')"><span class="tile-ico">🏅</span><div><strong>Certificates (<span id="stCertCountHome">0</span>)</strong><small>Loc: Profile &gt; Certs</small></div></button>
+        <button type="button" class="tile-card" onclick="switchStudentTab('holidays')"><span class="tile-ico">🗓️</span><div><strong>Holidays</strong><small>Loc: Calendar &gt; Holidays</small></div></button>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">Where Everything Lives</h3><span class="pill">Location Map</span></div>
+        <div class="loc-row" onclick="switchStudentTab('overview')"><div><strong>Attendance &amp; Fee Summary</strong><small>Dashboard &gt; Fees &amp; Att</small></div><span class="loc-chip">Open</span></div>
+        <div class="loc-row" onclick="openPreviousAttendanceModal()"><div><strong>Previous 15-Day Attendance</strong><small>Top Bell 🔔 / Attendance &gt; 15 Days</small></div><span class="loc-chip">Modal</span></div>
+        <div class="loc-row" onclick="switchStudentTab('timetable')"><div><strong>Class Timetable (9 Periods)</strong><small>Home &gt; Timetable (Mon–Sat)</small></div><span class="loc-chip">Open</span></div>
+        <div class="loc-row" onclick="switchStudentTab('datesheets')"><div><strong>Exam Datesheets</strong><small>Home &gt; Datesheets (Class PDF/Img)</small></div><span class="loc-chip">Open</span></div>
+        <div class="loc-row" onclick="switchStudentTab('materials')"><div><strong>Study Material</strong><small>Academics &gt; Materials (Subject Filter)</small></div><span class="loc-chip">Open</span></div>
+        <div class="loc-row" onclick="switchStudentTab('certs')"><div><strong>My Certificates</strong><small>Profile &gt; Certs (Downloads)</small></div><span class="loc-chip">Open</span></div>
+        <div class="loc-row" onclick="switchStudentTab('holidays')"><div><strong>Holiday Calendar</strong><small>Calendar &gt; Holidays</small></div><span class="loc-chip">Open</span></div>
+        <div class="loc-row" onclick="switchStudentTab('profile')"><div><strong>Profile Photo</strong><small>Profile &gt; Update Photo</small></div><span class="loc-chip">Open</span></div>
       </div>
     </div>
-    <div class="card">
-      <h3>Exam Datesheets</h3>
-      <div id="stDatesheetsList"></div>
+
+    <!-- Student Fees & Attendance -->
+    <div id="stTabOverview" class="hidden">
+      <div class="att-hero">
+        <div class="att-hero-top"><span class="att-pill" id="stClassVal">-</span><span class="att-pill" id="stRollVal">-</span></div>
+        <div class="att-pct" id="stRateVal">0%</div>
+        <div class="att-sub">15-Day Attendance • Today: <strong id="stAttPill">-</strong></div>
+        <div class="att-3">
+          <div class="att-box"><strong id="stFeeTotalVal">₹0</strong><span>TOTAL FEE</span></div>
+          <div class="att-box"><strong id="stFeeGivenVal">₹0</strong><span>GIVEN</span></div>
+          <div class="att-box"><strong id="stFeeDueVal">₹0</strong><span>DUE</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="flex-row" style="margin-bottom:10px;">
+          <div><h3 style="margin:0;">Previous 15 Days</h3><div class="muted" style="margin:0;">Location: Attendance &gt; 15-Day Grid</div></div>
+          <button type="button" class="btn-outline" onclick="openPreviousAttendanceModal()">Previous Att</button>
+        </div>
+        <div id="st15DaysBox" class="history-grid"></div>
+      </div>
     </div>
-    <div class="card">
-      <h3>My Class Timetable (9 Periods)</h3>
+
+    <!-- Student Timetable -->
+    <div id="stTabTimetable" class="card hidden">
+      <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">My Class Timetable (9 Periods)</h3><span class="loc-chip">Home &gt; Timetable</span></div>
       <div class="day-tabs" id="stTtDayTabs"></div>
       <div id="stTtBody"></div>
     </div>
-    <div class="card"><div class="flex-row"><h3 style="margin:0;">Previous 15 Days</h3><button type="button" class="btn-outline" onclick="openPreviousAttendanceModal()">Previous Att</button></div><div id="st15DaysBox" class="history-grid" style="margin-top:10px;"></div></div>
-    <div class="card"><h3>Study Material</h3><select id="stMatSubjectFilter" onchange="renderStudentMaterials()" style="margin-bottom:8px;"><option value="">All Subjects</option></select><div id="stMaterialsList"></div></div>
-    <div class="card"><h3>My Certificates (<span id="stCertCountVal">0</span>)</h3><div id="stCertsList"></div></div>
-    <div class="card"><h3>Holidays</h3><div id="stHolList"></div></div>
-    <div class="card"><h3>Update Profile Photo</h3><input id="stPhotoInput" type="file" accept="image/*" /></div>
+
+    <!-- Student Datesheets -->
+    <div id="stTabDatesheets" class="card hidden">
+      <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">Exam Datesheets</h3><span class="loc-chip">Home &gt; Datesheets</span></div>
+      <div id="stDatesheetsList"></div>
+    </div>
+
+    <!-- Student Materials -->
+    <div id="stTabMaterials" class="card hidden">
+      <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">Study Material</h3><span class="loc-chip">Academics &gt; Materials</span></div>
+      <select id="stMatSubjectFilter" onchange="renderStudentMaterials()" style="margin-bottom:8px;"><option value="">All Subjects</option></select>
+      <div id="stMaterialsList"></div>
+    </div>
+
+    <!-- Student Certificates -->
+    <div id="stTabCerts" class="card hidden">
+      <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">My Certificates (<span id="stCertCountVal">0</span>)</h3><span class="loc-chip">Profile &gt; Certs</span></div>
+      <div id="stCertsList"></div>
+    </div>
+
+    <!-- Student Holidays -->
+    <div id="stTabHolidays" class="card hidden">
+      <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">Holidays</h3><span class="loc-chip">Calendar &gt; Holidays</span></div>
+      <div id="stHolList"></div>
+    </div>
+
+    <!-- Student Profile -->
+    <div id="stTabProfile" class="card hidden">
+      <div class="flex-row" style="margin-bottom:8px;"><h3 style="margin:0;">Update Profile Photo</h3><span class="loc-chip">Profile &gt; Photo</span></div>
+      <input id="stPhotoInput" type="file" accept="image/*" />
+    </div>
   </main>
 
   <!-- Floating 5-Icon Pill Dock -->
@@ -695,7 +784,7 @@
     function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2200); }
     function readFile(inp, cb) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(f); }
 
-    /* Shared Daily Thought (auto-rotates every day + Head Teacher override per school) */
+    /* Shared Daily Thought */
     function getSchoolThought(schoolCode) {
       const store = getDb(), today = shiftDate(0);
       const ov = store.thoughtOverrides[`${schoolCode}_${today}`];
@@ -795,14 +884,21 @@
     }
 
     function logout() { getDb().session = null; save(); closePreviousAttendanceModal(); closeSchoolsFolderModal(); ["searchTopBtn","prevAttTopBtn","profileTopBtn","logoutBtn","pillDock","adminApp","headApp","teacherApp","studentApp"].forEach(id => document.getElementById(id).classList.add("hidden")); document.getElementById("loginPage").classList.remove("hidden"); setTheme(null); }
-    function focusSearch() { const u = getDb().session; if (u?.role === "teacher") { switchTeacherTab("home"); document.getElementById("tcSearch")?.focus(); } else if (u?.role === "platform_admin") { openSchoolsFolderModal(); } else toast("Use Previous Att to check records."); }
-    function goProfile() { const u = getDb().session; if (u?.role === "head_teacher") switchHeadTab("profile"); else if (u?.role === "teacher") switchTeacherTab("profile"); }
+    function focusSearch() { const u = getDb().session; if (u?.role === "teacher") { switchTeacherTab("home"); document.getElementById("tcSearch")?.focus(); } else if (u?.role === "platform_admin") { openSchoolsFolderModal(); } else if (u?.role === "student") { switchStudentTab("home"); toast("Use the Location Map on Home to jump anywhere."); } else toast("Use Previous Att to check records."); }
+    function goProfile() { const u = getDb().session; if (u?.role === "head_teacher") switchHeadTab("profile"); else if (u?.role === "teacher") switchTeacherTab("profile"); else if (u?.role === "student") switchStudentTab("profile"); }
 
     function setDockActive(key) { document.querySelectorAll("#pillDock .dock-btn").forEach(b => b.classList.toggle("active", b.dataset.dock === key)); }
     function dockNav(key) {
       const u = getDb().session; if (!u) return; setDockActive(key);
       if (u.role === "head_teacher") switchHeadTab({ home:"home", lists:"lists", classes:"classes", cal:"cal", dashboard:"dashboard" }[key] || "home");
       else if (u.role === "teacher") switchTeacherTab({ home:"home", lists:"lists", classes:"classes", cal:"cal", dashboard:"att" }[key] || "home");
+    }
+
+    function switchStudentTab(tab) {
+      const map = { home:"stTabHome", overview:"stTabOverview", timetable:"stTabTimetable", datesheets:"stTabDatesheets", materials:"stTabMaterials", certs:"stTabCerts", holidays:"stTabHolidays", profile:"stTabProfile" };
+      Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("hidden", k !== tab));
+      document.querySelectorAll("#stNavBar .quick-pill").forEach(b => b.classList.toggle("active", b.dataset.sttab === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function switchHeadTab(tab) {
@@ -848,17 +944,13 @@
       if (u.role === "platform_admin") { document.getElementById("adminApp").classList.remove("hidden"); renderAdmin(); }
       else if (u.role === "head_teacher") { document.getElementById("headApp").classList.remove("hidden"); renderHead(); switchHeadTab("home"); }
       else if (u.role === "teacher") { document.getElementById("teacherApp").classList.remove("hidden"); renderTeacher(); switchTeacherTab("home"); }
-      else { document.getElementById("studentApp").classList.remove("hidden"); renderStudent(); }
+      else { document.getElementById("studentApp").classList.remove("hidden"); renderStudent(); switchStudentTab("home"); }
       renderSharedThought();
     }
 
-    /* 6-Day × 9-Period Timetable Builder (with Lunch Break) + All-School View */
+    /* 6-Day × 9-Period Timetable Builder + All-School View */
     function ttKey(school, cls, day) { return `${school}__${cls}__${day}`; }
-    function getDefaultDayPeriods() {
-      return Array.from({ length: PERIOD_COUNT }, (_, i) => ({
-        num: i + 1, from: "", to: "", subject: "", teacher: "", isLunch: false
-      }));
-    }
+    function getDefaultDayPeriods() { return Array.from({ length: PERIOD_COUNT }, (_, i) => ({ num: i + 1, from: "", to: "", subject: "", teacher: "", isLunch: false })); }
     function renderHeadTimetableView() {
       const store = getDb(), sc = store.session.school;
       const picker = document.getElementById("htTtClassPicker"), editor = document.getElementById("htTtEditor");
@@ -877,20 +969,12 @@
         const periods = getDefaultDayPeriods().map((def, i) => ({ ...def, ...(saved[i] || {}), num: i + 1 }));
         document.getElementById("htTtPeriodRows").innerHTML = periods.map((p, idx) => `
           <div class="period-card ${p.isLunch?"lunch":""}" id="ttRow_${idx}">
-            <div class="period-head">
-              <strong>Period ${idx + 1}</strong>
-              <label class="lunch-toggle"><input type="checkbox" id="ttLunch_${idx}" ${p.isLunch?"checked":""} onchange="toggleLunchRow(${idx}, this.checked)" /> Lunch Break</label>
-            </div>
+            <div class="period-head"><strong>Period ${idx + 1}</strong><label class="lunch-toggle"><input type="checkbox" id="ttLunch_${idx}" ${p.isLunch?"checked":""} onchange="toggleLunchRow(${idx}, this.checked)" /> Lunch Break</label></div>
             <div class="row2" style="margin-bottom:0;">
               <div><label>From</label><input type="time" id="ttFrom_${idx}" value="${esc(p.from)}" /></div>
               <div><label>To</label><input type="time" id="ttTo_${idx}" value="${esc(p.to)}" /></div>
               <div><label>Subject</label><input id="ttSub_${idx}" placeholder="Subject" value="${p.isLunch?"":esc(p.subject)}" ${p.isLunch?"disabled":""} /></div>
-              <div><label>Teacher</label>
-                <select id="ttTch_${idx}" ${p.isLunch?"disabled":""}>
-                  <option value="">Select Teacher</option>
-                  ${teachers.map(t => `<option value="${esc(t.name)}" ${p.teacher===t.name?"selected":""}>${esc(t.name)}</option>`).join("")}
-                </select>
-              </div>
+              <div><label>Teacher</label><select id="ttTch_${idx}" ${p.isLunch?"disabled":""}><option value="">Select Teacher</option>${teachers.map(t => `<option value="${esc(t.name)}" ${p.teacher===t.name?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
             </div>
           </div>
         `).join("");
@@ -900,132 +984,23 @@
       document.getElementById("htTtViewDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===htTtViewDay?"active":""}" onclick="htTtViewDay='${d}';renderHeadTimetableView();">${d.slice(0,3)}</button>`).join("");
       renderTimetableReadOnly("htTtViewBody", viewCls, htTtViewDay);
     }
-    function toggleLunchRow(idx, isLunch) {
-      const card = document.getElementById(`ttRow_${idx}`), sub = document.getElementById(`ttSub_${idx}`), tch = document.getElementById(`ttTch_${idx}`);
-      card.classList.toggle("lunch", isLunch);
-      if (isLunch) { sub.value = ""; tch.value = ""; }
-      sub.disabled = isLunch; tch.disabled = isLunch;
-    }
-    function saveHeadTimetableDay() {
-      const store = getDb(), sc = store.session.school; if (!htTtSelectedClass) return;
-      store.timetableGrid[ttKey(sc, htTtSelectedClass, htTtDay)] = Array.from({ length: PERIOD_COUNT }, (_, idx) => {
-        const isLunch = document.getElementById(`ttLunch_${idx}`).checked;
-        return {
-          num: idx + 1,
-          from: document.getElementById(`ttFrom_${idx}`).value,
-          to: document.getElementById(`ttTo_${idx}`).value,
-          isLunch,
-          subject: isLunch ? "" : document.getElementById(`ttSub_${idx}`).value.trim(),
-          teacher: isLunch ? "" : document.getElementById(`ttTch_${idx}`).value
-        };
-      });
-      save(); toast(`Saved ${htTtSelectedClass} (${htTtDay}) • 9 periods`);
-      renderHeadTimetableView();
-    }
-    function renderTimetableReadOnly(containerId, cls, day) {
-      const store = getDb(), sc = store.session.school;
-      const saved = store.timetableGrid[ttKey(sc, cls, day)] || [];
-      const periods = getDefaultDayPeriods().map((def, i) => ({ ...def, ...(saved[i] || {}), num: i + 1 }));
-      const hasAny = periods.some(p => p.from || p.to || p.subject || p.teacher || p.isLunch);
-      document.getElementById(containerId).innerHTML = hasAny ? periods.map(p => `
-        <div class="item" style="${p.isLunch?"background:#fef3c7;border-color:#fde68a;":""}">
-          <div><strong>${p.isLunch ? `Period ${p.num} • 🍽 Lunch Break` : `Period ${p.num} • ${esc(p.subject || "Free Period")}`}</strong><div class="muted" style="margin:2px 0 0;">${p.from || "--:--"} – ${p.to || "--:--"}${!p.isLunch && p.teacher ? ` • ${esc(p.teacher)}` : ""}</div></div>
-          <span class="pill ${p.isLunch?"holiday":""}">${p.isLunch?"Break":"Period "+p.num}</span>
-        </div>
-      `).join("") : `<p class="muted">No timetable set for ${esc(cls)} on ${esc(day)} (9 periods total).</p>`;
-    }
-    function renderTeacherTimetable() {
-      const cls = document.getElementById("tcTtClassSel").value || CLASSES[0];
-      document.getElementById("tcTtDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===tcTtDay?"active":""}" onclick="tcTtDay='${d}';renderTeacherTimetable();">${d.slice(0,3)}</button>`).join("");
-      renderTimetableReadOnly("tcTtBody", cls, tcTtDay);
-    }
-    function renderStudentTimetable() {
-      const cls = getDb().session.className;
-      document.getElementById("stTtDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===stTtDay?"active":""}" onclick="stTtDay='${d}';renderStudentTimetable();">${d.slice(0,3)}</button>`).join("");
-      renderTimetableReadOnly("stTtBody", cls, stTtDay);
-    }
+    function toggleLunchRow(idx, isLunch) { const card = document.getElementById(`ttRow_${idx}`), sub = document.getElementById(`ttSub_${idx}`), tch = document.getElementById(`ttTch_${idx}`); card.classList.toggle("lunch", isLunch); if (isLunch) { sub.value = ""; tch.value = ""; } sub.disabled = isLunch; tch.disabled = isLunch; }
+    function saveHeadTimetableDay() { const store = getDb(), sc = store.session.school; if (!htTtSelectedClass) return; store.timetableGrid[ttKey(sc, htTtSelectedClass, htTtDay)] = Array.from({ length: PERIOD_COUNT }, (_, idx) => { const isLunch = document.getElementById(`ttLunch_${idx}`).checked; return { num: idx + 1, from: document.getElementById(`ttFrom_${idx}`).value, to: document.getElementById(`ttTo_${idx}`).value, isLunch, subject: isLunch ? "" : document.getElementById(`ttSub_${idx}`).value.trim(), teacher: isLunch ? "" : document.getElementById(`ttTch_${idx}`).value }; }); save(); toast(`Saved ${htTtSelectedClass} (${htTtDay}) • 9 periods`); renderHeadTimetableView(); }
+    function renderTimetableReadOnly(containerId, cls, day) { const store = getDb(), sc = store.session.school; const saved = store.timetableGrid[ttKey(sc, cls, day)] || []; const periods = getDefaultDayPeriods().map((def, i) => ({ ...def, ...(saved[i] || {}), num: i + 1 })); const hasAny = periods.some(p => p.from || p.to || p.subject || p.teacher || p.isLunch); document.getElementById(containerId).innerHTML = hasAny ? periods.map(p => `<div class="item" style="${p.isLunch?"background:#fef3c7;border-color:#fde68a;":""}"><div><strong>${p.isLunch ? `Period ${p.num} • 🍽 Lunch Break` : `Period ${p.num} • ${esc(p.subject || "Free Period")}`}</strong><div class="muted" style="margin:2px 0 0;">${p.from || "--:--"} – ${p.to || "--:--"}${!p.isLunch && p.teacher ? ` • ${esc(p.teacher)}` : ""}</div></div><span class="pill ${p.isLunch?"holiday":""}">${p.isLunch?"Break":"Period "+p.num}</span></div>`).join("") : `<p class="muted">No timetable set for ${esc(cls)} on ${esc(day)} (9 periods total).</p>`; }
+    function renderTeacherTimetable() { const cls = document.getElementById("tcTtClassSel").value || CLASSES[0]; document.getElementById("tcTtDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===tcTtDay?"active":""}" onclick="tcTtDay='${d}';renderTeacherTimetable();">${d.slice(0,3)}</button>`).join(""); renderTimetableReadOnly("tcTtBody", cls, tcTtDay); }
+    function renderStudentTimetable() { const cls = getDb().session.className; document.getElementById("stTtDayTabs").innerHTML = DAYS.map(d => `<button type="button" class="day-tab ${d===stTtDay?"active":""}" onclick="stTtDay='${d}';renderStudentTimetable();">${d.slice(0,3)}</button>`).join(""); renderTimetableReadOnly("stTtBody", cls, stTtDay); }
 
-    /* Exam Datesheets (Head Teacher uploads per class with Exam Calendar Period) */
-    function renderHeadDatesheetsView() {
-      const store = getDb(), sc = store.session.school;
-      const picker = document.getElementById("htDsClassPicker"), editor = document.getElementById("htDsEditor");
-      if (!htDsSelectedClass) {
-        picker.classList.remove("hidden"); editor.classList.add("hidden");
-        document.getElementById("htDsClassGrid").innerHTML = CLASSES.map(c => {
-          const cnt = store.datesheets.filter(d => d.school === sc && d.className === c).length;
-          return `<button type="button" class="class-btn" onclick="htDsSelectedClass='${esc(c)}';renderHeadDatesheetsView();"><strong>${esc(c)}</strong><small>${cnt} datesheet${cnt===1?"":"s"}</small></button>`;
-        }).join("");
-        return;
-      }
-      picker.classList.add("hidden"); editor.classList.remove("hidden");
-      document.getElementById("htDsEditorTitle").textContent = `${htDsSelectedClass} — Exam Datesheets`;
-      const list = store.datesheets.filter(d => d.school === sc && d.className === htDsSelectedClass);
-      document.getElementById("htDsList").innerHTML = list.map(d => `
-        <div class="item">
-          <div>
-            <strong>${esc(d.title)}</strong>
-            <div class="muted" style="margin:2px 0 0;">Exam Period: ${esc(d.startDate)} → ${esc(d.endDate)}${d.note?` • ${esc(d.note)}`:""}</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            ${d.fileData?`<a class="btn-soft" style="text-decoration:none;" download="${esc(d.fileName||"datesheet")}" href="${d.fileData}">Download</a>`:""}
-            <button type="button" class="btn-danger" onclick="deleteDatesheet(${d.id})">Delete</button>
-          </div>
-        </div>
-      `).join("") || `<p class="muted">No datesheet uploaded for ${esc(htDsSelectedClass)} yet.</p>`;
-    }
-    function uploadClassDatesheet() {
-      const store = getDb(), sc = store.session.school;
-      const title = document.getElementById("dsTitle").value.trim(), startDate = document.getElementById("dsStart").value, endDate = document.getElementById("dsEnd").value, note = document.getElementById("dsNote").value.trim();
-      const inp = document.getElementById("dsFile"), f = inp.files?.[0];
-      if (!title || !startDate || !endDate) return toast("Enter title and exam period dates.");
-      const finish = (fileData, fileName) => {
-        store.datesheets.unshift({ id: Date.now(), school: sc, className: htDsSelectedClass, title, startDate, endDate, note, fileData, fileName });
-        document.getElementById("dsTitle").value = ""; document.getElementById("dsNote").value = ""; inp.value = "";
-        save(); renderHeadDatesheetsView(); toast(`Datesheet uploaded for ${htDsSelectedClass}`);
-      };
-      if (f) readFile(inp, d => finish(d, f.name));
-      else finish("", "");
-    }
+    /* Exam Datesheets */
+    function renderHeadDatesheetsView() { const store = getDb(), sc = store.session.school; const picker = document.getElementById("htDsClassPicker"), editor = document.getElementById("htDsEditor"); if (!htDsSelectedClass) { picker.classList.remove("hidden"); editor.classList.add("hidden"); document.getElementById("htDsClassGrid").innerHTML = CLASSES.map(c => { const cnt = store.datesheets.filter(d => d.school === sc && d.className === c).length; return `<button type="button" class="class-btn" onclick="htDsSelectedClass='${esc(c)}';renderHeadDatesheetsView();"><strong>${esc(c)}</strong><small>${cnt} datesheet${cnt===1?"":"s"}</small></button>`; }).join(""); return; } picker.classList.add("hidden"); editor.classList.remove("hidden"); document.getElementById("htDsEditorTitle").textContent = `${htDsSelectedClass} — Exam Datesheets`; const list = store.datesheets.filter(d => d.school === sc && d.className === htDsSelectedClass); document.getElementById("htDsList").innerHTML = list.map(d => `<div class="item"><div><strong>${esc(d.title)}</strong><div class="muted" style="margin:2px 0 0;">Exam Period: ${esc(d.startDate)} → ${esc(d.endDate)}${d.note?` • ${esc(d.note)}`:""}</div></div><div style="display:flex;gap:6px;align-items:center;">${d.fileData?`<a class="btn-soft" style="text-decoration:none;" download="${esc(d.fileName||"datesheet")}" href="${d.fileData}">Download</a>`:""}<button type="button" class="btn-danger" onclick="deleteDatesheet(${d.id})">Delete</button></div></div>`).join("") || `<p class="muted">No datesheet uploaded for ${esc(htDsSelectedClass)} yet.</p>`; }
+    function uploadClassDatesheet() { const store = getDb(), sc = store.session.school; const title = document.getElementById("dsTitle").value.trim(), startDate = document.getElementById("dsStart").value, endDate = document.getElementById("dsEnd").value, note = document.getElementById("dsNote").value.trim(); const inp = document.getElementById("dsFile"), f = inp.files?.[0]; if (!title || !startDate || !endDate) return toast("Enter title and exam period dates."); const finish = (fileData, fileName) => { store.datesheets.unshift({ id: Date.now(), school: sc, className: htDsSelectedClass, title, startDate, endDate, note, fileData, fileName }); document.getElementById("dsTitle").value = ""; document.getElementById("dsNote").value = ""; inp.value = ""; save(); renderHeadDatesheetsView(); toast(`Datesheet uploaded for ${htDsSelectedClass}`); }; if (f) readFile(inp, d => finish(d, f.name)); else finish("", ""); }
     function deleteDatesheet(id) { const s = getDb(); s.datesheets = s.datesheets.filter(d => d.id !== id); save(); renderHeadDatesheetsView(); }
-    function renderTeacherDatesheets() {
-      const store = getDb(), sc = store.session.school, list = store.datesheets.filter(d => d.school === sc);
-      document.getElementById("tcDatesheetsList").innerHTML = list.map(d => `<div class="item"><div><strong>${esc(d.title)}</strong> <span class="pill">${esc(d.className)}</span><div class="muted" style="margin:2px 0 0;">${esc(d.startDate)} → ${esc(d.endDate)}${d.note?` • ${esc(d.note)}`:""}</div></div>${d.fileData?`<a class="btn-soft" style="text-decoration:none;" download="${esc(d.fileName||"datesheet")}" href="${d.fileData}">Download</a>`:""}</div>`).join("") || `<p class="muted">No exam datesheets uploaded yet.</p>`;
-    }
-    function renderStudentDatesheets() {
-      const store = getDb(), u = store.session, list = store.datesheets.filter(d => d.school === u.school && d.className === u.className);
-      document.getElementById("stDatesheetsList").innerHTML = list.map(d => `<div class="item"><div><strong>${esc(d.title)}</strong><div class="muted" style="margin:2px 0 0;">Exam Period: ${esc(d.startDate)} → ${esc(d.endDate)}${d.note?` • ${esc(d.note)}`:""}</div></div>${d.fileData?`<a class="btn-soft" style="text-decoration:none;" download="${esc(d.fileName||"datesheet")}" href="${d.fileData}">Download</a>`:""}</div>`).join("") || `<p class="muted">No datesheet published for ${esc(u.className)} yet.</p>`;
-    }
+    function renderTeacherDatesheets() { const store = getDb(), sc = store.session.school, list = store.datesheets.filter(d => d.school === sc); document.getElementById("tcDatesheetsList").innerHTML = list.map(d => `<div class="item"><div><strong>${esc(d.title)}</strong> <span class="pill">${esc(d.className)}</span><div class="muted" style="margin:2px 0 0;">${esc(d.startDate)} → ${esc(d.endDate)}${d.note?` • ${esc(d.note)}`:""}</div></div>${d.fileData?`<a class="btn-soft" style="text-decoration:none;" download="${esc(d.fileName||"datesheet")}" href="${d.fileData}">Download</a>`:""}</div>`).join("") || `<p class="muted">No exam datesheets uploaded yet.</p>`; }
+    function renderStudentDatesheets() { const store = getDb(), u = store.session, list = store.datesheets.filter(d => d.school === u.school && d.className === u.className); document.getElementById("stDatesheetsList").innerHTML = list.map(d => `<div class="item"><div><strong>${esc(d.title)}</strong><div class="muted" style="margin:2px 0 0;">Exam Period: ${esc(d.startDate)} → ${esc(d.endDate)}${d.note?` • ${esc(d.note)}`:""}</div></div>${d.fileData?`<a class="btn-soft" style="text-decoration:none;" download="${esc(d.fileName||"datesheet")}" href="${d.fileData}">Download</a>`:""}</div>`).join("") || `<p class="muted">No datesheet published for ${esc(u.className)} yet.</p>`; }
 
     /* Admin Schools Folder Browser */
     function openSchoolsFolderModal(code = null) { selectedFolderSchool = code; document.getElementById("schoolsFolderModal").classList.remove("hidden"); renderSchoolsFolderModal(); }
     function closeSchoolsFolderModal() { selectedFolderSchool = null; document.getElementById("schoolsFolderModal").classList.add("hidden"); }
-    function renderSchoolsFolderModal() {
-      const store = getDb(), backBtn = document.getElementById("folderBackBtn"), titleEl = document.getElementById("folderModalTitle"), bodyEl = document.getElementById("folderModalBody");
-      if (!selectedFolderSchool) {
-        backBtn.classList.add("hidden"); titleEl.textContent = "📁 Schools Folder";
-        const entries = Object.entries(store.schools);
-        bodyEl.innerHTML = entries.length ? `<div class="folder-grid">` + entries.map(([code, sc]) => {
-          const tCount = store.users.filter(u => u.school === code && (u.role === "teacher" || u.role === "head_teacher")).length;
-          const sCount = store.users.filter(u => u.school === code && u.role === "student").length;
-          return `<div class="folder-tile" onclick="openSchoolsFolderModal('${esc(code)}')"><div class="flex-row" style="margin-bottom:8px;"><div style="display:flex;align-items:center;gap:8px;">${sc.logo?`<img class="thumb-sm" src="${sc.logo}" alt="Logo" />`:`<span class="tile-ico">📂</span>`}<div><strong>${esc(sc.name)}</strong><div class="muted" style="margin:0;">${esc(code)}</div></div></div></div><div style="display:flex;gap:6px;"><span class="pill">Teachers: ${tCount}</span><span class="pill ok">Students: ${sCount}</span></div></div>`;
-        }).join("") + `</div>` : `<p class="muted">No school folders yet.</p>`;
-        return;
-      }
-      const code = selectedFolderSchool, sc = store.schools[code]; if (!sc) { selectedFolderSchool = null; renderSchoolsFolderModal(); return; }
-      backBtn.classList.remove("hidden"); titleEl.textContent = `📂 ${sc.name} (${code})`;
-      const staffList = store.users.filter(u => u.school === code && (u.role === "teacher" || u.role === "head_teacher"));
-      const studentList = store.users.filter(u => u.school === code && u.role === "student");
-      bodyEl.innerHTML = `
-        <div class="overview-grid" style="margin-bottom:14px;">
-          <div class="overview-card"><div class="overview-ico">👩‍🏫</div><strong>${staffList.length}</strong><span>Total Teachers</span></div>
-          <div class="overview-card"><div class="overview-ico">🎓</div><strong>${studentList.length}</strong><span>Total Students</span></div>
-          <div class="overview-card"><div class="overview-ico">🎨</div><strong style="font-size:13px;">${esc(sc.themeName || "Custom")}</strong><span>Theme</span></div>
-        </div>
-        <div class="card"><div class="flex-row"><h4 style="margin:0;">School</h4><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="adminEditSchool('${esc(code)}')">Edit School</button><button type="button" class="btn-danger" onclick="adminDeleteSchool('${esc(code)}')">Delete School</button></div></div></div>
-        <div class="card"><h4>Teachers (${staffList.length})</h4>${staffList.map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc(t.role)}</span></div><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="adminEditUser('${esc(t.email)}','${esc(code)}')">Edit</button><button type="button" class="btn-danger" onclick="adminDeleteUser('${esc(t.email)}','${esc(code)}')">Delete</button></div></div>`).join("") || `<p class="muted">No teachers.</p>`}</div>
-        <div class="card"><h4>Students (${studentList.length})</h4>${studentList.map(s => { const kid = feeKey(s); return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> Roll ${esc(s.roll)}</div><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="adminEditStudent('${esc(kid)}','${esc(code)}')">Edit</button><button type="button" class="btn-danger" onclick="adminDeleteStudent('${esc(kid)}','${esc(code)}')">Delete</button></div></div>`; }).join("") || `<p class="muted">No students.</p>`}</div>
-      `;
-    }
+    function renderSchoolsFolderModal() { const store = getDb(), backBtn = document.getElementById("folderBackBtn"), titleEl = document.getElementById("folderModalTitle"), bodyEl = document.getElementById("folderModalBody"); if (!selectedFolderSchool) { backBtn.classList.add("hidden"); titleEl.textContent = "📁 Schools Folder"; const entries = Object.entries(store.schools); bodyEl.innerHTML = entries.length ? `<div class="folder-grid">` + entries.map(([code, sc]) => { const tCount = store.users.filter(u => u.school === code && (u.role === "teacher" || u.role === "head_teacher")).length; const sCount = store.users.filter(u => u.school === code && u.role === "student").length; return `<div class="folder-tile" onclick="openSchoolsFolderModal('${esc(code)}')"><div class="flex-row" style="margin-bottom:8px;"><div style="display:flex;align-items:center;gap:8px;">${sc.logo?`<img class="thumb-sm" src="${sc.logo}" alt="Logo" />`:`<span class="tile-ico">📂</span>`}<div><strong>${esc(sc.name)}</strong><div class="muted" style="margin:0;">${esc(code)}</div></div></div></div><div style="display:flex;gap:6px;"><span class="pill">Teachers: ${tCount}</span><span class="pill ok">Students: ${sCount}</span></div></div>`; }).join("") + `</div>` : `<p class="muted">No school folders yet.</p>`; return; } const code = selectedFolderSchool, sc = store.schools[code]; if (!sc) { selectedFolderSchool = null; renderSchoolsFolderModal(); return; } backBtn.classList.remove("hidden"); titleEl.textContent = `📂 ${sc.name} (${code})`; const staffList = store.users.filter(u => u.school === code && (u.role === "teacher" || u.role === "head_teacher")); const studentList = store.users.filter(u => u.school === code && u.role === "student"); bodyEl.innerHTML = `<div class="overview-grid" style="margin-bottom:14px;"><div class="overview-card"><div class="overview-ico">👩‍🏫</div><strong>${staffList.length}</strong><span>Total Teachers</span></div><div class="overview-card"><div class="overview-ico">🎓</div><strong>${studentList.length}</strong><span>Total Students</span></div><div class="overview-card"><div class="overview-ico">🎨</div><strong style="font-size:13px;">${esc(sc.themeName || "Custom")}</strong><span>Theme</span></div></div><div class="card"><div class="flex-row"><h4 style="margin:0;">School</h4><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="adminEditSchool('${esc(code)}')">Edit School</button><button type="button" class="btn-danger" onclick="adminDeleteSchool('${esc(code)}')">Delete School</button></div></div></div><div class="card"><h4>Teachers (${staffList.length})</h4>${staffList.map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc(t.role)}</span></div><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="adminEditUser('${esc(t.email)}','${esc(code)}')">Edit</button><button type="button" class="btn-danger" onclick="adminDeleteUser('${esc(t.email)}','${esc(code)}')">Delete</button></div></div>`).join("") || `<p class="muted">No teachers.</p>`}</div><div class="card"><h4>Students (${studentList.length})</h4>${studentList.map(s => { const kid = feeKey(s); return `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> Roll ${esc(s.roll)}</div><div style="display:flex;gap:6px;"><button type="button" class="btn-soft" onclick="adminEditStudent('${esc(kid)}','${esc(code)}')">Edit</button><button type="button" class="btn-danger" onclick="adminDeleteStudent('${esc(kid)}','${esc(code)}')">Delete</button></div></div>`; }).join("") || `<p class="muted">No students.</p>`}</div>`; }
     function adminEditSchool(code) { const s = getDb(), sc = s.schools[code]; if (!sc) return; const n = prompt("School Name:", sc.name); if (n === null) return; sc.name = n.trim() || sc.name; save(); renderAdmin(); renderSchoolsFolderModal(); }
     function adminDeleteSchool(code) { if (!confirm(`Delete ${code}?`)) return; const s = getDb(); delete s.schools[code]; s.users = s.users.filter(u => u.school !== code); selectedFolderSchool = null; save(); renderAdmin(); renderSchoolsFolderModal(); }
     function adminEditUser(email, code) { const s = getDb(), u = s.users.find(x => x.school === code && x.email === email); if (!u) return; const n = prompt("Name:", u.name); if (n === null) return; u.name = n.trim() || u.name; save(); renderSchoolsFolderModal(); }
@@ -1034,53 +1009,14 @@
     function adminDeleteStudent(kid, code) { if (!confirm("Delete student?")) return; const s = getDb(); s.users = s.users.filter(x => !(x.role === "student" && x.school === code && feeKey(x) === kid)); delete s.studentsFee[kid]; save(); renderAdmin(); renderSchoolsFolderModal(); }
 
     /* Previous Attendance Modal */
-    function openPreviousAttendanceModal(presetDate = "") {
-      const store = getDb(), u = store.session; if (!u || u.role === "platform_admin") return;
-      document.getElementById("prevAttDate").value = presetDate || store.selectedDate || shiftDate(-1);
-      const clsWrap = document.getElementById("prevAttClassWrap"), clsSel = document.getElementById("prevAttClass");
-      if (u.role === "student") { clsWrap.classList.add("hidden"); document.getElementById("prevAttLoadEditorBtn").classList.add("hidden"); }
-      else { clsWrap.classList.remove("hidden"); clsSel.innerHTML = `<option value="ALL">All Classes</option>` + CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); clsSel.value = u.role === "teacher" && u.isIncharge ? u.inchargeClass : (store.selectedClass || "ALL"); document.getElementById("prevAttLoadEditorBtn").classList.toggle("hidden", u.role !== "teacher"); }
-      document.getElementById("prevAttModal").classList.remove("hidden"); renderPreviousAttendanceModal();
-    }
+    function openPreviousAttendanceModal(presetDate = "") { const store = getDb(), u = store.session; if (!u || u.role === "platform_admin") return; document.getElementById("prevAttDate").value = presetDate || store.selectedDate || shiftDate(-1); const clsWrap = document.getElementById("prevAttClassWrap"), clsSel = document.getElementById("prevAttClass"); if (u.role === "student") { clsWrap.classList.add("hidden"); document.getElementById("prevAttLoadEditorBtn").classList.add("hidden"); } else { clsWrap.classList.remove("hidden"); clsSel.innerHTML = `<option value="ALL">All Classes</option>` + CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); clsSel.value = u.role === "teacher" && u.isIncharge ? u.inchargeClass : (store.selectedClass || "ALL"); document.getElementById("prevAttLoadEditorBtn").classList.toggle("hidden", u.role !== "teacher"); } document.getElementById("prevAttModal").classList.remove("hidden"); renderPreviousAttendanceModal(); }
     function closePreviousAttendanceModal() { document.getElementById("prevAttModal").classList.add("hidden"); }
     function setPrevAttOffset(days) { document.getElementById("prevAttDate").value = shiftDate(days); renderPreviousAttendanceModal(); }
     function loadPrevDateIntoTeacherEditor() { const store = getDb(), d = document.getElementById("prevAttDate").value; if (!d) return; store.selectedDate = d; const cls = document.getElementById("prevAttClass").value; if (cls && cls !== "ALL") store.selectedClass = cls; save(); closePreviousAttendanceModal(); document.getElementById("tcAttDate").value = d; switchTeacherTab("att"); toast(`Loaded ${d}`); }
-    function renderPreviousAttendanceModal() {
-      const store = getDb(), u = store.session; if (!u) return;
-      const d = document.getElementById("prevAttDate").value || shiftDate(-1), filter = document.getElementById("prevAttFilter").value || "ALL", cls = u.role === "student" ? u.className : (document.getElementById("prevAttClass").value || "ALL");
-      const hol = getHolidayForDate(store, u.school, d, cls === "ALL" ? "" : cls);
-      const students = store.users.filter(s => s.role === "student" && s.school === u.school && (u.role === "student" ? feeKey(s) === feeKey(u) : (cls === "ALL" || s.className === cls)));
-      let p = 0, a = 0, l = 0, un = 0;
-      const rows = students.map(s => { const st = store.attendance[`${d}_${feeKey(s)}`] || "Unmarked"; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; else un++; return { s, st }; }).filter(r => filter === "ALL" || r.st === filter);
-      const sum = document.getElementById("prevAttSummary"); sum.classList.toggle("err", Boolean(hol)); sum.textContent = hol ? `${d}: ${hol.title}` : `${d} • Present: ${p} | Absent: ${a} | Late: ${l} | Unmarked: ${un}`;
-      document.getElementById("prevAttList").innerHTML = rows.map(({ s, st }) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> Roll ${esc(s.roll)}</div><span class="pill ${st==="Present"?"ok":"warn"}">${esc(st)}</span></div>`).join("") || `<p class="muted">No records.</p>`;
-    }
+    function renderPreviousAttendanceModal() { const store = getDb(), u = store.session; if (!u) return; const d = document.getElementById("prevAttDate").value || shiftDate(-1), filter = document.getElementById("prevAttFilter").value || "ALL", cls = u.role === "student" ? u.className : (document.getElementById("prevAttClass").value || "ALL"); const hol = getHolidayForDate(store, u.school, d, cls === "ALL" ? "" : cls); const students = store.users.filter(s => s.role === "student" && s.school === u.school && (u.role === "student" ? feeKey(s) === feeKey(u) : (cls === "ALL" || s.className === cls))); let p = 0, a = 0, l = 0, un = 0; const rows = students.map(s => { const st = store.attendance[`${d}_${feeKey(s)}`] || "Unmarked"; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; else un++; return { s, st }; }).filter(r => filter === "ALL" || r.st === filter); const sum = document.getElementById("prevAttSummary"); sum.classList.toggle("err", Boolean(hol)); sum.textContent = hol ? `${d}: ${hol.title}` : `${d} • Present: ${p} | Absent: ${a} | Late: ${l} | Unmarked: ${un}`; document.getElementById("prevAttList").innerHTML = rows.map(({ s, st }) => `<div class="item"><div><strong>${esc(s.name)}</strong> <span class="pill">${esc(s.className)}</span> Roll ${esc(s.roll)}</div><span class="pill ${st==="Present"?"ok":"warn"}">${esc(st)}</span></div>`).join("") || `<p class="muted">No records.</p>`; }
 
-    function renderHead() {
-      const store = getDb(), sc = store.session.school, info = store.schools[sc] || {};
-      document.getElementById("htBrandName").value = info.name || ""; document.getElementById("htBrandDesc").value = info.desc || ""; document.getElementById("htBrandColor").value = info.primary || "#4f46e5";
-      renderThemePresets("htThemePresets", "ht", info.primary || "#4f46e5");
-      document.getElementById("htHolDate").value = store.selectedDate;
-      const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      document.getElementById("htTeachersList").innerHTML = store.users.filter(x => x.role === "teacher" && x.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc((t.subjects||[t.subject||"General"]).join(", "))}</span> ${t.isIncharge?`<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>`:""}</div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No staff yet.</p>`;
-      renderHeadDashboard();
-    }
-    function renderHeadDashboard() {
-      const store = getDb(), sc = store.session.school, d = store.selectedDate;
-      const students = store.users.filter(x => x.role === "student" && x.school === sc);
-      const staff = store.users.filter(x => x.role === "teacher" && x.school === sc);
-      let p = 0, a = 0, l = 0;
-      students.forEach(s => { const st = store.attendance[`${d}_${feeKey(s)}`]; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; });
-      const marked = p + a + l, rate = marked ? Math.round((p / marked) * 100) : 0;
-      document.getElementById("htHeroTotal").textContent = `Total: ${students.length}`;
-      document.getElementById("htHeroRate").textContent = `${rate}%`; document.getElementById("htHeroBar").style.width = `${rate}%`;
-      document.getElementById("htPresentCount").textContent = p; document.getElementById("htAbsentCount").textContent = a; document.getElementById("htLateCount").textContent = l;
-      const odd = students.filter(s => Number(String(s.roll || "").replace(/\D/g, "")) % 2 === 1).length;
-      document.getElementById("htStuTotal").textContent = students.length; document.getElementById("htStuM").textContent = odd; document.getElementById("htStuF").textContent = students.length - odd;
-      const inc = staff.filter(t => t.isIncharge).length;
-      document.getElementById("htStaffTotal").textContent = staff.length; document.getElementById("htStaffInc").textContent = inc; document.getElementById("htStaffSub").textContent = staff.length - inc;
-      document.getElementById("htOvClasses").textContent = CLASSES.length; document.getElementById("htOvLists").textContent = store.lists.filter(x => x.school === sc).length; document.getElementById("htOvDs").textContent = store.datesheets.filter(x => x.school === sc).length;
-    }
+    function renderHead() { const store = getDb(), sc = store.session.school, info = store.schools[sc] || {}; document.getElementById("htBrandName").value = info.name || ""; document.getElementById("htBrandDesc").value = info.desc || ""; document.getElementById("htBrandColor").value = info.primary || "#4f46e5"; renderThemePresets("htThemePresets", "ht", info.primary || "#4f46e5"); document.getElementById("htHolDate").value = store.selectedDate; const opts = CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); document.getElementById("htTeachersList").innerHTML = store.users.filter(x => x.role === "teacher" && x.school === sc).map(t => `<div class="item"><div><strong>${esc(t.name)}</strong> <span class="pill">${esc((t.subjects||[t.subject||"General"]).join(", "))}</span> ${t.isIncharge?`<span class="pill incharge">Incharge: ${esc(t.inchargeClass)}</span>`:""}</div><div style="display:flex;gap:6px;"><select id="inc_${esc(t.email)}" style="width:auto;padding:7px 10px;">${opts}</select><button type="button" class="btn-soft" onclick="toggleIncharge('${esc(t.email)}',document.getElementById('inc_${esc(t.email)}').value)">Set Incharge</button></div></div>`).join("") || `<p class="muted">No staff yet.</p>`; renderHeadDashboard(); }
+    function renderHeadDashboard() { const store = getDb(), sc = store.session.school, d = store.selectedDate; const students = store.users.filter(x => x.role === "student" && x.school === sc); const staff = store.users.filter(x => x.role === "teacher" && x.school === sc); let p = 0, a = 0, l = 0; students.forEach(s => { const st = store.attendance[`${d}_${feeKey(s)}`]; if (st === "Present") p++; else if (st === "Absent") a++; else if (st === "Late") l++; }); const marked = p + a + l, rate = marked ? Math.round((p / marked) * 100) : 0; document.getElementById("htHeroTotal").textContent = `Total: ${students.length}`; document.getElementById("htHeroRate").textContent = `${rate}%`; document.getElementById("htHeroBar").style.width = `${rate}%`; document.getElementById("htPresentCount").textContent = p; document.getElementById("htAbsentCount").textContent = a; document.getElementById("htLateCount").textContent = l; const odd = students.filter(s => Number(String(s.roll || "").replace(/\D/g, "")) % 2 === 1).length; document.getElementById("htStuTotal").textContent = students.length; document.getElementById("htStuM").textContent = odd; document.getElementById("htStuF").textContent = students.length - odd; const inc = staff.filter(t => t.isIncharge).length; document.getElementById("htStaffTotal").textContent = staff.length; document.getElementById("htStaffInc").textContent = inc; document.getElementById("htStaffSub").textContent = staff.length - inc; document.getElementById("htOvClasses").textContent = CLASSES.length; document.getElementById("htOvLists").textContent = store.lists.filter(x => x.school === sc).length; document.getElementById("htOvDs").textContent = store.datesheets.filter(x => x.school === sc).length; }
     function headAddTeacher() { const store = getDb(), sc = store.session.school, name = document.getElementById("htAddName").value.trim(), email = document.getElementById("htAddEmail").value.trim().toLowerCase(), pass = document.getElementById("htAddPass").value, subjects = (document.getElementById("htAddSubs").value || "General").split(",").map(x => x.trim()).filter(Boolean); if (!name || !email || !pass) return toast("Fill staff details."); store.users.push({ role: "teacher", school: sc, name, subjects, subject: subjects.join(", "), email, pass, isIncharge: false, inchargeClass: "", photo: "" }); save(); renderHead(); toast("Staff added"); }
     function toggleIncharge(email, cls) { const store = getDb(), sc = store.session.school, t = store.users.find(u => u.role === "teacher" && u.school === sc && u.email === email); if (!t) return; if (t.isIncharge && t.inchargeClass === cls) { t.isIncharge = false; t.inchargeClass = ""; } else { store.users.forEach(u => { if (u.role === "teacher" && u.school === sc && u.inchargeClass === cls) { u.isIncharge = false; u.inchargeClass = ""; } }); t.isIncharge = true; t.inchargeClass = cls; } save(); renderHead(); toast("Incharge updated"); }
     function headSaveBrand() { const store = getDb(), sc = store.schools[store.session.school]; if (!sc) return; const theme = window._htTheme || {}; sc.name = document.getElementById("htBrandName").value.trim() || sc.name; sc.desc = document.getElementById("htBrandDesc").value.trim(); sc.primary = document.getElementById("htBrandColor").value || sc.primary; sc.dark = theme.dark || sc.dark || "#2e1065"; sc.dock = theme.dock || sc.primary; sc.themeName = theme.name || sc.themeName || "Custom"; if (htLogoData) sc.logo = htLogoData; setTheme(store.session.school); save(); toast("Saved"); }
@@ -1122,7 +1058,9 @@
       document.getElementById("stClassBadge").textContent = u.className;
       document.getElementById("stClassVal").textContent = u.className; document.getElementById("stRollVal").textContent = `Roll ${u.roll}`;
       document.getElementById("stFeeTotalVal").textContent = `₹${f.total}`; document.getElementById("stFeeGivenVal").textContent = `₹${f.given}`; document.getElementById("stFeeDueVal").textContent = `₹${Math.max(0, f.total - f.given)}`;
-      const certs = s.certificates.filter(c => c.studentKey === kid); document.getElementById("stCertCountVal").textContent = certs.length;
+      const certs = s.certificates.filter(c => c.studentKey === kid);
+      document.getElementById("stCertCountVal").textContent = certs.length;
+      document.getElementById("stCertCountHome").textContent = certs.length;
       let m15 = 0, p15 = 0; for (let i = 0; i < 15; i++) { const v = s.attendance[`${shiftDate(-i)}_${kid}`]; if (v) { m15++; if (v === "Present") p15++; } }
       document.getElementById("stRateVal").textContent = `${m15 ? Math.round((p15/m15)*100) : 0}%`;
       const hol = getHolidayForDate(s, u.school, s.selectedDate, u.className);
@@ -1137,16 +1075,7 @@
     function renderStudentMaterials() { const s = getDb(), u = s.session, sub = document.getElementById("stMatSubjectFilter").value; document.getElementById("stMaterialsList").innerHTML = s.studyMaterials.filter(m => m.school === u.school && m.className === u.className && (!sub || m.subject === sub)).map(m => `<div class="item"><strong>${esc(m.title)}</strong><span class="pill">${esc(m.subject)}</span></div>`).join("") || `<p class="muted">No materials.</p>`; }
 
     /* Staff Recovery */
-    async function requestResetCode() {
-      const store = getDb(), code = document.getElementById("fpCode").value.trim().toUpperCase(), email = document.getElementById("fpEmail").value.trim().toLowerCase(), st = document.getElementById("fpStatus");
-      const acc = store.users.find(u => (u.role === "teacher" || u.role === "head_teacher") && String(u.school || "").toUpperCase() === code && String(u.email || "").toLowerCase() === email);
-      if (!acc) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Staff account not found for this school code."; return; }
-      const otp = String(Math.floor(100000 + Math.random() * 900000));
-      pendingReset = { role: acc.role, school: code, email, otp, expires: Date.now() + 15 * 60 * 1000 };
-      try { await sendOtpEmail(email, otp, code); } catch {}
-      st.classList.remove("hidden"); st.classList.remove("err"); st.textContent = `Code sent (demo: ${otp}).`;
-      closeForgotModal(); document.getElementById("vcTargetInfo").textContent = `${email} (${code})`; document.getElementById("verifyCodeModal").classList.remove("hidden");
-    }
+    async function requestResetCode() { const store = getDb(), code = document.getElementById("fpCode").value.trim().toUpperCase(), email = document.getElementById("fpEmail").value.trim().toLowerCase(), st = document.getElementById("fpStatus"); const acc = store.users.find(u => (u.role === "teacher" || u.role === "head_teacher") && String(u.school || "").toUpperCase() === code && String(u.email || "").toLowerCase() === email); if (!acc) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Staff account not found for this school code."; return; } const otp = String(Math.floor(100000 + Math.random() * 900000)); pendingReset = { role: acc.role, school: code, email, otp, expires: Date.now() + 15 * 60 * 1000 }; try { await sendOtpEmail(email, otp, code); } catch {} st.classList.remove("hidden"); st.classList.remove("err"); st.textContent = `Code sent (demo: ${otp}).`; closeForgotModal(); document.getElementById("vcTargetInfo").textContent = `${email} (${code})`; document.getElementById("verifyCodeModal").classList.remove("hidden"); }
     function verifyRecoveryCode() { const otp = document.getElementById("vcOtp").value.trim(), st = document.getElementById("vcStatus"); if (!pendingReset || Date.now() > pendingReset.expires || otp !== pendingReset.otp) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Invalid or expired code."; return; } verifiedAccount = { ...pendingReset }; pendingReset = null; closeVerifyCodeModal(); document.getElementById("rpAccountInfo").textContent = `${verifiedAccount.email} (${verifiedAccount.school})`; document.getElementById("resetPassModal").classList.remove("hidden"); }
     function saveRecoveredPassword() { const p1 = document.getElementById("rpNewPass").value, p2 = document.getElementById("rpConfirmPass").value, st = document.getElementById("rpStatus"); if (p1.length < 4 || p1 !== p2) { st.classList.remove("hidden"); st.classList.add("err"); st.textContent = "Passwords must match (min 4 chars)."; return; } const store = getDb(), acc = store.users.find(u => u.school === verifiedAccount.school && String(u.email || "").toLowerCase() === verifiedAccount.email); if (acc) acc.pass = p1; verifiedAccount = null; save(); closeResetPassModal(); toast("Password updated"); }
 
